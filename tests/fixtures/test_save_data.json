@@ -1,0 +1,307 @@
+{
+  "metadata": {
+    "description": "Simulated No Man's Sky save file data for testing",
+    "format_version": "test_v1.0",
+    "created": "2024-01-01T00:00:00Z"
+  },
+  "player_data": {
+    "name": "TestTraveller",
+    "current_system": "Euclid Alpha",
+    "current_coordinates": "0x1042F5E5F5E5E5E5",
+    "units": 50000000,
+    "nanites": 25000,
+    "quicksilver": 1500,
+    "play_time_hours": 120.5,
+    "discoveries": 45,
+    "species_found": 23,
+    "systems_visited": 12
+  },
+  "discovered_systems": [
+    {
+      "name": "Euclid Alpha",
+      "coordinates": "0x1042F5E5F5E5E5E5",
+      "economy_type": "Trading",
+      "economy_tier": 3,
+      "conflict_level": "Low",
+      "dominant_race": "Gek",
+      "star_class": "G",
+      "planets": [
+        {
+          "name": "Verdant Paradise",
+          "type": "Lush",
+          "sentinels": "Minimal",
+          "weather": "Pleasant",
+          "flora": 8,
+          "fauna": 12,
+          "resources": ["Copper", "Ferrite Dust", "Carbon"]
+        },
+        {
+          "name": "Frozen Wasteland", 
+          "type": "Frozen",
+          "sentinels": "Standard",
+          "weather": "Blizzards",
+          "flora": 3,
+          "fauna": 7,
+          "resources": ["Dioxite", "Frost Crystal", "Uranium"]
+        }
+      ],
+      "space_station": {
+        "present": true,
+        "economy_scanner_data": {
+          "sell_percentage": 0.85,
+          "buy_percentage": -0.15
+        },
+        "trade_terminal_items": [
+          {
+            "name": "Copper",
+            "buy_price": 40.5,
+            "sell_price": 49.5,
+            "stock": 850
+          },
+          {
+            "name": "Gold",
+            "buy_price": 280.0,
+            "sell_price": 320.0,
+            "stock": 156
+          }
+        ]
+      },
+      "last_visited": "2024-01-01T10:00:00Z"
+    },
+    {
+      "name": "Beta Manufacturing Hub",
+      "coordinates": "0x2042F5E5F5E5E5E6",
+      "economy_type": "Manufacturing",
+      "economy_tier": 3,
+      "conflict_level": "Medium",
+      "dominant_race": "Vy'keen",
+      "star_class": "K",
+      "planets": [
+        {
+          "name": "Industrial Complex",
+          "type": "Barren",
+          "sentinels": "Hostile",
+          "weather": "Dust Storms",
+          "flora": 1,
+          "fauna": 2,
+          "resources": ["Ferrite Dust", "Pure Ferrite", "Magnetised Ferrite"]
+        }
+      ],
+      "space_station": {
+        "present": true,
+        "economy_scanner_data": {
+          "sell_percentage": -0.05,
+          "buy_percentage": -0.20
+        },
+        "trade_terminal_items": [
+          {
+            "name": "Copper",
+            "buy_price": 38.2,
+            "sell_price": 47.8,
+            "stock": 920
+          },
+          {
+            "name": "Activated Copper",
+            "buy_price": 412.0,
+            "sell_price": 488.0,
+            "stock": 45
+          }
+        ]
+      },
+      "last_visited": "2024-01-01T11:00:00Z"
+    },
+    {
+      "name": "Gamma Mining Colony",
+      "coordinates": "0x3042F5E5F5E5E5E7",
+      "economy_type": "Mining",
+      "economy_tier": 2,
+      "conflict_level": "High",
+      "dominant_race": "Korvax",
+      "star_class": "M",
+      "planets": [
+        {
+          "name": "Mineral Rich World",
+          "type": "Desert",
+          "sentinels": "Aggressive",
+          "weather": "Superheated Storms",
+          "flora": 2,
+          "fauna": 5,
+          "resources": ["Copper", "Gold", "Silver", "Platinum"]
+        }
+      ],
+      "space_station": {
+        "present": true,
+        "economy_scanner_data": {
+          "sell_percentage": 0.15,
+          "buy_percentage": 0.05
+        },
+        "trade_terminal_items": [
+          {
+            "name": "Copper",
+            "buy_price": 42.1,
+            "sell_price": 51.9,
+            "stock": 1200
+          },
+          {
+            "name": "Platinum",
+            "buy_price": 760.0,
+            "sell_price": 840.0,
+            "stock": 23
+          }
+        ]
+      },
+      "last_visited": "2024-01-01T12:00:00Z"
+    }
+  ],
+  "known_products": [
+    {
+      "id": "COPPER",
+      "name": "Copper",
+      "category": "Stellar_Metal",
+      "type": "Product",
+      "rarity": "Common",
+      "base_value": 45,
+      "last_seen_price": 40.5,
+      "last_seen_system": "Euclid Alpha",
+      "stack_size": 9999
+    },
+    {
+      "id": "YELLOW2",
+      "name": "Gold",
+      "category": "Stellar_Metal",
+      "type": "Product", 
+      "rarity": "Rare",
+      "base_value": 300,
+      "last_seen_price": 280.0,
+      "last_seen_system": "Euclid Alpha",
+      "stack_size": 9999
+    },
+    {
+      "id": "EX_YELLOW",
+      "name": "Activated Copper",
+      "category": "Stellar_Metal_Activated", 
+      "type": "Product",
+      "rarity": "Uncommon",
+      "base_value": 450,
+      "last_seen_price": 412.0,
+      "last_seen_system": "Beta Manufacturing Hub",
+      "stack_size": 9999
+    },
+    {
+      "id": "PLATINUM",
+      "name": "Platinum",
+      "category": "Stellar_Metal",
+      "type": "Product",
+      "rarity": "Very_Rare", 
+      "base_value": 800,
+      "last_seen_price": 760.0,
+      "last_seen_system": "Gamma Mining Colony",
+      "stack_size": 9999
+    }
+  ],
+  "discovery_log": [
+    {
+      "timestamp": "2024-01-01T10:00:00Z",
+      "type": "system",
+      "name": "Euclid Alpha",
+      "coordinates": "0x1042F5E5F5E5E5E5"
+    },
+    {
+      "timestamp": "2024-01-01T10:15:00Z", 
+      "type": "planet",
+      "name": "Verdant Paradise",
+      "system": "Euclid Alpha",
+      "biome": "Lush"
+    },
+    {
+      "timestamp": "2024-01-01T10:30:00Z",
+      "type": "species",
+      "name": "Floating Crystals", 
+      "system": "Euclid Alpha",
+      "planet": "Verdant Paradise",
+      "species_type": "Fauna"
+    },
+    {
+      "timestamp": "2024-01-01T11:00:00Z",
+      "type": "system",
+      "name": "Beta Manufacturing Hub",
+      "coordinates": "0x2042F5E5F5E5E5E6"
+    },
+    {
+      "timestamp": "2024-01-01T12:00:00Z", 
+      "type": "system",
+      "name": "Gamma Mining Colony",
+      "coordinates": "0x3042F5E5F5E5E5E7"
+    }
+  ],
+  "player_inventory": {
+    "suit_inventory": [
+      {
+        "item": "Copper",
+        "quantity": 2500,
+        "slot": 0
+      },
+      {
+        "item": "Gold",
+        "quantity": 780,
+        "slot": 1
+      },
+      {
+        "item": "Units",
+        "quantity": 50000000,
+        "slot": "currency"
+      }
+    ],
+    "ship_inventory": [
+      {
+        "item": "Activated Copper",
+        "quantity": 156,
+        "slot": 0
+      },
+      {
+        "item": "Platinum", 
+        "quantity": 45,
+        "slot": 1
+      }
+    ],
+    "freighter_inventory": []
+  },
+  "trading_history": [
+    {
+      "timestamp": "2024-01-01T10:00:00Z",
+      "system": "Euclid Alpha",
+      "action": "sell",
+      "item": "Ferrite Dust",
+      "quantity": 1000,
+      "price": 14.0,
+      "total": 14000
+    },
+    {
+      "timestamp": "2024-01-01T10:05:00Z",
+      "system": "Euclid Alpha", 
+      "action": "buy",
+      "item": "Copper",
+      "quantity": 500,
+      "price": 40.5,
+      "total": 20250
+    },
+    {
+      "timestamp": "2024-01-01T11:30:00Z",
+      "system": "Beta Manufacturing Hub",
+      "action": "sell",
+      "item": "Copper",
+      "quantity": 300,
+      "price": 47.8,
+      "total": 14340
+    }
+  ],
+  "game_settings": {
+    "difficulty": "Normal",
+    "language": "English",
+    "save_version": "4.45",
+    "platform": "PC",
+    "creative_mode": false,
+    "permadeath": false,
+    "multiplayer": true
+  }
+}
