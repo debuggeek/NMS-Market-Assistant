@@ -1,0 +1,17 @@
+# Build outputs
+dist/
+build/
+coverage/
+
+# Dependencies
+node_modules/
+
+# Generated files
+*.log
+.DS_Store
+.env*
+
+# Package manager
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

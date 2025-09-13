@@ -23,11 +23,11 @@ The project is planned as a web application with the following architecture:
 
 ## Current State
 
-The project currently contains only planning documents:
+The project currently contains these planning documents:
 - `PROJECT_PLAN.md`: Detailed development plan and feature specifications
 - `TEST_SPEC.md`: Comprehensive test specifications covering unit, integration, and E2E tests
-
-No implementation has been started yet. The project lacks configuration files, package managers, or any source code.
+- `TASKS.md`: Break down of the steps to be executed.  Upon completing a task make sure to check off completed work
+- `RULES.md` : Engineering rules to follow
 
 ## Development Approach
 
