@@ -1,5 +1,5 @@
 import { db } from '../db/connection';
-import { SQL, eq, and, or, isNull, isNotNull, desc, asc } from 'drizzle-orm';
+import { SQL, eq, and, or, isNull, isNotNull, desc, asc, sql, count } from 'drizzle-orm';
 
 export interface QueryOptions {
   limit?: number;
@@ -121,7 +121,7 @@ export abstract class BaseRepository<TEntity, TInsert = Omit<TEntity, 'id' | 'cr
       
       // Get total count
       let countQuery = this.db
-        .select({ count: SQL.raw('COUNT(*)') })
+        .select({ count: count() })
         .from(table);
 
       if (queryOptions.where) {

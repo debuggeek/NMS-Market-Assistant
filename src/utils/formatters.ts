@@ -1,0 +1,82 @@
+import { format, formatDistanceToNow } from 'date-fns';
+
+export function formatPrice(price: number): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'decimal',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(price);
+}
+
+export function formatCurrency(amount: number): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
+export function formatPercentage(value: number): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'percent',
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(value);
+}
+
+export function formatDate(date: string | Date): string {
+  const dateObj = typeof date === 'string' ? new Date(date) : date;
+  return format(dateObj, 'MMM d, yyyy');
+}
+
+export function formatDateTime(date: string | Date): string {
+  const dateObj = typeof date === 'string' ? new Date(date) : date;
+  return format(dateObj, 'MMM d, yyyy h:mm a');
+}
+
+export function formatRelativeTime(date: string | Date): string {
+  const dateObj = typeof date === 'string' ? new Date(date) : date;
+  return formatDistanceToNow(dateObj, { addSuffix: true });
+}
+
+export function formatCoordinates(coordinates: string): string {
+  // Format coordinate string for better readability
+  if (!coordinates) return '';
+
+  // Assuming format like "0123:0456:0789:0012"
+  const parts = coordinates.split(':');
+  if (parts.length === 4) {
+    return parts.map(part => part.toUpperCase()).join(':');
+  }
+
+  return coordinates.toUpperCase();
+}
+
+export function formatStackSize(stackSize: number, quantity?: number): string {
+  if (!quantity) return stackSize.toString();
+
+  const stacks = Math.floor(quantity / stackSize);
+  const remainder = quantity % stackSize;
+
+  if (stacks === 0) {
+    return remainder.toString();
+  }
+
+  if (remainder === 0) {
+    return `${stacks} stack${stacks > 1 ? 's' : ''}`;
+  }
+
+  return `${stacks} stack${stacks > 1 ? 's' : ''} + ${remainder}`;
+}
+
+export function formatProfitMargin(buyPrice: number, sellPrice: number): string {
+  if (!buyPrice || !sellPrice) return 'N/A';
+
+  const margin = (sellPrice - buyPrice) / buyPrice;
+  return formatPercentage(margin);
+}
+
+export function formatRarity(rarity: string): string {
+  return rarity.charAt(0).toUpperCase() + rarity.slice(1);
+}

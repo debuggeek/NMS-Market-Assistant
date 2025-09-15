@@ -86,3 +86,7 @@ coverage/
 
 # Husky
 .husky/_
+
+# SQLite files
+*.db-shm
+*.db-wal

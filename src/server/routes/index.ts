@@ -4,6 +4,7 @@ import { systemsRouter } from './systems.js';
 import { pricesRouter } from './prices.js';
 import { priceAnalysisRouter } from './priceAnalysis.js';
 import { priceAlertsRouter } from './priceAlerts.js';
+import { tradeRoutesRouter } from './tradeRoutes.js';
 
 export const apiRouter = Router();
 
@@ -18,6 +19,7 @@ apiRouter.get('/', (req, res) => {
       prices: '/prices',
       analysis: '/analysis',
       alerts: '/alerts',
+      routes: '/routes',
     },
     docs: '/docs',
     timestamp: new Date().toISOString(),
@@ -30,3 +32,4 @@ apiRouter.use('/systems', systemsRouter);
 apiRouter.use('/prices', pricesRouter);
 apiRouter.use('/analysis', priceAnalysisRouter);
 apiRouter.use('/alerts', priceAlertsRouter);
+apiRouter.use('/routes', tradeRoutesRouter);

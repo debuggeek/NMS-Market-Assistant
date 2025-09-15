@@ -1,26 +1,73 @@
-import { useState } from 'react'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import Navigation from './components/Navigation';
+import { Dashboard, Items, Systems, Prices, TradeRoutes } from './pages';
+import { useAppStore } from './store';
+import { useEffect } from 'react';
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 5 * 60 * 1000, // 5 minutes
+      gcTime: 10 * 60 * 1000, // 10 minutes
+      retry: (failureCount, error) => {
+        // Don't retry on 4xx errors
+        if (error && typeof error === 'object' && 'status' in error) {
+          const status = (error as any).status;
+          if (status >= 400 && status < 500) return false;
+        }
+        return failureCount < 3;
+      },
+    },
+  },
+});
 
 function App() {
-  const [count, setCount] = useState(0)
+  const { theme, sidebarCollapsed } = useAppStore();
+
+  // Initialize theme on app load
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }, [theme]);
+
+  // Handle online/offline status
+  useEffect(() => {
+    const handleOnline = () => useAppStore.getState().setOnline(true);
+    const handleOffline = () => useAppStore.getState().setOnline(false);
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-      <div className="bg-white p-8 rounded-lg shadow-md text-center">
-        <h1 className="text-2xl font-bold text-gray-800 mb-4">
-          No Man's Sky Market Assistant
-        </h1>
-        <p className="text-gray-600 mb-6">
-          Track prices and optimize trade routes across the galaxy
-        </p>
-        <button
-          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          count is {count}
-        </button>
-      </div>
-    </div>
-  )
+    <QueryClientProvider client={queryClient}>
+      <Router>
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+          <Navigation />
+
+          {/* Main content */}
+          <div className={`transition-all duration-300 ${
+            sidebarCollapsed ? 'lg:ml-0' : 'lg:ml-64'
+          }`}>
+            <main className="min-h-screen">
+              <Routes>
+                <Route path="/" element={<Dashboard />} />
+                <Route path="/items" element={<Items />} />
+                <Route path="/systems" element={<Systems />} />
+                <Route path="/prices" element={<Prices />} />
+                <Route path="/trade-routes" element={<TradeRoutes />} />
+              </Routes>
+            </main>
+          </div>
+        </div>
+      </Router>
+    </QueryClientProvider>
+  );
 }
 
-export default App
+export default App;

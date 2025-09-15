@@ -2,6 +2,7 @@
 export { items } from './items';
 export { systems } from './systems';
 export { prices } from './prices';
+export { routeBookmarks, routeBookmarkNotes } from './bookmarks';
 
 // Export types for each table
 export type Item = typeof items.$inferSelect;
@@ -12,6 +13,12 @@ export type NewSystem = typeof systems.$inferInsert;
 
 export type Price = typeof prices.$inferSelect;
 export type NewPrice = typeof prices.$inferInsert;
+
+export type RouteBookmark = typeof routeBookmarks.$inferSelect;
+export type NewRouteBookmark = typeof routeBookmarks.$inferInsert;
+
+export type RouteBookmarkNote = typeof routeBookmarkNotes.$inferSelect;
+export type NewRouteBookmarkNote = typeof routeBookmarkNotes.$inferInsert;
 
 // Re-export common economy types and constants based on research
 export const ECONOMY_TYPES = [
