@@ -9,13 +9,13 @@ export interface SystemsState {
 }
 
 export interface SystemsActions {
-  setSystems: (systems: System[]) => void;
-  addSystem: (system: System) => void;
-  updateSystem: (id: string, updates: Partial<System>) => void;
-  deleteSystem: (id: string) => void;
-  selectSystem: (system: System | null) => void;
-  setSystemsLoading: (loading: boolean) => void;
-  setSystemsError: (error: string | null) => void;
+  setSystems: (_systems: System[]) => void;
+  addSystem: (_system: System) => void;
+  updateSystem: (_id: string, _updates: Partial<System>) => void;
+  deleteSystem: (_id: string) => void;
+  selectSystem: (_system: System | null) => void;
+  setSystemsLoading: (_loading: boolean) => void;
+  setSystemsError: (_error: string | null) => void;
   clearSystemsError: () => void;
 }
 

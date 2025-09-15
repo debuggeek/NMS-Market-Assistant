@@ -1,8 +1,10 @@
-// Export all schema definitions
-export { items } from './items';
-export { systems } from './systems';
-export { prices } from './prices';
-export { routeBookmarks, routeBookmarkNotes } from './bookmarks';
+// Import and export all schema definitions
+import { items } from './items';
+import { systems } from './systems';
+import { prices } from './prices';
+import { routeBookmarks, routeBookmarkNotes } from './bookmarks';
+
+export { items, systems, prices, routeBookmarks, routeBookmarkNotes };
 
 // Export types for each table
 export type Item = typeof items.$inferSelect;

@@ -7,7 +7,7 @@ import { ItemRepository } from '../repositories/ItemRepository.js';
 import { RouteBookmarkRepository } from '../repositories/RouteBookmarkRepository.js';
 import { validateRequest, commonSchemas } from '../middleware/validation.js';
 import { asyncHandler } from '../middleware/errorHandler.js';
-import { NotFoundError, ValidationError } from '../middleware/errorHandler.js';
+import { NotFoundError } from '../middleware/errorHandler.js';
 
 export const tradeRoutesRouter = Router();
 
@@ -326,7 +326,7 @@ tradeRoutesRouter.get('/efficiency/:routeId',
     })
   }),
   asyncHandler(async (req, res) => {
-    const { routeId } = req.params;
+    const { routeId: _routeId } = req.params;
 
     // For this endpoint, we'd need to implement route storage/caching
     // For now, return a placeholder response
@@ -425,7 +425,7 @@ tradeRoutesRouter.post('/bookmark',
     })
   }),
   asyncHandler(async (req, res) => {
-    const { routeId, routeType, name, description, tags, userId, sessionId } = req.body;
+    const { routeId: _routeId, routeType: _routeType, name: _name, description: _description, tags: _tags, userId: _userId, sessionId: _sessionId } = req.body;
 
     // For demo purposes, we'll need to reconstruct the route or store it differently
     // In a real implementation, you might cache routes or require full route data

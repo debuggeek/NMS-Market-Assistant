@@ -3,8 +3,8 @@ import type { ApiResponse, ErrorResponse, PaginatedResponse } from '../types';
 export class ApiError extends Error {
   constructor(
     message: string,
-    public status: number,
-    public response?: ErrorResponse
+    public _status: number,
+    public _response?: ErrorResponse
   ) {
     super(message);
     this.name = 'ApiError';
@@ -51,7 +51,7 @@ class ApiClient {
 
     const url = this.buildUrl(endpoint, params);
 
-    const config: RequestInit = {
+    const config = {
       method,
       headers: {
         ...this.defaultHeaders,

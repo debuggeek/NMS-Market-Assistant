@@ -1,5 +1,5 @@
 import { db } from '../db/connection';
-import { SQL, eq, and, or, isNull, isNotNull, desc, asc, sql, count } from 'drizzle-orm';
+import { SQL, eq, desc, asc, count } from 'drizzle-orm';
 
 export interface QueryOptions {
   limit?: number;
@@ -379,7 +379,7 @@ export abstract class BaseRepository<TEntity, TInsert = Omit<TEntity, 'id' | 'cr
   /**
    * Begin transaction
    */
-  async transaction<T>(callback: (tx: typeof db) => Promise<T>): Promise<T> {
+  async transaction<T>(callback: (_tx: typeof db) => Promise<T>): Promise<T> {
     return await this.db.transaction(callback);
   }
 }

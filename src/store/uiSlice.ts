@@ -18,16 +18,16 @@ export interface Notification {
 }
 
 export interface UIActions {
-  setTheme: (theme: 'light' | 'dark') => void;
+  setTheme: (_theme: 'light' | 'dark') => void;
   toggleTheme: () => void;
-  setSidebarCollapsed: (collapsed: boolean) => void;
+  setSidebarCollapsed: (_collapsed: boolean) => void;
   toggleSidebar: () => void;
-  openModal: (modalId: string) => void;
+  openModal: (_modalId: string) => void;
   closeModal: () => void;
-  addNotification: (notification: Omit<Notification, 'id' | 'timestamp'>) => void;
-  removeNotification: (id: string) => void;
+  addNotification: (_notification: Omit<Notification, 'id' | 'timestamp'>) => void;
+  removeNotification: (_id: string) => void;
   clearNotifications: () => void;
-  setOnline: (online: boolean) => void;
+  setOnline: (_online: boolean) => void;
 }
 
 export const uiSlice: StateCreator<

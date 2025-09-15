@@ -9,13 +9,13 @@ export interface ItemsState {
 }
 
 export interface ItemsActions {
-  setItems: (items: Item[]) => void;
-  addItem: (item: Item) => void;
-  updateItem: (id: string, updates: Partial<Item>) => void;
-  deleteItem: (id: string) => void;
-  selectItem: (item: Item | null) => void;
-  setItemsLoading: (loading: boolean) => void;
-  setItemsError: (error: string | null) => void;
+  setItems: (_items: Item[]) => void;
+  addItem: (_item: Item) => void;
+  updateItem: (_id: string, _updates: Partial<Item>) => void;
+  deleteItem: (_id: string) => void;
+  selectItem: (_item: Item | null) => void;
+  setItemsLoading: (_loading: boolean) => void;
+  setItemsError: (_error: string | null) => void;
   clearItemsError: () => void;
 }
 

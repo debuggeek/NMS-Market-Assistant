@@ -1,5 +1,5 @@
 import { eq, like, and, or, inArray, SQL, desc, asc } from 'drizzle-orm';
-import { BaseRepository, QueryOptions, PaginatedResult, PaginationOptions } from './BaseRepository';
+import { BaseRepository, PaginatedResult, PaginationOptions } from './BaseRepository';
 import { routeBookmarks, routeBookmarkNotes } from '../db/schema/bookmarks';
 import { systems } from '../db/schema/systems';
 import { items } from '../db/schema/items';

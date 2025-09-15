@@ -58,10 +58,10 @@ export interface RouteRecommendation {
 
 export class TradeRouteService {
   constructor(
-    private systemRepository: SystemRepository,
-    private priceRepository: PriceRepository,
-    private itemRepository: ItemRepository,
-    private bookmarkRepository?: RouteBookmarkRepository
+    private _systemRepository: SystemRepository,
+    private _priceRepository: PriceRepository,
+    private _itemRepository: ItemRepository,
+    private _bookmarkRepository?: RouteBookmarkRepository
   ) {}
 
   /**

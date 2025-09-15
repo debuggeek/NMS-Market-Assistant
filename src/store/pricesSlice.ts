@@ -15,15 +15,15 @@ export interface PricesState {
 }
 
 export interface PricesActions {
-  setPrices: (prices: Price[]) => void;
-  addPrice: (price: Price) => void;
-  updatePrice: (id: string, updates: Partial<Price>) => void;
-  deletePrice: (id: string) => void;
-  selectPrice: (price: Price | null) => void;
-  setPricesLoading: (loading: boolean) => void;
-  setPricesError: (error: string | null) => void;
+  setPrices: (_prices: Price[]) => void;
+  addPrice: (_price: Price) => void;
+  updatePrice: (_id: string, _updates: Partial<Price>) => void;
+  deletePrice: (_id: string) => void;
+  selectPrice: (_price: Price | null) => void;
+  setPricesLoading: (_loading: boolean) => void;
+  setPricesError: (_error: string | null) => void;
   clearPricesError: () => void;
-  setPriceFilters: (filters: Partial<PricesState['priceFilters']>) => void;
+  setPriceFilters: (_filters: Partial<PricesState['priceFilters']>) => void;
   clearPriceFilters: () => void;
 }
 
