@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+import { inArray } from 'drizzle-orm'
 import { db, runMigrations } from '@/server/db/connection'
 import { PriceRepository } from '@/server/repositories/PriceRepository'
 import { ItemRepository } from '@/server/repositories/ItemRepository'
@@ -39,17 +40,17 @@ describe('PriceRepository', () => {
     console.log('🧹 Cleaning up test environment...')
 
     if (createdPrices.length > 0) {
-      await db.delete(prices).where(prices.id.in(createdPrices))
+      await db.delete(prices).where(inArray(prices.id, createdPrices))
       createdPrices = []
     }
 
     if (createdItems.length > 0) {
-      await db.delete(items).where(items.id.in(createdItems))
+      await db.delete(items).where(inArray(items.id, createdItems))
       createdItems = []
     }
 
     if (createdSystems.length > 0) {
-      await db.delete(systems).where(systems.id.in(createdSystems))
+      await db.delete(systems).where(inArray(systems.id, createdSystems))
       createdSystems = []
     }
   })
@@ -90,6 +91,7 @@ describe('PriceRepository', () => {
         sellPrice: 700,
         stationType: 'space_station' as StationType,
         dataSource: 'manual_entry' as DataSource,
+        observedAt: new Date(),
       }
 
       const created = await priceRepository.create(priceData)
@@ -110,6 +112,7 @@ describe('PriceRepository', () => {
         sellPrice: 700,
         stationType: 'trading_post' as StationType,
         dataSource: 'save_file' as DataSource,
+        observedAt: new Date(),
       }
 
       const created = await priceRepository.create(priceData)
@@ -130,6 +133,7 @@ describe('PriceRepository', () => {
         sellPrice: 700,
         stationType: 'space_station' as StationType,
         dataSource: 'manual_entry' as DataSource,
+        observedAt: new Date(),
       }
 
       const created = await priceRepository.create(priceData)
@@ -195,6 +199,7 @@ describe('PriceRepository', () => {
         dataSource: 'manual_entry' as DataSource,
         supplyLevel: 'medium' as SupplyDemandLevel,
         demandLevel: 'high' as SupplyDemandLevel,
+        observedAt: new Date(),
       }
 
       const created = await priceRepository.create(priceData)
@@ -223,6 +228,7 @@ describe('PriceRepository', () => {
         buyPrice: 400, // Cheaper
         stationType: 'space_station' as StationType,
         dataSource: 'manual_entry' as DataSource,
+        observedAt: new Date(),
       }
 
       const priceData2: NewPrice = {
@@ -231,6 +237,7 @@ describe('PriceRepository', () => {
         buyPrice: 600, // More expensive
         stationType: 'trading_post' as StationType,
         dataSource: 'save_file' as DataSource,
+        observedAt: new Date(),
       }
 
       const created1 = await priceRepository.create(priceData1)
@@ -256,6 +263,7 @@ describe('PriceRepository', () => {
         sellPrice: 800, // Higher sell price
         stationType: 'space_station' as StationType,
         dataSource: 'manual_entry' as DataSource,
+        observedAt: new Date(),
       }
 
       const priceData2: NewPrice = {
@@ -264,6 +272,7 @@ describe('PriceRepository', () => {
         sellPrice: 600, // Lower sell price
         stationType: 'trading_post' as StationType,
         dataSource: 'save_file' as DataSource,
+        observedAt: new Date(),
       }
 
       const created1 = await priceRepository.create(priceData1)
@@ -326,6 +335,7 @@ describe('PriceRepository', () => {
         dataSource: 'save_file' as DataSource,
         reliability: 85,
         quantityAvailable: 100,
+        observedAt: new Date(),
       }
 
       // Create sell price (high)
@@ -337,6 +347,7 @@ describe('PriceRepository', () => {
         dataSource: 'save_file' as DataSource,
         reliability: 80,
         demandLevel: 'high' as SupplyDemandLevel,
+        observedAt: new Date(),
       }
 
       const createdBuy = await priceRepository.create(buyPriceData)
@@ -369,6 +380,7 @@ describe('PriceRepository', () => {
         dataSource: 'save_file' as DataSource,
         reliability: 90,
         profitMargin: 25.5,
+        observedAt: new Date(),
       }
 
       const priceData2: NewPrice = {
@@ -380,6 +392,7 @@ describe('PriceRepository', () => {
         dataSource: 'manual_entry' as DataSource,
         reliability: 75,
         profitMargin: 35.0,
+        observedAt: new Date(),
       }
 
       const created1 = await priceRepository.create(priceData1)
@@ -430,6 +443,7 @@ describe('PriceRepository', () => {
         buyPrice: 500,
         stationType: 'space_station' as StationType,
         dataSource: 'manual_entry' as DataSource,
+        observedAt: new Date(),
         isActive: false,
         updatedAt: oldDate,
       }
@@ -478,6 +492,7 @@ describe('PriceRepository', () => {
         supplyLevel: 'high' as SupplyDemandLevel,
         demandLevel: 'medium' as SupplyDemandLevel,
         reliability: 85,
+        observedAt: new Date(),
       }
 
       const created = await priceRepository.create(priceData)
@@ -512,6 +527,7 @@ describe('PriceRepository', () => {
         sellPrice: 700,
         stationType: 'space_station' as StationType,
         dataSource: 'manual_entry' as DataSource,
+        observedAt: new Date(),
       }
 
       const created = await priceRepository.create(priceData)

@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+import { inArray } from 'drizzle-orm'
 import { db, runMigrations } from '@/server/db/connection'
 import { SystemRepository } from '@/server/repositories/SystemRepository'
 import { systems } from '@/server/db/schema/systems'
@@ -18,7 +19,7 @@ describe('SystemRepository', () => {
   afterEach(async () => {
     console.log('🧹 Cleaning up test environment...')
     if (createdSystems.length > 0) {
-      await db.delete(systems).where(systems.id.in(createdSystems))
+      await db.delete(systems).where(inArray(systems.id, createdSystems))
       createdSystems = []
     }
   })

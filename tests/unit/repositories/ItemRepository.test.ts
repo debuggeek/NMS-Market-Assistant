@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+import { inArray } from 'drizzle-orm'
 import { db, runMigrations } from '@/server/db/connection'
 import { ItemRepository } from '@/server/repositories/ItemRepository'
 import { items } from '@/server/db/schema/items'
@@ -19,7 +20,7 @@ describe('ItemRepository', () => {
     console.log('🧹 Cleaning up test environment...')
     // Clean up created items
     if (createdItems.length > 0) {
-      await db.delete(items).where(items.id.in(createdItems))
+      await db.delete(items).where(inArray(items.id, createdItems))
       createdItems = []
     }
   })

@@ -1,57 +1,60 @@
-import { db } from '../db/connection';
-import { SQL, eq, desc, asc, count } from 'drizzle-orm';
+import { db } from '../db/connection'
+import { sql, eq, desc, asc, count, SQL } from 'drizzle-orm'
 
 export interface QueryOptions {
-  limit?: number;
-  offset?: number;
+  limit?: number
+  offset?: number
   orderBy?: {
-    column: string;
-    direction: 'asc' | 'desc';
-  };
-  where?: SQL<unknown>;
+    column: string
+    direction: 'asc' | 'desc'
+  }
+  where?: SQL<unknown>
 }
 
 export interface PaginationOptions {
-  page?: number;
-  pageSize?: number;
+  page?: number
+  pageSize?: number
 }
 
 export interface PaginatedResult<T> {
-  data: T[];
+  data: T[]
   pagination: {
-    page: number;
-    pageSize: number;
-    total: number;
-    totalPages: number;
-    hasNext: boolean;
-    hasPrevious: boolean;
-  };
+    page: number
+    pageSize: number
+    total: number
+    totalPages: number
+    hasNext: boolean
+    hasPrevious: boolean
+  }
 }
 
-export abstract class BaseRepository<TEntity, TInsert = Omit<TEntity, 'id' | 'createdAt' | 'updatedAt'>> {
-  protected db = db;
+export abstract class BaseRepository<
+  TEntity,
+  TInsert = Omit<TEntity, 'id' | 'createdAt' | 'updatedAt'>,
+> {
+  protected db = db
 
   /**
    * Get the table reference for this repository
    */
-  protected abstract getTable(): any;
+  protected abstract getTable(): any
 
   /**
    * Find entity by ID
    */
   async findById(id: number): Promise<TEntity | null> {
     try {
-      const table = this.getTable();
+      const table = this.getTable()
       const result = await this.db
         .select()
         .from(table)
         .where(eq(table.id, id))
-        .limit(1);
-      
-      return result[0] || null;
+        .limit(1)
+
+      return result[0] || null
     } catch (error) {
-      console.error(`Error finding entity by ID ${id}:`, error);
-      throw error;
+      console.error(`Error finding entity by ID ${id}:`, error)
+      throw error
     }
   }
 
@@ -59,17 +62,17 @@ export abstract class BaseRepository<TEntity, TInsert = Omit<TEntity, 'id' | 'cr
    * Find multiple entities by IDs
    */
   async findByIds(ids: number[]): Promise<TEntity[]> {
-    if (ids.length === 0) return [];
-    
+    if (ids.length === 0) return []
+
     try {
-      const table = this.getTable();
+      const table = this.getTable()
       return await this.db
         .select()
         .from(table)
-        .where(SQL.raw(`${table.id.name} IN (${ids.join(',')})`));
+        .where(sql(`${table.id.name} IN (${ids.join(',')})`))
     } catch (error) {
-      console.error('Error finding entities by IDs:', error);
-      throw error;
+      console.error('Error finding entities by IDs:', error)
+      throw error
     }
   }
 
@@ -78,30 +81,30 @@ export abstract class BaseRepository<TEntity, TInsert = Omit<TEntity, 'id' | 'cr
    */
   async findAll(options: QueryOptions = {}): Promise<TEntity[]> {
     try {
-      const table = this.getTable();
-      let query = this.db.select().from(table);
+      const table = this.getTable()
+      let query = this.db.select().from(table)
 
       if (options.where) {
-        query = query.where(options.where);
+        query = query.where(options.where)
       }
 
       if (options.orderBy) {
-        const direction = options.orderBy.direction === 'desc' ? desc : asc;
-        query = query.orderBy(direction(table[options.orderBy.column]));
+        const direction = options.orderBy.direction === 'desc' ? desc : asc
+        query = query.orderBy(direction(table[options.orderBy.column]))
       }
 
       if (options.limit) {
-        query = query.limit(options.limit);
+        query = query.limit(options.limit)
       }
 
       if (options.offset) {
-        query = query.offset(options.offset);
+        query = query.offset(options.offset)
       }
 
-      return await query;
+      return await query
     } catch (error) {
-      console.error('Error finding all entities:', error);
-      throw error;
+      console.error('Error finding all entities:', error)
+      throw error
     }
   }
 
@@ -112,33 +115,31 @@ export abstract class BaseRepository<TEntity, TInsert = Omit<TEntity, 'id' | 'cr
     paginationOptions: PaginationOptions = {},
     queryOptions: Omit<QueryOptions, 'limit' | 'offset'> = {}
   ): Promise<PaginatedResult<TEntity>> {
-    const page = paginationOptions.page || 1;
-    const pageSize = paginationOptions.pageSize || 20;
-    const offset = (page - 1) * pageSize;
+    const page = paginationOptions.page || 1
+    const pageSize = paginationOptions.pageSize || 20
+    const offset = (page - 1) * pageSize
 
     try {
-      const table = this.getTable();
-      
+      const table = this.getTable()
+
       // Get total count
-      let countQuery = this.db
-        .select({ count: count() })
-        .from(table);
+      let countQuery = this.db.select({ count: count() }).from(table)
 
       if (queryOptions.where) {
-        countQuery = countQuery.where(queryOptions.where);
+        countQuery = countQuery.where(queryOptions.where)
       }
 
-      const totalResult = await countQuery;
-      const total = Number(totalResult[0].count);
+      const totalResult = await countQuery
+      const total = Number(totalResult[0].count)
 
       // Get paginated data
       const data = await this.findAll({
         ...queryOptions,
         limit: pageSize,
-        offset
-      });
+        offset,
+      })
 
-      const totalPages = Math.ceil(total / pageSize);
+      const totalPages = Math.ceil(total / pageSize)
 
       return {
         data,
@@ -148,12 +149,12 @@ export abstract class BaseRepository<TEntity, TInsert = Omit<TEntity, 'id' | 'cr
           total,
           totalPages,
           hasNext: page < totalPages,
-          hasPrevious: page > 1
-        }
-      };
+          hasPrevious: page > 1,
+        },
+      }
     } catch (error) {
-      console.error('Error finding paginated entities:', error);
-      throw error;
+      console.error('Error finding paginated entities:', error)
+      throw error
     }
   }
 
@@ -162,16 +163,13 @@ export abstract class BaseRepository<TEntity, TInsert = Omit<TEntity, 'id' | 'cr
    */
   async create(data: TInsert): Promise<TEntity> {
     try {
-      const table = this.getTable();
-      const result = await this.db
-        .insert(table)
-        .values(data)
-        .returning();
-      
-      return result[0];
+      const table = this.getTable()
+      const result = await this.db.insert(table).values(data).returning()
+
+      return result[0]
     } catch (error) {
-      console.error('Error creating entity:', error);
-      throw error;
+      console.error('Error creating entity:', error)
+      throw error
     }
   }
 
@@ -179,19 +177,16 @@ export abstract class BaseRepository<TEntity, TInsert = Omit<TEntity, 'id' | 'cr
    * Create multiple entities
    */
   async createMany(data: TInsert[]): Promise<TEntity[]> {
-    if (data.length === 0) return [];
-    
+    if (data.length === 0) return []
+
     try {
-      const table = this.getTable();
-      const result = await this.db
-        .insert(table)
-        .values(data)
-        .returning();
-      
-      return result;
+      const table = this.getTable()
+      const result = await this.db.insert(table).values(data).returning()
+
+      return result
     } catch (error) {
-      console.error('Error creating multiple entities:', error);
-      throw error;
+      console.error('Error creating multiple entities:', error)
+      throw error
     }
   }
 
@@ -200,35 +195,38 @@ export abstract class BaseRepository<TEntity, TInsert = Omit<TEntity, 'id' | 'cr
    */
   async update(id: number, data: Partial<TInsert>): Promise<TEntity | null> {
     try {
-      const table = this.getTable();
+      const table = this.getTable()
       const result = await this.db
         .update(table)
         .set({ ...data, updatedAt: new Date() })
         .where(eq(table.id, id))
-        .returning();
-      
-      return result[0] || null;
+        .returning()
+
+      return result[0] || null
     } catch (error) {
-      console.error(`Error updating entity with ID ${id}:`, error);
-      throw error;
+      console.error(`Error updating entity with ID ${id}:`, error)
+      throw error
     }
   }
 
   /**
    * Update multiple entities
    */
-  async updateMany(where: SQL<unknown>, data: Partial<TInsert>): Promise<number> {
+  async updateMany(
+    where: SQL<unknown>,
+    data: Partial<TInsert>
+  ): Promise<number> {
     try {
-      const table = this.getTable();
+      const table = this.getTable()
       const result = await this.db
         .update(table)
         .set({ ...data, updatedAt: new Date() })
-        .where(where);
-      
-      return result.changes;
+        .where(where)
+
+      return result.changes
     } catch (error) {
-      console.error('Error updating multiple entities:', error);
-      throw error;
+      console.error('Error updating multiple entities:', error)
+      throw error
     }
   }
 
@@ -237,15 +235,13 @@ export abstract class BaseRepository<TEntity, TInsert = Omit<TEntity, 'id' | 'cr
    */
   async delete(id: number): Promise<boolean> {
     try {
-      const table = this.getTable();
-      const result = await this.db
-        .delete(table)
-        .where(eq(table.id, id));
-      
-      return result.changes > 0;
+      const table = this.getTable()
+      const result = await this.db.delete(table).where(eq(table.id, id))
+
+      return result.changes > 0
     } catch (error) {
-      console.error(`Error deleting entity with ID ${id}:`, error);
-      throw error;
+      console.error(`Error deleting entity with ID ${id}:`, error)
+      throw error
     }
   }
 
@@ -254,16 +250,16 @@ export abstract class BaseRepository<TEntity, TInsert = Omit<TEntity, 'id' | 'cr
    */
   async softDelete(id: number): Promise<boolean> {
     try {
-      const table = this.getTable();
+      const table = this.getTable()
       const result = await this.db
         .update(table)
         .set({ isActive: false, updatedAt: new Date() })
-        .where(eq(table.id, id));
-      
-      return result.changes > 0;
+        .where(eq(table.id, id))
+
+      return result.changes > 0
     } catch (error) {
-      console.error(`Error soft deleting entity with ID ${id}:`, error);
-      throw error;
+      console.error(`Error soft deleting entity with ID ${id}:`, error)
+      throw error
     }
   }
 
@@ -272,16 +268,16 @@ export abstract class BaseRepository<TEntity, TInsert = Omit<TEntity, 'id' | 'cr
    */
   async restore(id: number): Promise<boolean> {
     try {
-      const table = this.getTable();
+      const table = this.getTable()
       const result = await this.db
         .update(table)
         .set({ isActive: true, updatedAt: new Date() })
-        .where(eq(table.id, id));
-      
-      return result.changes > 0;
+        .where(eq(table.id, id))
+
+      return result.changes > 0
     } catch (error) {
-      console.error(`Error restoring entity with ID ${id}:`, error);
-      throw error;
+      console.error(`Error restoring entity with ID ${id}:`, error)
+      throw error
     }
   }
 
@@ -290,20 +286,18 @@ export abstract class BaseRepository<TEntity, TInsert = Omit<TEntity, 'id' | 'cr
    */
   async count(where?: SQL<unknown>): Promise<number> {
     try {
-      const table = this.getTable();
-      let query = this.db
-        .select({ count: SQL.raw('COUNT(*)') })
-        .from(table);
+      const table = this.getTable()
+      let query = this.db.select({ count: sql('COUNT(*)') }).from(table)
 
       if (where) {
-        query = query.where(where);
+        query = query.where(where)
       }
 
-      const result = await query;
-      return Number(result[0].count);
+      const result = await query
+      return Number(result[0].count)
     } catch (error) {
-      console.error('Error counting entities:', error);
-      throw error;
+      console.error('Error counting entities:', error)
+      throw error
     }
   }
 
@@ -312,17 +306,17 @@ export abstract class BaseRepository<TEntity, TInsert = Omit<TEntity, 'id' | 'cr
    */
   async exists(id: number): Promise<boolean> {
     try {
-      const table = this.getTable();
+      const table = this.getTable()
       const result = await this.db
         .select({ id: table.id })
         .from(table)
         .where(eq(table.id, id))
-        .limit(1);
-      
-      return result.length > 0;
+        .limit(1)
+
+      return result.length > 0
     } catch (error) {
-      console.error(`Error checking if entity exists with ID ${id}:`, error);
-      throw error;
+      console.error(`Error checking if entity exists with ID ${id}:`, error)
+      throw error
     }
   }
 
@@ -331,17 +325,13 @@ export abstract class BaseRepository<TEntity, TInsert = Omit<TEntity, 'id' | 'cr
    */
   async findOne(where: SQL<unknown>): Promise<TEntity | null> {
     try {
-      const table = this.getTable();
-      const result = await this.db
-        .select()
-        .from(table)
-        .where(where)
-        .limit(1);
-      
-      return result[0] || null;
+      const table = this.getTable()
+      const result = await this.db.select().from(table).where(where).limit(1)
+
+      return result[0] || null
     } catch (error) {
-      console.error('Error finding one entity:', error);
-      throw error;
+      console.error('Error finding one entity:', error)
+      throw error
     }
   }
 
@@ -353,14 +343,14 @@ export abstract class BaseRepository<TEntity, TInsert = Omit<TEntity, 'id' | 'cr
     value: TEntity[K]
   ): Promise<TEntity[]> {
     try {
-      const table = this.getTable();
+      const table = this.getTable()
       return await this.db
         .select()
         .from(table)
-        .where(eq(table[field as string], value));
+        .where(eq(table[field as string], value))
     } catch (error) {
-      console.error(`Error finding entities by field ${String(field)}:`, error);
-      throw error;
+      console.error(`Error finding entities by field ${String(field)}:`, error)
+      throw error
     }
   }
 
@@ -369,10 +359,10 @@ export abstract class BaseRepository<TEntity, TInsert = Omit<TEntity, 'id' | 'cr
    */
   async raw<T = any>(sql: string, params: any[] = []): Promise<T[]> {
     try {
-      return this.db.all(SQL.raw(sql, params));
+      return this.db.all(sql(sql, params))
     } catch (error) {
-      console.error('Error executing raw query:', error);
-      throw error;
+      console.error('Error executing raw query:', error)
+      throw error
     }
   }
 
@@ -380,6 +370,6 @@ export abstract class BaseRepository<TEntity, TInsert = Omit<TEntity, 'id' | 'cr
    * Begin transaction
    */
   async transaction<T>(callback: (_tx: typeof db) => Promise<T>): Promise<T> {
-    return await this.db.transaction(callback);
+    return await this.db.transaction(callback)
   }
 }
