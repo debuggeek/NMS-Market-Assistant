@@ -132,7 +132,7 @@ export class Price {
     const economyInfo = system.getEconomyDescription();
     
     // Base price modification from economy
-    let modifier = type === 'buy' ? economyInfo.buyModifier : economyInfo.sellModifier;
+    const modifier = type === 'buy' ? economyInfo.buyModifier : economyInfo.sellModifier;
     
     // Station type modifiers
     const stationModifiers = {
