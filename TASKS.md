@@ -334,28 +334,28 @@ matching current stack
 **Description:** Connect existing form components to main data entry pages for
 complete user workflow
 
-- [ ] Update Items page with data table, add/edit functionality, and form
+- [x] Update Items page with data table, add/edit functionality, and form
       integration
-- [ ] Update Systems page with data table, add/edit functionality, and form
+- [x] Update Systems page with data table, add/edit functionality, and form
       integration
-- [ ] Update Prices page with data table, add/edit functionality, and form
+- [x] Update Prices page with data table, add/edit functionality, and form
       integration
-- [ ] Add "Add New" buttons that open form components in modals
-- [ ] Implement edit functionality using existing ItemForm, SystemForm, and
+- [x] Add "Add New" buttons that open form components in modals
+- [x] Implement edit functionality using existing ItemForm, SystemForm, and
       PriceForm
-- [ ] Connect pages to import/export functionality from Task 5.1
-- [ ] Add search, filtering, and sorting capabilities to data tables
-- [ ] Implement proper loading states and error handling for data operations
+- [x] Connect pages to import/export functionality from Task 5.1
+- [x] Add search, filtering, and sorting capabilities to data tables
+- [x] Implement proper loading states and error handling for data operations
 
 **Acceptance Criteria:**
 
-- [ ] Users can view existing data in organized tables
-- [ ] "Add New" buttons open properly configured forms
-- [ ] Edit functionality works for all data types (items, systems, prices)
-- [ ] Import/Export features accessible from data entry pages
-- [ ] Search and filtering responsive and intuitive
-- [ ] Error states handled gracefully with user feedback
-- [ ] Mobile-responsive design maintained across all pages
+- ✅ Users can view existing data in organized tables
+- ✅ "Add New" buttons open properly configured forms
+- ✅ Edit functionality works for all data types (items, systems, prices)
+- ✅ Import/Export features accessible from data entry pages
+- ✅ Search and filtering responsive and intuitive
+- ✅ Error states handled gracefully with user feedback
+- ✅ Mobile-responsive design maintained across all pages
 
 ---
 
