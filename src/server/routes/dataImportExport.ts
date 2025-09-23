@@ -6,7 +6,7 @@ import { DataSharingService } from '../services/DataSharingService.js'
 import { ItemRepository } from '../repositories/ItemRepository.js'
 import { SystemRepository } from '../repositories/SystemRepository.js'
 import { PriceRepository } from '../repositories/PriceRepository.js'
-import { validateRequestBody } from '../middleware/validation.js'
+import { validateRequest } from '../middleware/validation.js'
 import { z } from 'zod'
 import * as path from 'path'
 import * as fs from 'fs/promises'
@@ -204,7 +204,7 @@ router.get('/export', async (req, res) => {
  */
 router.post(
   '/export/filtered',
-  validateRequestBody(exportFilterSchema),
+  validateRequest({ body: exportFilterSchema }),
   async (req, res) => {
     try {
       const filters = req.body
@@ -319,7 +319,7 @@ router.post('/import', upload.single('file'), async (req, res) => {
  */
 router.post(
   '/backup',
-  validateRequestBody(backupPathSchema),
+  validateRequest({ body: backupPathSchema }),
   async (req, res) => {
     try {
       const { path: backupPath } = req.body
@@ -1047,7 +1047,7 @@ router.post('/bulk/toggle-active', async (req, res) => {
  */
 router.post(
   '/share',
-  validateRequestBody(shareOptionsSchema),
+  validateRequest({ body: shareOptionsSchema }),
   async (req, res) => {
     try {
       const result = await sharingService.createShare(req.body)
