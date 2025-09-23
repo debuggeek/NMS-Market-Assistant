@@ -140,27 +140,19 @@ export class PriceRepository extends BaseRepository<Price, NewPrice> {
       }
 
       if (options.minBuyPrice) {
-        conditions.push(
-          sql(`${prices.buyPrice.name} >= ${options.minBuyPrice}`)
-        )
+        conditions.push(sql`${prices.buyPrice} >= ${options.minBuyPrice}`)
       }
 
       if (options.maxBuyPrice) {
-        conditions.push(
-          sql(`${prices.buyPrice.name} <= ${options.maxBuyPrice}`)
-        )
+        conditions.push(sql`${prices.buyPrice} <= ${options.maxBuyPrice}`)
       }
 
       if (options.minSellPrice) {
-        conditions.push(
-          sql(`${prices.sellPrice.name} >= ${options.minSellPrice}`)
-        )
+        conditions.push(sql`${prices.sellPrice} >= ${options.minSellPrice}`)
       }
 
       if (options.maxSellPrice) {
-        conditions.push(
-          sql(`${prices.sellPrice.name} <= ${options.maxSellPrice}`)
-        )
+        conditions.push(sql`${prices.sellPrice} <= ${options.maxSellPrice}`)
       }
 
       if (options.supplyLevel) {
@@ -176,9 +168,7 @@ export class PriceRepository extends BaseRepository<Price, NewPrice> {
       }
 
       if (options.minReliability) {
-        conditions.push(
-          sql(`${prices.reliability.name} >= ${options.minReliability}`)
-        )
+        conditions.push(sql`${prices.reliability} >= ${options.minReliability}`)
       }
 
       if (options.maxAgeHours) {
@@ -186,7 +176,7 @@ export class PriceRepository extends BaseRepository<Price, NewPrice> {
           Date.now() - options.maxAgeHours * 60 * 60 * 1000
         )
         conditions.push(
-          sql(`${prices.observedAt.name} >= '${cutoffTime.toISOString()}'`)
+          sql`${prices.observedAt} >= ${cutoffTime.toISOString()}`
         )
       }
 
@@ -238,7 +228,7 @@ export class PriceRepository extends BaseRepository<Price, NewPrice> {
       where: and(
         eq(prices.itemId, itemId),
         eq(prices.isActive, true),
-        sql(`${prices.buyPrice.name} IS NOT NULL`)
+        sql`${prices.buyPrice} IS NOT NULL`
       ),
       orderBy: {
         column: 'buyPrice',
@@ -259,7 +249,7 @@ export class PriceRepository extends BaseRepository<Price, NewPrice> {
       where: and(
         eq(prices.itemId, itemId),
         eq(prices.isActive, true),
-        sql(`${prices.sellPrice.name} IS NOT NULL`)
+        sql`${prices.sellPrice} IS NOT NULL`
       ),
       orderBy: {
         column: 'sellPrice',
@@ -435,20 +425,18 @@ export class PriceRepository extends BaseRepository<Price, NewPrice> {
     try {
       const result = await this.db
         .select({
-          minBuyPrice: sql('MIN(buy_price)'),
-          maxBuyPrice: sql('MAX(buy_price)'),
-          avgBuyPrice: sql('AVG(buy_price)'),
-          buyCount: sql('COUNT(CASE WHEN buy_price IS NOT NULL THEN 1 END)'),
-          minSellPrice: sql('MIN(sell_price)'),
-          maxSellPrice: sql('MAX(sell_price)'),
-          avgSellPrice: sql('AVG(sell_price)'),
-          sellCount: sql('COUNT(CASE WHEN sell_price IS NOT NULL THEN 1 END)'),
-          maxProfitMargin: sql('MAX(profit_margin)'),
-          totalEntries: sql('COUNT(*)'),
-          avgReliability: sql('AVG(reliability)'),
-          freshDataCount: sql(
-            `COUNT(CASE WHEN datetime(observed_at) > datetime('now', '-24 hours') THEN 1 END)`
-          ),
+          minBuyPrice: sql`MIN(buy_price)`,
+          maxBuyPrice: sql`MAX(buy_price)`,
+          avgBuyPrice: sql`AVG(buy_price)`,
+          buyCount: sql`COUNT(CASE WHEN buy_price IS NOT NULL THEN 1 END)`,
+          minSellPrice: sql`MIN(sell_price)`,
+          maxSellPrice: sql`MAX(sell_price)`,
+          avgSellPrice: sql`AVG(sell_price)`,
+          sellCount: sql`COUNT(CASE WHEN sell_price IS NOT NULL THEN 1 END)`,
+          maxProfitMargin: sql`MAX(profit_margin)`,
+          totalEntries: sql`COUNT(*)`,
+          avgReliability: sql`AVG(reliability)`,
+          freshDataCount: sql`COUNT(CASE WHEN datetime(observed_at) > datetime('now', '-24 hours') THEN 1 END)`,
         })
         .from(prices)
         .where(and(eq(prices.itemId, itemId), eq(prices.isActive, true)))
@@ -495,8 +483,8 @@ export class PriceRepository extends BaseRepository<Price, NewPrice> {
       where: and(
         eq(prices.isActive, true),
         or(
-          sql(`${prices.expiresAt.name} < '${new Date().toISOString()}'`),
-          sql(`${prices.observedAt.name} < '${cutoffTime.toISOString()}'`)
+          sql`${prices.expiresAt} < ${new Date().toISOString()}`,
+          sql`${prices.observedAt} < ${cutoffTime.toISOString()}`
         )
       ),
     })
@@ -514,7 +502,7 @@ export class PriceRepository extends BaseRepository<Price, NewPrice> {
         .where(
           and(
             eq(prices.isActive, false),
-            sql(`${prices.updatedAt.name} < '${cutoffTime.toISOString()}'`)
+            sql`${prices.updatedAt} < ${cutoffTime.toISOString()}`
           )
         )
 
@@ -533,18 +521,18 @@ export class PriceRepository extends BaseRepository<Price, NewPrice> {
       const result = await this.db
         .update(prices)
         .set({
-          reliability: sql(`
-            CASE 
-              WHEN data_source = 'save_file' THEN 
-                GREATEST(50, 100 - (julianday('now') - julianday(observed_at)) * 24 * 2)
-              WHEN data_source = 'manual_entry' THEN 
-                GREATEST(30, 80 - (julianday('now') - julianday(observed_at)) * 24 * 3)
-              WHEN data_source = 'community_api' THEN 
-                GREATEST(20, 70 - (julianday('now') - julianday(observed_at)) * 24 * 4)
-              ELSE 
-                GREATEST(10, 50 - (julianday('now') - julianday(observed_at)) * 24 * 5)
+          reliability: sql`
+            CASE
+              WHEN data_source = 'save_file' THEN
+                MAX(50, 100 - (julianday('now') - julianday(observed_at)) * 24 * 2)
+              WHEN data_source = 'manual_entry' THEN
+                MAX(30, 80 - (julianday('now') - julianday(observed_at)) * 24 * 3)
+              WHEN data_source = 'community_api' THEN
+                MAX(20, 70 - (julianday('now') - julianday(observed_at)) * 24 * 4)
+              ELSE
+                MAX(10, 50 - (julianday('now') - julianday(observed_at)) * 24 * 5)
             END
-          `),
+          `,
           updatedAt: new Date(),
         })
         .where(eq(prices.isActive, true))
@@ -624,9 +612,7 @@ export class PriceRepository extends BaseRepository<Price, NewPrice> {
       const cutoffTime = new Date(
         Date.now() - searchOptions.maxAgeHours * 60 * 60 * 1000
       )
-      conditions.push(
-        sql(`${prices.observedAt.name} >= '${cutoffTime.toISOString()}'`)
-      )
+      conditions.push(sql`${prices.observedAt} >= ${cutoffTime.toISOString()}`)
     }
 
     const whereClause = and(...conditions)

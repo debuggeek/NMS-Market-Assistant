@@ -69,7 +69,7 @@ export abstract class BaseRepository<
       return await this.db
         .select()
         .from(table)
-        .where(sql(`${table.id.name} IN (${ids.join(',')})`))
+        .where(sql`${table.id} IN (${sql.raw(ids.join(','))})`)
     } catch (error) {
       console.error('Error finding entities by IDs:', error)
       throw error
@@ -357,9 +357,9 @@ export abstract class BaseRepository<
   /**
    * Execute raw SQL query
    */
-  async raw<T = any>(sql: string, params: any[] = []): Promise<T[]> {
+  async raw<T = any>(sqlQuery: string, params: any[] = []): Promise<T[]> {
     try {
-      return this.db.all(sql(sql, params))
+      return this.db.all(sql.raw(sqlQuery), ...params)
     } catch (error) {
       console.error('Error executing raw query:', error)
       throw error

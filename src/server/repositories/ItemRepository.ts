@@ -71,8 +71,8 @@ export class ItemRepository extends BaseRepository<Item, NewItem> {
   async findByValueRange(minValue: number, maxValue: number): Promise<Item[]> {
     return await this.findAll({
       where: and(
-        sql(`${items.baseValue.name} >= ${minValue}`),
-        sql(`${items.baseValue.name} <= ${maxValue}`)
+        sql`${items.baseValue} >= ${minValue}`,
+        sql`${items.baseValue} <= ${maxValue}`
       ),
     })
   }
@@ -110,10 +110,10 @@ export class ItemRepository extends BaseRepository<Item, NewItem> {
       const result = await this.db
         .select({
           category: items.category,
-          count: sql('COUNT(*)'),
-          avgValue: sql('AVG(base_value)'),
-          minValue: sql('MIN(base_value)'),
-          maxValue: sql('MAX(base_value)'),
+          count: sql`COUNT(*)`,
+          avgValue: sql`AVG(base_value)`,
+          minValue: sql`MIN(base_value)`,
+          maxValue: sql`MAX(base_value)`,
         })
         .from(items)
         .where(eq(items.isActive, true))
@@ -147,7 +147,7 @@ export class ItemRepository extends BaseRepository<Item, NewItem> {
       const result = await this.db
         .select({
           tier: items.rarityTier,
-          count: sql('COUNT(*)'),
+          count: sql`COUNT(*)`,
         })
         .from(items)
         .where(eq(items.isActive, true))
@@ -201,7 +201,7 @@ export class ItemRepository extends BaseRepository<Item, NewItem> {
     return await this.findAll({
       where: and(
         eq(items.isActive, true),
-        sql(`${items.baseValue.name} > 1000`) // Only items worth more than 1000 units
+        sql`${items.baseValue} > 1000` // Only items worth more than 1000 units
       ),
       orderBy: {
         column: 'baseValue',
@@ -235,27 +235,19 @@ export class ItemRepository extends BaseRepository<Item, NewItem> {
     }
 
     if (searchOptions.minBaseValue !== undefined) {
-      conditions.push(
-        sql(`${items.baseValue.name} >= ${searchOptions.minBaseValue}`)
-      )
+      conditions.push(sql`${items.baseValue} >= ${searchOptions.minBaseValue}`)
     }
 
     if (searchOptions.maxBaseValue !== undefined) {
-      conditions.push(
-        sql(`${items.baseValue.name} <= ${searchOptions.maxBaseValue}`)
-      )
+      conditions.push(sql`${items.baseValue} <= ${searchOptions.maxBaseValue}`)
     }
 
     if (searchOptions.minStackSize !== undefined) {
-      conditions.push(
-        sql(`${items.stackSize.name} >= ${searchOptions.minStackSize}`)
-      )
+      conditions.push(sql`${items.stackSize} >= ${searchOptions.minStackSize}`)
     }
 
     if (searchOptions.maxStackSize !== undefined) {
-      conditions.push(
-        sql(`${items.stackSize.name} <= ${searchOptions.maxStackSize}`)
-      )
+      conditions.push(sql`${items.stackSize} <= ${searchOptions.maxStackSize}`)
     }
 
     if (searchOptions.isActive !== undefined) {
@@ -291,10 +283,8 @@ export class ItemRepository extends BaseRepository<Item, NewItem> {
       where: and(
         eq(items.category, item.category),
         eq(items.isActive, true),
-        sql(`${items.id.name} != ${itemId}`),
-        sql(
-          `${items.baseValue.name} BETWEEN ${item.baseValue - valueRange} AND ${item.baseValue + valueRange}`
-        )
+        sql`${items.id} != ${itemId}`,
+        sql`${items.baseValue} BETWEEN ${item.baseValue - valueRange} AND ${item.baseValue + valueRange}`
       ),
       orderBy: {
         column: 'baseValue',
@@ -313,12 +303,8 @@ export class ItemRepository extends BaseRepository<Item, NewItem> {
       const result = await this.db
         .select()
         .from(items)
-        .where(
-          and(eq(items.isActive, true), sql(`${items.baseValue.name} > 500`))
-        )
-        .orderBy(
-          sql(`(${items.baseValue.name} * 1.0 / ${items.stackSize.name}) DESC`)
-        )
+        .where(and(eq(items.isActive, true), sql`${items.baseValue} > 500`))
+        .orderBy(sql`(${items.baseValue} * 1.0 / ${items.stackSize}) DESC`)
         .limit(limit)
 
       return result
@@ -348,12 +334,12 @@ export class ItemRepository extends BaseRepository<Item, NewItem> {
       const duplicates = await this.db
         .select({
           name: items.name,
-          count: sql('COUNT(*)'),
-          ids: sql('GROUP_CONCAT(id)'),
+          count: sql`COUNT(*)`,
+          ids: sql`GROUP_CONCAT(id)`,
         })
         .from(items)
         .groupBy(items.name)
-        .having(sql('COUNT(*) > 1'))
+        .having(sql`COUNT(*) > 1`)
 
       return duplicates.map(d => ({
         name: d.name,

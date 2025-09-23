@@ -109,23 +109,23 @@ export class SystemRepository extends BaseRepository<System, NewSystem> {
         .where(
           and(
             eq(systems.isActive, true),
-            sql(`
+            sql`
               SQRT(
                 POWER(COALESCE(galactic_coord_x, 0) - ${centerX}, 2) +
                 POWER(COALESCE(galactic_coord_y, 0) - ${centerY}, 2) +
                 POWER(COALESCE(galactic_coord_z, 0) - ${centerZ}, 2)
               ) <= ${radius}
-            `)
+            `
           )
         )
         .orderBy(
-          sql(`
+          sql`
           SQRT(
             POWER(COALESCE(galactic_coord_x, 0) - ${centerX}, 2) +
             POWER(COALESCE(galactic_coord_y, 0) - ${centerY}, 2) +
             POWER(COALESCE(galactic_coord_z, 0) - ${centerZ}, 2)
           )
-        `)
+        `
         )
 
       return result
@@ -153,24 +153,24 @@ export class SystemRepository extends BaseRepository<System, NewSystem> {
       const result = await this.db
         .select({
           system: systems,
-          distance: sql(`
+          distance: sql`
             SQRT(
               POWER(COALESCE(galactic_coord_x, 0) - ${x}, 2) +
               POWER(COALESCE(galactic_coord_y, 0) - ${y}, 2) +
               POWER(COALESCE(galactic_coord_z, 0) - ${z}, 2)
             )
-          `),
+          `,
         })
         .from(systems)
         .where(eq(systems.isActive, true))
         .orderBy(
-          sql(`
+          sql`
           SQRT(
             POWER(COALESCE(galactic_coord_x, 0) - ${x}, 2) +
             POWER(COALESCE(galactic_coord_y, 0) - ${y}, 2) +
             POWER(COALESCE(galactic_coord_z, 0) - ${z}, 2)
           )
-        `)
+        `
         )
         .limit(limit)
 
@@ -216,9 +216,9 @@ export class SystemRepository extends BaseRepository<System, NewSystem> {
       const result = await this.db
         .select({
           economyType: systems.economyType,
-          totalSystems: sql('COUNT(*)'),
-          averageStrength: sql('AVG(economy_strength)'),
-          strengthDistribution: sql('GROUP_CONCAT(economy_strength)'),
+          totalSystems: sql`COUNT(*)`,
+          averageStrength: sql`AVG(economy_strength)`,
+          strengthDistribution: sql`GROUP_CONCAT(economy_strength)`,
         })
         .from(systems)
         .where(eq(systems.isActive, true))
@@ -303,7 +303,7 @@ export class SystemRepository extends BaseRepository<System, NewSystem> {
     const conditions = [
       eq(systems.isActive, true),
       eq(systems.hasSpaceStation, true),
-      sql(`${systems.economyStrength.name} >= 2`), // Average or strong economy
+      sql`${systems.economyStrength} >= 2`, // Average or strong economy
     ]
 
     if (economyTypes && economyTypes.length > 0) {
@@ -328,7 +328,7 @@ export class SystemRepository extends BaseRepository<System, NewSystem> {
       where: and(
         eq(systems.isActive, true),
         eq(systems.isOutlawSystem, false),
-        sql(`COALESCE(${systems.conflictLevel.name}, 1) <= 1`)
+        sql`COALESCE(${systems.conflictLevel}, 1) <= 1`
       ),
       orderBy: {
         column: 'economyStrength',
@@ -364,17 +364,13 @@ export class SystemRepository extends BaseRepository<System, NewSystem> {
 
     if (searchOptions.minConflictLevel !== undefined) {
       conditions.push(
-        sql(
-          `COALESCE(${systems.conflictLevel.name}, 0) >= ${searchOptions.minConflictLevel}`
-        )
+        sql`COALESCE(${systems.conflictLevel}, 0) >= ${searchOptions.minConflictLevel}`
       )
     }
 
     if (searchOptions.maxConflictLevel !== undefined) {
       conditions.push(
-        sql(
-          `COALESCE(${systems.conflictLevel.name}, 0) <= ${searchOptions.maxConflictLevel}`
-        )
+        sql`COALESCE(${systems.conflictLevel}, 0) <= ${searchOptions.maxConflictLevel}`
       )
     }
 

@@ -549,6 +549,7 @@ describe('PriceRepository', () => {
         sellPrice: 700,
         stationType: 'space_station' as StationType,
         dataSource: 'manual_entry' as DataSource,
+        observedAt: new Date(),
       }
 
       const priceData2: NewPrice = {
@@ -558,6 +559,7 @@ describe('PriceRepository', () => {
         sellPrice: 720,
         stationType: 'trading_post' as StationType,
         dataSource: 'save_file' as DataSource,
+        observedAt: new Date(),
       }
 
       const created1 = await priceRepository.create(priceData1)
