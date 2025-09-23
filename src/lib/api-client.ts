@@ -18,7 +18,7 @@ interface RequestOptions {
   params?: Record<string, string | number | boolean>
 }
 
-class ApiClient {
+export class ApiClient {
   private baseUrl: string
   private defaultHeaders: Record<string, string>
 
@@ -33,7 +33,12 @@ class ApiClient {
     endpoint: string,
     params?: Record<string, string | number | boolean>
   ): string {
-    const url = new URL(endpoint, window.location.origin + this.baseUrl)
+    const baseUrl = new URL(this.baseUrl, window.location.origin)
+    // Remove leading slash from endpoint to ensure it's treated as relative
+    const cleanEndpoint = endpoint.startsWith('/')
+      ? endpoint.slice(1)
+      : endpoint
+    const url = new URL(cleanEndpoint, baseUrl.toString() + '/')
 
     if (params) {
       Object.entries(params).forEach(([key, value]) => {
@@ -54,7 +59,7 @@ class ApiClient {
 
     const url = this.buildUrl(endpoint, params)
 
-    const config = {
+    const config: any = {
       method,
       headers: {
         ...this.defaultHeaders,
