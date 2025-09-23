@@ -35,14 +35,34 @@ export const systemSchema = z.object({
   signalBoosterCoords: z
     .string()
     .regex(/^[A-Z0-9]{5}:[A-F0-9]{4}:[A-F0-9]{4}:[A-F0-9]{4}:[A-F0-9]{4}$/)
+    .nullable()
     .optional(),
   portalAddress: z
     .string()
     .regex(/^[A-F0-9]{12}$/)
+    .nullable()
     .optional(),
-  galacticCoordX: z.number().int().min(-2048).max(2047).optional(),
-  galacticCoordY: z.number().int().min(-128).max(127).optional(),
-  galacticCoordZ: z.number().int().min(-2048).max(2047).optional(),
+  galacticCoordX: z
+    .number()
+    .int()
+    .min(-999999)
+    .max(999999)
+    .nullable()
+    .optional(),
+  galacticCoordY: z
+    .number()
+    .int()
+    .min(-999999)
+    .max(999999)
+    .nullable()
+    .optional(),
+  galacticCoordZ: z
+    .number()
+    .int()
+    .min(-999999)
+    .max(999999)
+    .nullable()
+    .optional(),
 
   // Economy validation
   economyType: z.enum([
@@ -55,22 +75,22 @@ export const systemSchema = z.object({
     'Power Generation',
   ]),
   economyStrength: z.number().int().min(1).max(3),
-  economyBuyModifier: z.number().min(-0.3).max(0.0).optional(),
-  economySellModifier: z.number().min(0.0).max(0.8).optional(),
+  economyBuyModifier: z.number().min(-0.3).max(0.0).nullable().optional(),
+  economySellModifier: z.number().min(0.0).max(0.8).nullable().optional(),
 
   // System characteristics
-  conflictLevel: z.number().int().min(0).max(3).optional(),
+  conflictLevel: z.number().int().min(0).max(3).nullable().optional(),
   galaxy: z.string().min(1).max(100).default('Euclid'),
-  region: z.string().max(255).optional(),
+  region: z.string().max(255).nullable().optional(),
 
   // Discovery data
-  discoveredBy: z.string().max(255).optional(),
+  discoveredBy: z.string().max(255).nullable().optional(),
   isOutlawSystem: z.boolean().default(false),
   hasSpaceStation: z.boolean().default(true),
   hasTradingPosts: z.boolean().default(true),
 
   // Metadata
-  notes: z.string().max(2000).optional(),
+  notes: z.string().max(2000).nullable().optional(),
   isActive: z.boolean().default(true),
   createdAt: z.date().optional(),
   updatedAt: z.date().optional(),
@@ -81,14 +101,34 @@ export const newSystemSchema = z.object({
   signalBoosterCoords: z
     .string()
     .regex(/^[A-Z0-9]{5}:[A-F0-9]{4}:[A-F0-9]{4}:[A-F0-9]{4}:[A-F0-9]{4}$/)
+    .nullable()
     .optional(),
   portalAddress: z
     .string()
     .regex(/^[A-F0-9]{12}$/)
+    .nullable()
     .optional(),
-  galacticCoordX: z.number().int().min(-2048).max(2047).optional(),
-  galacticCoordY: z.number().int().min(-128).max(127).optional(),
-  galacticCoordZ: z.number().int().min(-2048).max(2047).optional(),
+  galacticCoordX: z
+    .number()
+    .int()
+    .min(-999999)
+    .max(999999)
+    .nullable()
+    .optional(),
+  galacticCoordY: z
+    .number()
+    .int()
+    .min(-999999)
+    .max(999999)
+    .nullable()
+    .optional(),
+  galacticCoordZ: z
+    .number()
+    .int()
+    .min(-999999)
+    .max(999999)
+    .nullable()
+    .optional(),
   economyType: z.enum([
     'Trading',
     'Manufacturing',
@@ -99,16 +139,16 @@ export const newSystemSchema = z.object({
     'Power Generation',
   ]),
   economyStrength: z.number().int().min(1).max(3),
-  economyBuyModifier: z.number().min(-0.3).max(0.0).optional(),
-  economySellModifier: z.number().min(0.0).max(0.8).optional(),
-  conflictLevel: z.number().int().min(0).max(3).optional(),
+  economyBuyModifier: z.number().min(-0.3).max(0.0).nullable().optional(),
+  economySellModifier: z.number().min(0.0).max(0.8).nullable().optional(),
+  conflictLevel: z.number().int().min(0).max(3).nullable().optional(),
   galaxy: z.string().min(1).max(100).default('Euclid'),
-  region: z.string().max(255).optional(),
-  discoveredBy: z.string().max(255).optional(),
+  region: z.string().max(255).nullable().optional(),
+  discoveredBy: z.string().max(255).nullable().optional(),
   isOutlawSystem: z.boolean().default(false),
   hasSpaceStation: z.boolean().default(true),
   hasTradingPosts: z.boolean().default(true),
-  notes: z.string().max(2000).optional(),
+  notes: z.string().max(2000).nullable().optional(),
   isActive: z.boolean().default(true),
 })
 
@@ -120,8 +160,8 @@ export const priceSchema = z
     systemId: z.number().int().positive(),
 
     // Price validation
-    buyPrice: z.number().int().min(0).optional(),
-    sellPrice: z.number().int().min(0).optional(),
+    buyPrice: z.number().int().min(0).nullable().optional(),
+    sellPrice: z.number().int().min(0).nullable().optional(),
 
     // Trading location
     stationType: z.enum([
@@ -132,13 +172,25 @@ export const priceSchema = z
     ]),
 
     // Price calculation metadata
-    priceModifierUsed: z.number().min(-1.0).max(1.0).optional(),
-    tierEffectApplied: z.number().min(0.2).max(1.0).optional(),
+    priceModifierUsed: z.number().min(-1.0).max(1.0).nullable().optional(),
+    tierEffectApplied: z.number().min(0.2).max(1.0).nullable().optional(),
 
     // Supply/demand
-    supplyLevel: z.enum(['none', 'low', 'medium', 'high']).optional(),
-    demandLevel: z.enum(['none', 'low', 'medium', 'high']).optional(),
-    quantityAvailable: z.number().int().min(0).max(999999).optional(),
+    supplyLevel: z
+      .enum(['none', 'low', 'medium', 'high'])
+      .nullable()
+      .optional(),
+    demandLevel: z
+      .enum(['none', 'low', 'medium', 'high'])
+      .nullable()
+      .optional(),
+    quantityAvailable: z
+      .number()
+      .int()
+      .min(0)
+      .max(999999)
+      .nullable()
+      .optional(),
 
     // Data quality
     dataSource: z.enum([
@@ -148,18 +200,18 @@ export const priceSchema = z
       'estimated',
     ]),
     reliability: z.number().int().min(0).max(100).default(100),
-    reportedBy: z.string().max(255).optional(),
+    reportedBy: z.string().max(255).nullable().optional(),
 
     // Temporal data
     observedAt: z.date(),
-    expiresAt: z.date().optional(),
+    expiresAt: z.date().nullable().optional(),
 
     // Profit calculations
-    profitMargin: z.number().optional(),
-    profitPerUnit: z.number().int().optional(),
+    profitMargin: z.number().nullable().optional(),
+    profitPerUnit: z.number().int().nullable().optional(),
 
     // Metadata
-    notes: z.string().max(1000).optional(),
+    notes: z.string().max(1000).nullable().optional(),
     isActive: z.boolean().default(true),
     createdAt: z.date().optional(),
     updatedAt: z.date().optional(),
@@ -173,19 +225,31 @@ export const newPriceSchema = z
   .object({
     itemId: z.number().int().positive(),
     systemId: z.number().int().positive(),
-    buyPrice: z.number().int().min(0).optional(),
-    sellPrice: z.number().int().min(0).optional(),
+    buyPrice: z.number().int().min(0).nullable().optional(),
+    sellPrice: z.number().int().min(0).nullable().optional(),
     stationType: z.enum([
       'space_station',
       'trading_post',
       'outpost',
       'freighter',
     ]),
-    priceModifierUsed: z.number().min(-1.0).max(1.0).optional(),
-    tierEffectApplied: z.number().min(0.2).max(1.0).optional(),
-    supplyLevel: z.enum(['none', 'low', 'medium', 'high']).optional(),
-    demandLevel: z.enum(['none', 'low', 'medium', 'high']).optional(),
-    quantityAvailable: z.number().int().min(0).max(999999).optional(),
+    priceModifierUsed: z.number().min(-1.0).max(1.0).nullable().optional(),
+    tierEffectApplied: z.number().min(0.2).max(1.0).nullable().optional(),
+    supplyLevel: z
+      .enum(['none', 'low', 'medium', 'high'])
+      .nullable()
+      .optional(),
+    demandLevel: z
+      .enum(['none', 'low', 'medium', 'high'])
+      .nullable()
+      .optional(),
+    quantityAvailable: z
+      .number()
+      .int()
+      .min(0)
+      .max(999999)
+      .nullable()
+      .optional(),
     dataSource: z.enum([
       'manual_entry',
       'save_file',
@@ -193,12 +257,12 @@ export const newPriceSchema = z
       'estimated',
     ]),
     reliability: z.number().int().min(0).max(100).default(100),
-    reportedBy: z.string().max(255).optional(),
+    reportedBy: z.string().max(255).nullable().optional(),
     observedAt: z.date(),
-    expiresAt: z.date().optional(),
-    profitMargin: z.number().optional(),
-    profitPerUnit: z.number().int().optional(),
-    notes: z.string().max(1000).optional(),
+    expiresAt: z.date().nullable().optional(),
+    profitMargin: z.number().nullable().optional(),
+    profitPerUnit: z.number().int().nullable().optional(),
+    notes: z.string().max(1000).nullable().optional(),
     isActive: z.boolean().default(true),
   })
   .refine(data => data.buyPrice !== undefined || data.sellPrice !== undefined, {

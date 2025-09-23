@@ -30,8 +30,13 @@ export function formatDate(date: string | Date): string {
   return format(dateObj, 'MMM d, yyyy')
 }
 
-export function formatDateTime(date: string | Date): string {
+export function formatDateTime(date: string | Date | null | undefined): string {
+  if (!date) return 'N/A'
+
   const dateObj = typeof date === 'string' ? new Date(date) : date
+
+  if (isNaN(dateObj.getTime())) return 'Invalid Date'
+
   return format(dateObj, 'MMM d, yyyy h:mm a')
 }
 
@@ -40,17 +45,23 @@ export function formatRelativeTime(date: string | Date): string {
   return formatDistanceToNow(dateObj, { addSuffix: true })
 }
 
-export function formatCoordinates(coordinates: string): string {
+export function formatCoordinates(
+  coordinates: string | null | undefined | any
+): string {
   // Format coordinate string for better readability
-  if (!coordinates) return ''
+  if (!coordinates) return 'N/A'
+
+  // Convert to string if not already
+  const coordStr =
+    typeof coordinates === 'string' ? coordinates : String(coordinates)
 
   // Assuming format like "0123:0456:0789:0012"
-  const parts = coordinates.split(':')
+  const parts = coordStr.split(':')
   if (parts.length === 4) {
     return parts.map(part => part.toUpperCase()).join(':')
   }
 
-  return coordinates.toUpperCase()
+  return coordStr.toUpperCase()
 }
 
 export function formatStackSize(stackSize: number, quantity?: number): string {
