@@ -28,6 +28,14 @@ describe('End-to-End User Workflows', () => {
     await db.delete(systems)
   })
 
+  // NOTE: The comprehensive end-to-end workflows are now implemented in separate files:
+  // - tests/e2e/complete-workflows/price-tracking-workflow.test.ts
+  // - tests/e2e/complete-workflows/market-analysis-workflow.test.ts
+  // - tests/e2e/complete-workflows/data-management-workflow.test.ts
+  //
+  // These provide the full user journey tests specified in TEST_SPEC.md.
+  // The tests below are the original basic workflow tests.
+
   describe('Complete Trading Workflow', () => {
     it('should allow user to create items, systems, prices and find trade opportunities', async () => {
       // Step 1: Create items for trading

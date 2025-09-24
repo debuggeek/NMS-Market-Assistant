@@ -287,7 +287,7 @@ export abstract class BaseRepository<
   async count(where?: SQL<unknown>): Promise<number> {
     try {
       const table = this.getTable()
-      let query = this.db.select({ count: sql('COUNT(*)') }).from(table)
+      let query = this.db.select({ count: sql`COUNT(*)` }).from(table)
 
       if (where) {
         query = query.where(where)

@@ -53,7 +53,7 @@ describe('SystemRepository', () => {
 
       const systemData2: NewSystem = {
         name: 'Alpha Trading Post',
-        economyType: 'Industrial' as EconomyType,
+        economyType: 'Manufacturing' as EconomyType,
         economyStrength: 3 as EconomyStrength,
         galaxy: 'Euclid',
       }
@@ -171,7 +171,7 @@ describe('SystemRepository', () => {
 
       const systemData2: NewSystem = {
         name: 'Near System',
-        economyType: 'Industrial' as EconomyType,
+        economyType: 'Manufacturing' as EconomyType,
         economyStrength: 3 as EconomyStrength,
         galaxy: 'Euclid',
         galacticCoordX: 1100,
@@ -412,7 +412,7 @@ describe('SystemRepository', () => {
 
       const systemData2: NewSystem = {
         name: 'Duplicate System Name', // Same name
-        economyType: 'Industrial' as EconomyType,
+        economyType: 'Manufacturing' as EconomyType,
         economyStrength: 3 as EconomyStrength,
         galaxy: 'Eissentam',
       }
@@ -458,7 +458,7 @@ describe('SystemRepository', () => {
 
       const systemData2: NewSystem = {
         name: 'Model Test System 2',
-        economyType: 'Industrial' as EconomyType,
+        economyType: 'Manufacturing' as EconomyType,
         economyStrength: 3 as EconomyStrength,
         galaxy: 'Eissentam',
       }

@@ -300,8 +300,7 @@ systemsRouter.post('/',
       }
     }
 
-    const systemId = await systemRepository.create(req.body);
-    const createdSystem = await systemRepository.findById(systemId);
+    const createdSystem = await systemRepository.create(req.body);
 
     if (!createdSystem) {
       throw new Error('Failed to retrieve created system');
@@ -442,13 +441,8 @@ systemsRouter.post('/bulk',
     }
 
     // Create systems
-    const createdIds = await Promise.all(
-      systemsData.map(systemData => systemRepository.create(systemData))
-    );
-
-    // Retrieve created systems
     const createdSystems = await Promise.all(
-      createdIds.map(id => systemRepository.findById(id))
+      systemsData.map(systemData => systemRepository.create(systemData))
     );
 
     const validSystems = createdSystems.filter(system => system !== null);

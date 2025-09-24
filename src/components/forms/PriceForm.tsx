@@ -80,8 +80,8 @@ export function PriceForm({
     defaultValues: {
       itemId: price?.itemId || preselectedItemId || '',
       systemId: price?.systemId || preselectedSystemId || '',
-      buyPrice: price?.buyPrice || undefined,
-      sellPrice: price?.sellPrice || undefined,
+      buyPrice: price?.buyPrice ?? '',
+      sellPrice: price?.sellPrice ?? '',
       stationType: price?.stationType || 'space_station',
       verified: price?.verified || false,
       verifiedBy: price?.verifiedBy || ''
@@ -127,10 +127,11 @@ export function PriceForm({
   const handleFormSubmit = async (data: PriceFormData) => {
     try {
       const submitData: CreatePriceRequest | UpdatePriceRequest = {
-        itemId: data.itemId,
-        systemId: data.systemId,
+        itemId: parseInt(data.itemId, 10),
+        systemId: parseInt(data.systemId, 10),
         stationType: data.stationType,
         verified: data.verified,
+        observedAt: new Date().toISOString(),
         ...(data.buyPrice !== undefined && { buyPrice: data.buyPrice }),
         ...(data.sellPrice !== undefined && { sellPrice: data.sellPrice }),
         ...(data.verifiedBy && { verifiedBy: data.verifiedBy })

@@ -171,8 +171,7 @@ itemsRouter.post('/',
       throw new ValidationError(`Item with name '${req.body.name}' already exists`);
     }
 
-    const itemId = await itemRepository.create(req.body);
-    const createdItem = await itemRepository.findById(itemId);
+    const createdItem = await itemRepository.create(req.body);
 
     if (!createdItem) {
       throw new Error('Failed to retrieve created item');
@@ -313,13 +312,8 @@ itemsRouter.post('/bulk',
     }
 
     // Create items
-    const createdIds = await Promise.all(
-      itemsData.map(itemData => itemRepository.create(itemData))
-    );
-
-    // Retrieve created items
     const createdItems = await Promise.all(
-      createdIds.map(id => itemRepository.findById(id))
+      itemsData.map(itemData => itemRepository.create(itemData))
     );
 
     const validItems = createdItems.filter(item => item !== null);

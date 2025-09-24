@@ -522,16 +522,20 @@ export class PriceRepository extends BaseRepository<Price, NewPrice> {
         .update(prices)
         .set({
           reliability: sql`
-            CASE
-              WHEN data_source = 'save_file' THEN
-                MAX(50, 100 - (julianday('now') - julianday(observed_at)) * 24 * 2)
-              WHEN data_source = 'manual_entry' THEN
-                MAX(30, 80 - (julianday('now') - julianday(observed_at)) * 24 * 3)
-              WHEN data_source = 'community_api' THEN
-                MAX(20, 70 - (julianday('now') - julianday(observed_at)) * 24 * 4)
-              ELSE
-                MAX(10, 50 - (julianday('now') - julianday(observed_at)) * 24 * 5)
-            END
+            COALESCE(
+              CASE
+                WHEN data_source = 'save_file' AND observed_at IS NOT NULL THEN
+                  MAX(50, 100 - (julianday('now') - julianday(observed_at)) * 24 * 2)
+                WHEN data_source = 'manual_entry' AND observed_at IS NOT NULL THEN
+                  MAX(30, 80 - (julianday('now') - julianday(observed_at)) * 24 * 3)
+                WHEN data_source = 'community_api' AND observed_at IS NOT NULL THEN
+                  MAX(20, 70 - (julianday('now') - julianday(observed_at)) * 24 * 4)
+                WHEN observed_at IS NOT NULL THEN
+                  MAX(10, 50 - (julianday('now') - julianday(observed_at)) * 24 * 5)
+                ELSE NULL
+              END,
+              50
+            )
           `,
           updatedAt: new Date(),
         })
@@ -568,25 +572,25 @@ export class PriceRepository extends BaseRepository<Price, NewPrice> {
 
     if (searchOptions.minBuyPrice) {
       conditions.push(
-        sql(`${prices.buyPrice.name} >= ${searchOptions.minBuyPrice}`)
+        sql`${prices.buyPrice} >= ${searchOptions.minBuyPrice}`
       )
     }
 
     if (searchOptions.maxBuyPrice) {
       conditions.push(
-        sql(`${prices.buyPrice.name} <= ${searchOptions.maxBuyPrice}`)
+        sql`${prices.buyPrice} <= ${searchOptions.maxBuyPrice}`
       )
     }
 
     if (searchOptions.minSellPrice) {
       conditions.push(
-        sql(`${prices.sellPrice.name} >= ${searchOptions.minSellPrice}`)
+        sql`${prices.sellPrice} >= ${searchOptions.minSellPrice}`
       )
     }
 
     if (searchOptions.maxSellPrice) {
       conditions.push(
-        sql(`${prices.sellPrice.name} <= ${searchOptions.maxSellPrice}`)
+        sql`${prices.sellPrice} <= ${searchOptions.maxSellPrice}`
       )
     }
 
@@ -604,7 +608,7 @@ export class PriceRepository extends BaseRepository<Price, NewPrice> {
 
     if (searchOptions.minReliability) {
       conditions.push(
-        sql(`${prices.reliability.name} >= ${searchOptions.minReliability}`)
+        sql`${prices.reliability} >= ${searchOptions.minReliability}`
       )
     }
 

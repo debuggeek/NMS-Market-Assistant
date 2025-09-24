@@ -14,8 +14,8 @@ const systemRepository = new SystemRepository();
 
 // Validation schemas
 const stationTypeEnum = z.enum(['space_station', 'trading_post', 'outpost', 'freighter']);
-const supplyDemandEnum = z.enum(['very_low', 'low', 'medium', 'high', 'very_high']);
-const dataSourceEnum = z.enum(['manual', 'save_file', 'community', 'estimated']);
+const supplyDemandEnum = z.enum(['none', 'low', 'medium', 'high']);
+const dataSourceEnum = z.enum(['manual_entry', 'save_file', 'community_api', 'estimated']);
 
 const createPriceSchema = z.object({
   itemId: z.number().int().positive('Item ID must be a positive integer'),
@@ -28,7 +28,7 @@ const createPriceSchema = z.object({
   supplyLevel: supplyDemandEnum.optional(),
   demandLevel: supplyDemandEnum.optional(),
   quantityAvailable: z.number().int().min(0, 'Quantity must be non-negative').optional(),
-  dataSource: dataSourceEnum.default('manual'),
+  dataSource: dataSourceEnum.default('manual_entry'),
   reliability: z.number().min(0).max(1).default(0.8),
   reportedBy: z.string().max(255, 'Reporter name too long').optional(),
   observedAt: z.string().datetime().transform(val => new Date(val)).default(() => new Date()),
@@ -285,8 +285,7 @@ pricesRouter.post('/',
       priceData.profitMargin = (priceData.profitPerUnit / priceData.buyPrice) * 100;
     }
 
-    const priceId = await priceRepository.create(priceData);
-    const createdPrice = await priceRepository.findById(priceId);
+    const createdPrice = await priceRepository.create(priceData);
 
     if (!createdPrice) {
       throw new Error('Failed to retrieve created price');
@@ -459,13 +458,8 @@ pricesRouter.post('/bulk',
     });
 
     // Create prices
-    const createdIds = await Promise.all(
-      processedPrices.map(priceData => priceRepository.create(priceData))
-    );
-
-    // Retrieve created prices
     const createdPrices = await Promise.all(
-      createdIds.map(id => priceRepository.findById(id))
+      processedPrices.map(priceData => priceRepository.create(priceData))
     );
 
     const validPrices = createdPrices.filter(price => price !== null);

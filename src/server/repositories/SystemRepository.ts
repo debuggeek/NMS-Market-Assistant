@@ -261,7 +261,7 @@ export class SystemRepository extends BaseRepository<System, NewSystem> {
       const result = await this.db
         .select({
           conflictLevel: systems.conflictLevel,
-          count: sql('COUNT(*)'),
+          count: sql`COUNT(*)`,
         })
         .from(systems)
         .where(eq(systems.isActive, true))
@@ -432,32 +432,30 @@ export class SystemRepository extends BaseRepository<System, NewSystem> {
       const nameDuplicates = await this.db
         .select({
           name: systems.name,
-          count: sql('COUNT(*)'),
-          ids: sql('GROUP_CONCAT(id)'),
+          count: sql`COUNT(*)`,
+          ids: sql`GROUP_CONCAT(${systems.id})`,
         })
         .from(systems)
         .groupBy(systems.name)
-        .having(sql('COUNT(*) > 1'))
+        .having(sql`COUNT(*) > 1`)
 
       // Find coordinate duplicates
       const coordDuplicates = await this.db
         .select({
-          coords: sql(
-            'galactic_coord_x || "," || galactic_coord_y || "," || galactic_coord_z'
-          ),
-          count: sql('COUNT(*)'),
-          ids: sql('GROUP_CONCAT(id)'),
+          coords: sql`galactic_coord_x || ',' || galactic_coord_y || ',' || galactic_coord_z`,
+          count: sql`COUNT(*)`,
+          ids: sql`GROUP_CONCAT(${systems.id})`,
         })
         .from(systems)
         .where(
           and(
-            sql('galactic_coord_x IS NOT NULL'),
-            sql('galactic_coord_y IS NOT NULL'),
-            sql('galactic_coord_z IS NOT NULL')
+            sql`${systems.galacticCoordX} IS NOT NULL`,
+            sql`${systems.galacticCoordY} IS NOT NULL`,
+            sql`${systems.galacticCoordZ} IS NOT NULL`
           )
         )
-        .groupBy(sql('galactic_coord_x, galactic_coord_y, galactic_coord_z'))
-        .having(sql('COUNT(*) > 1'))
+        .groupBy(systems.galacticCoordX, systems.galacticCoordY, systems.galacticCoordZ)
+        .having(sql`COUNT(*) > 1`)
 
       const duplicates: {
         type: 'name' | 'coordinates'
@@ -509,9 +507,9 @@ export class SystemRepository extends BaseRepository<System, NewSystem> {
       const result = await this.db
         .select({
           galaxy: systems.galaxy,
-          systemCount: sql('COUNT(*)'),
-          economyTypes: sql('GROUP_CONCAT(economy_type)'),
-          averageConflict: sql('AVG(COALESCE(conflict_level, 0))'),
+          systemCount: sql`COUNT(*)`,
+          economyTypes: sql`GROUP_CONCAT(economy_type)`,
+          averageConflict: sql`AVG(COALESCE(conflict_level, 0))`,
         })
         .from(systems)
         .where(eq(systems.isActive, true))

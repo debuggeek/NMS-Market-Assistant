@@ -1,7 +1,7 @@
 export interface Price {
   id: string;
-  itemId: string;
-  systemId: string;
+  itemId: number;
+  systemId: number;
   buyPrice?: number;
   sellPrice?: number;
   stationType: StationType;
@@ -13,13 +13,14 @@ export interface Price {
 }
 
 export interface CreatePriceRequest {
-  itemId: string;
-  systemId: string;
+  itemId: number;
+  systemId: number;
   buyPrice?: number;
   sellPrice?: number;
   stationType: StationType;
   verified?: boolean;
   verifiedBy?: string;
+  observedAt?: string;
 }
 
 export interface UpdatePriceRequest {
