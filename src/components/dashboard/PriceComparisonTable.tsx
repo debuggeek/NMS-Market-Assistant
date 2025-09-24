@@ -62,19 +62,19 @@ export function PriceComparisonTable({
         accessorKey: 'item.name',
         header: ({ column }) => (
           <button
-            className="flex items-center space-x-2 hover:text-blue-600"
+            className="flex items-center space-x-2 hover:text-blue-600 dark:hover:text-blue-400"
             onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
           >
-            <span>Item</span>
+            <span className="text-gray-900 dark:text-gray-100">Item</span>
             <ArrowUpDown className="h-4 w-4" />
           </button>
         ),
         cell: ({ row }) => (
           <div className="flex flex-col">
-            <span className="font-medium">
+            <span className="font-medium text-gray-900 dark:text-gray-100">
               {row.original.item?.name || 'Unknown'}
             </span>
-            <span className="text-sm text-gray-500">
+            <span className="text-sm text-gray-500 dark:text-gray-400">
               {row.original.item?.category} • {row.original.item?.rarity}
             </span>
           </div>
@@ -84,19 +84,19 @@ export function PriceComparisonTable({
         accessorKey: 'system.name',
         header: ({ column }) => (
           <button
-            className="flex items-center space-x-2 hover:text-blue-600"
+            className="flex items-center space-x-2 hover:text-blue-600 dark:hover:text-blue-400"
             onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
           >
-            <span>System</span>
+            <span className="text-gray-900 dark:text-gray-100">System</span>
             <ArrowUpDown className="h-4 w-4" />
           </button>
         ),
         cell: ({ row }) => (
           <div className="flex flex-col">
-            <span className="font-medium">
+            <span className="font-medium text-gray-900 dark:text-gray-100">
               {row.original.system?.name || 'Unknown'}
             </span>
-            <span className="text-sm text-gray-500">
+            <span className="text-sm text-gray-500 dark:text-gray-400">
               {row.original.system?.economyType}
             </span>
           </div>
@@ -106,16 +106,16 @@ export function PriceComparisonTable({
         accessorKey: 'buyPrice',
         header: ({ column }) => (
           <button
-            className="flex items-center space-x-2 hover:text-blue-600"
+            className="flex items-center space-x-2 hover:text-blue-600 dark:hover:text-blue-400"
             onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
           >
-            <span>Buy Price</span>
+            <span className="text-gray-900 dark:text-gray-100">Buy Price</span>
             <ArrowUpDown className="h-4 w-4" />
           </button>
         ),
         cell: ({ row }) => (
           <span
-            className={`font-mono ${row.original.buyPrice ? 'text-green-600' : 'text-gray-400'}`}
+            className={`font-mono ${row.original.buyPrice ? 'text-green-600 dark:text-green-400' : 'text-gray-400 dark:text-gray-500'}`}
           >
             {row.original.buyPrice ? formatPrice(row.original.buyPrice) : 'N/A'}
           </span>
@@ -125,16 +125,16 @@ export function PriceComparisonTable({
         accessorKey: 'sellPrice',
         header: ({ column }) => (
           <button
-            className="flex items-center space-x-2 hover:text-blue-600"
+            className="flex items-center space-x-2 hover:text-blue-600 dark:hover:text-blue-400"
             onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
           >
-            <span>Sell Price</span>
+            <span className="text-gray-900 dark:text-gray-100">Sell Price</span>
             <ArrowUpDown className="h-4 w-4" />
           </button>
         ),
         cell: ({ row }) => (
           <span
-            className={`font-mono ${row.original.sellPrice ? 'text-red-600' : 'text-gray-400'}`}
+            className={`font-mono ${row.original.sellPrice ? 'text-red-600 dark:text-red-400' : 'text-gray-400 dark:text-gray-500'}`}
           >
             {row.original.sellPrice
               ? formatPrice(row.original.sellPrice)
@@ -146,7 +146,7 @@ export function PriceComparisonTable({
         accessorKey: 'stationType',
         header: 'Station',
         cell: ({ row }) => (
-          <span className="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800">
+          <span className="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800 dark:bg-blue-800 dark:text-blue-200">
             {row.original.stationType?.replace('_', ' ').toUpperCase() ||
               'UNKNOWN'}
           </span>
@@ -156,19 +156,19 @@ export function PriceComparisonTable({
         accessorKey: 'timestamp',
         header: ({ column }) => (
           <button
-            className="flex items-center space-x-2 hover:text-blue-600"
+            className="flex items-center space-x-2 hover:text-blue-600 dark:hover:text-blue-400"
             onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
           >
-            <span>Last Updated</span>
+            <span className="text-gray-900 dark:text-gray-100">Last Updated</span>
             <ArrowUpDown className="h-4 w-4" />
           </button>
         ),
         cell: ({ row }) => (
           <div className="flex flex-col">
-            <span className="text-sm">
+            <span className="text-sm text-gray-900 dark:text-gray-100">
               {formatDateTime(row.original.timestamp)}
             </span>
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-gray-500 dark:text-gray-400">
               {row.original.verified ? '✓ Verified' : 'Unverified'}
             </span>
           </div>
@@ -180,7 +180,7 @@ export function PriceComparisonTable({
         cell: ({ row }) => {
           const { buyPrice, sellPrice } = row.original
           if (!buyPrice || !sellPrice)
-            return <span className="text-gray-400">N/A</span>
+            return <span className="text-gray-400 dark:text-gray-500">N/A</span>
 
           const profit = sellPrice - buyPrice
           const profitMargin = (profit / buyPrice) * 100
@@ -188,13 +188,13 @@ export function PriceComparisonTable({
           return (
             <div className="flex flex-col">
               <span
-                className={`font-mono ${profit > 0 ? 'text-green-600' : 'text-red-600'}`}
+                className={`font-mono ${profit > 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}
               >
                 {profit > 0 ? '+' : ''}
                 {formatPrice(profit)}
               </span>
               <span
-                className={`text-xs ${profitMargin > 15 ? 'text-green-600' : profitMargin > 5 ? 'text-yellow-600' : 'text-red-600'}`}
+                className={`text-xs ${profitMargin > 15 ? 'text-green-600 dark:text-green-400' : profitMargin > 5 ? 'text-yellow-600 dark:text-yellow-400' : 'text-red-600 dark:text-red-400'}`}
               >
                 {profitMargin.toFixed(1)}% margin
               </span>
@@ -239,7 +239,7 @@ export function PriceComparisonTable({
   if (error) {
     return (
       <Card className="p-6">
-        <div className="text-center text-red-600">
+        <div className="text-center text-red-600 dark:text-red-400">
           Error loading price data. Please try again.
         </div>
       </Card>
@@ -299,7 +299,7 @@ export function PriceComparisonTable({
       </div>
 
       {(!prices || prices.length === 0) && (
-        <div className="p-6 text-center text-gray-500">
+        <div className="p-6 text-center text-gray-500 dark:text-gray-400">
           No price data available
         </div>
       )}

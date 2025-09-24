@@ -269,7 +269,7 @@ export const SEED_ITEMS: Omit<NewItem, 'id' | 'createdAt' | 'updatedAt'>[] = [
     baseValue: 1,
     category: 'Anomalous Materials',
     rarityTier: 3,
-    stackSize: 99999,
+    stackSize: 9999,
     description: 'Self-replicating nanotechnology used as alternative currency.',
     gameId: 'SPECIALS',
     isActive: true
@@ -325,6 +325,379 @@ export const SEED_ITEMS: Omit<NewItem, 'id' | 'createdAt' | 'updatedAt'>[] = [
     description: 'Advanced material with zero electrical resistance at normal temperatures.',
     gameId: 'COMPOUND4',
     isActive: true
+  },
+
+  // TRADE GOODS - 2024 Update (Tiered trading system)
+  // TIER 1 - Highest Value (50,000 base) - High Wealth Systems Only
+  {
+    name: 'Five Dimensional Torus',
+    baseValue: 50000,
+    category: 'Construction Trade Goods',
+    rarityTier: 1,
+    stackSize: 50,
+    description: 'Complex mathematical construct with practical construction applications.',
+    gameId: 'TRADE_ITEM_1_1',
+    isActive: true
+  },
+  {
+    name: 'Superconducting Fibre',
+    baseValue: 50000,
+    category: 'Construction Trade Goods',
+    rarityTier: 1,
+    stackSize: 50,
+    description: 'Advanced material combining nanotechnology with superconducting properties.',
+    gameId: 'TRADE_ITEM_1_2',
+    isActive: true
+  },
+  {
+    name: 'Vector Compressors',
+    baseValue: 50000,
+    category: 'Industrial Trade Goods',
+    rarityTier: 1,
+    stackSize: 50,
+    description: 'Sophisticated compression technology for industrial applications.',
+    gameId: 'TRADE_ITEM_1_3',
+    isActive: true
+  },
+  {
+    name: 'Experimental Power Fluid',
+    baseValue: 50000,
+    category: 'Energy Source Trade Goods',
+    rarityTier: 1,
+    stackSize: 50,
+    description: 'Highly volatile energy-dense liquid with experimental applications.',
+    gameId: 'TRADE_ITEM_1_4',
+    isActive: true
+  },
+  {
+    name: 'Quantum Accelerator',
+    baseValue: 50000,
+    category: 'Technology Trade Goods',
+    rarityTier: 1,
+    stackSize: 50,
+    description: 'Advanced quantum mechanics device for particle acceleration.',
+    gameId: 'TRADE_ITEM_1_5',
+    isActive: true
+  },
+
+  // TIER 2 - High Value (30,000 base) - High Wealth Always, Medium Sometimes
+  {
+    name: 'Self-Repairing Heridium',
+    baseValue: 30000,
+    category: 'Construction Trade Goods',
+    rarityTier: 2,
+    stackSize: 50,
+    description: 'Nanotechnology-enhanced construction material with self-repair capabilities.',
+    gameId: 'TRADE_ITEM_2_1',
+    isActive: true
+  },
+  {
+    name: 'Holographic Crankshaft',
+    baseValue: 30000,
+    category: 'Industrial Trade Goods',
+    rarityTier: 2,
+    stackSize: 50,
+    description: 'Precision industrial component utilizing holographic manufacturing.',
+    gameId: 'TRADE_ITEM_2_2',
+    isActive: true
+  },
+  {
+    name: 'Fusion Core',
+    baseValue: 30000,
+    category: 'Energy Source Trade Goods',
+    rarityTier: 2,
+    stackSize: 50,
+    description: 'Compact fusion reactor core for high-energy applications.',
+    gameId: 'TRADE_ITEM_2_3',
+    isActive: true
+  },
+  {
+    name: 'Organic Piping',
+    baseValue: 30000,
+    category: 'Scientific Trade Goods',
+    rarityTier: 2,
+    stackSize: 50,
+    description: 'Biological conduit systems grown rather than manufactured.',
+    gameId: 'TRADE_ITEM_2_4',
+    isActive: true
+  },
+  {
+    name: 'Re-latticed Arc Crystal',
+    baseValue: 30000,
+    category: 'Mineral Trade Goods',
+    rarityTier: 2,
+    stackSize: 50,
+    description: 'Restructured crystalline matrix with enhanced conductive properties.',
+    gameId: 'TRADE_ITEM_2_5',
+    isActive: true
+  },
+  {
+    name: 'Autonomous Positioning Unit',
+    baseValue: 30000,
+    category: 'Technology Trade Goods',
+    rarityTier: 2,
+    stackSize: 50,
+    description: 'Self-navigating technology for precise spatial positioning.',
+    gameId: 'TRADE_ITEM_2_6',
+    isActive: true
+  },
+
+  // TIER 3 - Medium Value (15,000 base) - High/Medium Wealth Systems
+  {
+    name: 'Optical Solvent',
+    baseValue: 15000,
+    category: 'Construction Trade Goods',
+    rarityTier: 2,
+    stackSize: 50,
+    description: 'Specialized chemical compound for optical construction applications.',
+    gameId: 'TRADE_ITEM_3_1',
+    isActive: true
+  },
+  {
+    name: 'Mesh Decouplers',
+    baseValue: 15000,
+    category: 'Industrial Trade Goods',
+    rarityTier: 2,
+    stackSize: 50,
+    description: 'Advanced separation technology for industrial mesh systems.',
+    gameId: 'TRADE_ITEM_3_2',
+    isActive: true
+  },
+  {
+    name: 'Ohmic Gel',
+    baseValue: 15000,
+    category: 'Energy Source Trade Goods',
+    rarityTier: 2,
+    stackSize: 50,
+    description: 'Conductive gel substance used in energy transmission systems.',
+    gameId: 'TRADE_ITEM_3_3',
+    isActive: true
+  },
+  {
+    name: 'Instability Injector',
+    baseValue: 15000,
+    category: 'Scientific Trade Goods',
+    rarityTier: 2,
+    stackSize: 50,
+    description: 'Precision instrument for introducing controlled instabilities.',
+    gameId: 'TRADE_ITEM_3_4',
+    isActive: true
+  },
+  {
+    name: 'Polychromatic Zirconium',
+    baseValue: 15000,
+    category: 'Mineral Trade Goods',
+    rarityTier: 2,
+    stackSize: 50,
+    description: 'Multi-spectral refined mineral with diverse applications.',
+    gameId: 'TRADE_ITEM_3_5',
+    isActive: true
+  },
+  {
+    name: 'Ion Capacitor',
+    baseValue: 15000,
+    category: 'Technology Trade Goods',
+    rarityTier: 2,
+    stackSize: 50,
+    description: 'High-capacity energy storage device using ionic principles.',
+    gameId: 'TRADE_ITEM_3_6',
+    isActive: true
+  },
+
+  // TIER 4 - Lower Value (6,000 base) - High/Medium Always, Low Sometimes
+  {
+    name: 'Nanotube Crate',
+    baseValue: 6000,
+    category: 'Construction Trade Goods',
+    rarityTier: 3,
+    stackSize: 50,
+    description: 'Container of carbon nanotubes for construction reinforcement.',
+    gameId: 'TRADE_ITEM_4_1',
+    isActive: true
+  },
+  {
+    name: 'Non-Stick Piston',
+    baseValue: 6000,
+    category: 'Industrial Trade Goods',
+    rarityTier: 3,
+    stackSize: 50,
+    description: 'Friction-resistant mechanical component for industrial machinery.',
+    gameId: 'TRADE_ITEM_4_2',
+    isActive: true
+  },
+  {
+    name: 'Industrial-Grade Battery',
+    baseValue: 6000,
+    category: 'Energy Source Trade Goods',
+    rarityTier: 3,
+    stackSize: 50,
+    description: 'Heavy-duty power cell designed for industrial applications.',
+    gameId: 'TRADE_ITEM_4_3',
+    isActive: true
+  },
+  {
+    name: 'Neutron Microscope',
+    baseValue: 6000,
+    category: 'Scientific Trade Goods',
+    rarityTier: 3,
+    stackSize: 50,
+    description: 'Advanced imaging device utilizing neutron particle beams.',
+    gameId: 'TRADE_ITEM_4_4',
+    isActive: true
+  },
+  {
+    name: 'Bromide Salt',
+    baseValue: 6000,
+    category: 'Mineral Trade Goods',
+    rarityTier: 3,
+    stackSize: 50,
+    description: 'Refined halide mineral with industrial chemical applications.',
+    gameId: 'TRADE_ITEM_4_5',
+    isActive: true
+  },
+  {
+    name: 'Welding Soap',
+    baseValue: 6000,
+    category: 'Technology Trade Goods',
+    rarityTier: 3,
+    stackSize: 50,
+    description: 'Specialized cleaning compound for precision welding operations.',
+    gameId: 'TRADE_ITEM_4_6',
+    isActive: true
+  },
+
+  // TIER 5 - Lowest Value - Available in All Systems
+  {
+    name: 'Star Silk',
+    baseValue: 2000,
+    category: 'General Trade Commodities',
+    rarityTier: 4,
+    stackSize: 100,
+    description: 'Luxurious fabric woven from stellar radiation-exposed fibers.',
+    gameId: 'TRADE_ITEM_5_1',
+    isActive: true
+  },
+  {
+    name: 'Comet Droplets',
+    baseValue: 2000,
+    category: 'General Trade Commodities',
+    rarityTier: 4,
+    stackSize: 100,
+    description: 'Crystallized water droplets harvested from comet tails.',
+    gameId: 'TRADE_ITEM_5_2',
+    isActive: true
+  },
+  {
+    name: 'Ion Sphere',
+    baseValue: 2000,
+    category: 'General Trade Commodities',
+    rarityTier: 4,
+    stackSize: 100,
+    description: 'Spherical containment device for ionized particles.',
+    gameId: 'TRADE_ITEM_5_3',
+    isActive: true
+  },
+  {
+    name: 'Teleport Coordinators',
+    baseValue: 2000,
+    category: 'General Trade Commodities',
+    rarityTier: 4,
+    stackSize: 100,
+    description: 'Navigation aids for teleportation technology.',
+    gameId: 'TRADE_ITEM_5_4',
+    isActive: true
+  },
+  {
+    name: 'Enormous Metal Cog',
+    baseValue: 2000,
+    category: 'Industrial Trade Goods',
+    rarityTier: 4,
+    stackSize: 100,
+    description: 'Oversized mechanical component for large-scale machinery.',
+    gameId: 'TRADE_ITEM_5_5',
+    isActive: true
+  },
+  {
+    name: 'Spark Canister',
+    baseValue: 2000,
+    category: 'Energy Source Trade Goods',
+    rarityTier: 4,
+    stackSize: 100,
+    description: 'Container for storing electrical discharge energy.',
+    gameId: 'TRADE_ITEM_5_6',
+    isActive: true
+  },
+  {
+    name: 'De-Scented Bottles',
+    baseValue: 2000,
+    category: 'Scientific Trade Goods',
+    rarityTier: 4,
+    stackSize: 100,
+    description: 'Sterile containers free from olfactory contamination.',
+    gameId: 'TRADE_ITEM_5_7',
+    isActive: true
+  },
+  {
+    name: 'Unrefined Pyrite Grease',
+    baseValue: 2000,
+    category: 'Mineral Trade Goods',
+    rarityTier: 4,
+    stackSize: 100,
+    description: 'Crude lubricant extracted from pyrite mineral deposits.',
+    gameId: 'TRADE_ITEM_5_8',
+    isActive: true
+  },
+  {
+    name: 'Decommissioned Circuits',
+    baseValue: 2000,
+    category: 'Technology Trade Goods',
+    rarityTier: 4,
+    stackSize: 100,
+    description: 'Obsolete electronic components suitable for recycling.',
+    gameId: 'TRADE_ITEM_5_9',
+    isActive: true
+  },
+
+  // SMUGGLED GOODS - Special black market items for Outlaw Systems
+  {
+    name: 'Contraband',
+    baseValue: 75000,
+    category: 'Smuggled Goods',
+    rarityTier: 1,
+    stackSize: 5,
+    description: 'Illegal goods that fetch high prices in outlaw systems.',
+    gameId: 'CONTRABAND_1',
+    isActive: true
+  },
+  {
+    name: 'Stolen DNA Samples',
+    baseValue: 45000,
+    category: 'Smuggled Goods',
+    rarityTier: 2,
+    stackSize: 10,
+    description: 'Illegally obtained genetic material from unknown species.',
+    gameId: 'STOLEN_DNA',
+    isActive: true
+  },
+  {
+    name: 'Banned Weapons',
+    baseValue: 35000,
+    category: 'Smuggled Goods',
+    rarityTier: 2,
+    stackSize: 10,
+    description: 'Prohibited weaponry banned by galactic authorities.',
+    gameId: 'BANNED_WEAPONS',
+    isActive: true
+  },
+  {
+    name: 'Counterfeit Circuits',
+    baseValue: 25000,
+    category: 'Smuggled Goods',
+    rarityTier: 3,
+    stackSize: 20,
+    description: 'Fake electronic components that violate patent laws.',
+    gameId: 'COUNTERFEIT_CIRCUITS',
+    isActive: true
   }
 ];
 
@@ -339,10 +712,18 @@ export const getItemsByRarity = (rarityTier: number) =>
 // Export category constants for reference
 export const ITEM_CATEGORIES = [
   'Trade Commodities',
-  'Raw Materials', 
+  'Raw Materials',
   'Manufactured Products',
   'Organic Products',
   'Gas Products',
   'Anomalous Materials',
-  'Technology Components'
+  'Technology Components',
+  'Construction Trade Goods',
+  'Industrial Trade Goods',
+  'Energy Source Trade Goods',
+  'Scientific Trade Goods',
+  'Mineral Trade Goods',
+  'Technology Trade Goods',
+  'General Trade Commodities',
+  'Smuggled Goods'
 ] as const;

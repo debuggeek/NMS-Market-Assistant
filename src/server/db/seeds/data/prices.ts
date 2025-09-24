@@ -17,46 +17,46 @@ export const ECONOMY_PRICE_EFFECTS = {
 // Item category preferences by economy type
 export const ECONOMY_ITEM_PREFERENCES = {
   'Trading': {
-    high: ['Trade Commodities', 'Manufactured Products'],
-    medium: ['Technology Components', 'Organic Products'],
-    low: ['Raw Materials', 'Gas Products'],
+    high: ['Trade Commodities', 'Manufactured Products', 'General Trade Commodities', 'Smuggled Goods'],
+    medium: ['Technology Components', 'Organic Products', 'Construction Trade Goods', 'Industrial Trade Goods'],
+    low: ['Raw Materials', 'Gas Products', 'Energy Source Trade Goods'],
     none: ['Anomalous Materials']
   },
   'Manufacturing': {
-    high: ['Raw Materials', 'Technology Components'],
-    medium: ['Manufactured Products', 'Gas Products'],
-    low: ['Trade Commodities', 'Organic Products'],
-    none: ['Anomalous Materials']
+    high: ['Raw Materials', 'Technology Components', 'Industrial Trade Goods', 'Construction Trade Goods'],
+    medium: ['Manufactured Products', 'Gas Products', 'Energy Source Trade Goods'],
+    low: ['Trade Commodities', 'Organic Products', 'General Trade Commodities'],
+    none: ['Anomalous Materials', 'Smuggled Goods']
   },
   'Mining': {
-    high: ['Raw Materials', 'Gas Products'],
-    medium: ['Technology Components'],
-    low: ['Manufactured Products', 'Trade Commodities'],
-    none: ['Organic Products', 'Anomalous Materials']
+    high: ['Raw Materials', 'Gas Products', 'Mineral Trade Goods'],
+    medium: ['Technology Components', 'Industrial Trade Goods'],
+    low: ['Manufactured Products', 'Trade Commodities', 'General Trade Commodities'],
+    none: ['Organic Products', 'Anomalous Materials', 'Smuggled Goods']
   },
   'Scientific': {
-    high: ['Technology Components', 'Anomalous Materials'],
-    medium: ['Manufactured Products', 'Organic Products'],
-    low: ['Trade Commodities', 'Raw Materials'],
-    none: ['Gas Products']
+    high: ['Technology Components', 'Anomalous Materials', 'Scientific Trade Goods', 'Technology Trade Goods'],
+    medium: ['Manufactured Products', 'Organic Products', 'Energy Source Trade Goods'],
+    low: ['Trade Commodities', 'Raw Materials', 'General Trade Commodities'],
+    none: ['Gas Products', 'Smuggled Goods']
   },
   'Advanced Materials': {
-    high: ['Technology Components', 'Manufactured Products'],
-    medium: ['Anomalous Materials', 'Raw Materials'],
-    low: ['Trade Commodities', 'Gas Products'],
-    none: ['Organic Products']
+    high: ['Technology Components', 'Manufactured Products', 'Technology Trade Goods', 'Construction Trade Goods'],
+    medium: ['Anomalous Materials', 'Raw Materials', 'Industrial Trade Goods', 'Scientific Trade Goods'],
+    low: ['Trade Commodities', 'Gas Products', 'General Trade Commodities'],
+    none: ['Organic Products', 'Smuggled Goods']
   },
   'Technology': {
-    high: ['Technology Components', 'Manufactured Products'],
-    medium: ['Anomalous Materials', 'Trade Commodities'],
-    low: ['Raw Materials', 'Gas Products'],
-    none: ['Organic Products']
+    high: ['Technology Components', 'Manufactured Products', 'Technology Trade Goods', 'Scientific Trade Goods'],
+    medium: ['Anomalous Materials', 'Trade Commodities', 'Construction Trade Goods'],
+    low: ['Raw Materials', 'Gas Products', 'General Trade Commodities'],
+    none: ['Organic Products', 'Smuggled Goods']
   },
   'Power Generation': {
-    high: ['Gas Products', 'Raw Materials'],
-    medium: ['Technology Components', 'Manufactured Products'],
-    low: ['Trade Commodities', 'Organic Products'],
-    none: ['Anomalous Materials']
+    high: ['Gas Products', 'Raw Materials', 'Energy Source Trade Goods'],
+    medium: ['Technology Components', 'Manufactured Products', 'Industrial Trade Goods'],
+    low: ['Trade Commodities', 'Organic Products', 'General Trade Commodities'],
+    none: ['Anomalous Materials', 'Smuggled Goods']
   }
 } as const;
 
@@ -233,7 +233,7 @@ export function generatePriceData(
 }
 
 // Helper function to generate prices for specific item/system combinations
-export function generateSpecificPrices(itemIds: number[], systemIds: number[]): NewPrice[] {
+export function generateSpecificPrices(_itemIds: number[], _systemIds: number[]): NewPrice[] {
   // This would need actual item and system data to work
   // Implementation would be done in the seeding script
   return [];

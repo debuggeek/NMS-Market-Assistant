@@ -14,19 +14,35 @@ interface ItemsTableProps {
 
 export function ItemsTable({ items, onEdit, onDelete, isLoading }: ItemsTableProps) {
   const columns: ColumnDef<Item>[] = [
-    createColumn('name', 'Name'),
-    createColumn('category', 'Category'),
+    createColumn('name', 'Name', (value, _item) => (
+      <span className="text-gray-900 dark:text-gray-100 font-medium">
+        {value || 'Unnamed Item'}
+      </span>
+    )),
+    createColumn('category', 'Category', (value, _item) => (
+      <span className="text-gray-900 dark:text-gray-100 capitalize">
+        {value || 'Unknown'}
+      </span>
+    )),
     createColumn('rarity', 'Rarity', (value) => (
       <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize ${getRarityBadgeClass(value)}`}>
         {value}
       </span>
     )),
-    createColumn('stackSize', 'Stack Size'),
+    createColumn('stackSize', 'Stack Size', (value) => (
+      <span className="text-gray-900 dark:text-gray-100">
+        {value || 'N/A'}
+      </span>
+    )),
     createColumn('averagePrice', 'Avg. Price', (value) => (
-      value ? formatCurrency(value) : '-'
+      <span className="text-gray-900 dark:text-gray-100">
+        {value ? formatCurrency(value) : '-'}
+      </span>
     )),
     createColumn('createdAt', 'Created', (value) => (
-      new Date(value).toLocaleDateString()
+      <span className="text-gray-900 dark:text-gray-100">
+        {new Date(value).toLocaleDateString()}
+      </span>
     )),
     ...(onEdit || onDelete ? [
       createActionColumn<Item>((item) => (

@@ -34,7 +34,7 @@ export function SystemsTable({
     createColumn('name', 'Name'),
     createColumn('coordinates', 'Coordinates', value => {
       if (!value || typeof value !== 'object') {
-        return <span>Unknown</span>
+        return <span className="text-gray-900 dark:text-gray-100">Unknown</span>
       }
 
       // Try to get the best available coordinate format
@@ -44,11 +44,11 @@ export function SystemsTable({
         (value.galactic
           ? `${value.galactic.x}, ${value.galactic.y}, ${value.galactic.z}`
           : null) ||
-        'Unknown'
+'Unknown'
 
       return (
         <div className="flex items-center space-x-2">
-          <code className="font-mono text-sm bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">
+          <code className="font-mono text-sm bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 px-2 py-1 rounded">
             {coordText}
           </code>
           <Button
