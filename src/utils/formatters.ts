@@ -51,6 +51,19 @@ export function formatCoordinates(
   // Format coordinate string for better readability
   if (!coordinates) return 'N/A'
 
+  if (typeof coordinates === 'object') {
+    if (coordinates.signalBooster) {
+      return coordinates.signalBooster
+    }
+    if (coordinates.portal) {
+      return coordinates.portal
+    }
+    if (coordinates.galactic) {
+      const { x, y, z } = coordinates.galactic
+      return `${x}, ${y}, ${z}`
+    }
+  }
+
   // Convert to string if not already
   const coordStr =
     typeof coordinates === 'string' ? coordinates : String(coordinates)

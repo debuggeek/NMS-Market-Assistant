@@ -13,6 +13,7 @@ import {
   UpdatePriceRequest,
   STATION_TYPES,
 } from '../types/price'
+import type { System as SystemType } from '../types/system'
 import { PricesTable } from '../components/tables/PricesTable'
 import { PriceForm } from '../components/forms/PriceForm'
 import { ImportExportControls } from '../components/data/ImportExportControls'
@@ -151,12 +152,24 @@ export default function Prices() {
     })),
   ]
 
+  const getSystemCoordinateLabel = (system: SystemType): string => {
+    const coords = system.coordinates
+    if (!coords) return ''
+    if (typeof coords === 'string') return coords
+    return coords.portal || coords.signalBooster || ''
+  }
+
   const systemOptions = [
     { value: '', label: 'All Systems' },
-    ...systems.map(system => ({
-      value: system.id,
-      label: `${system.name} (${system.coordinates})`,
-    })),
+    ...systems.map(system => {
+      const coordinateLabel = getSystemCoordinateLabel(system)
+      return {
+        value: system.id,
+        label: coordinateLabel
+          ? `${system.name} (${coordinateLabel})`
+          : system.name,
+      }
+    }),
   ]
 
   const stationTypeOptions = [

@@ -1,7 +1,16 @@
-import { useForm, Controller } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import { Input, Select, TextArea, Button, Card, CardHeader, CardTitle, CardContent } from '../ui';
+import { useForm, Controller } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import {
+  Input,
+  Select,
+  TextArea,
+  Button,
+  Card,
+  CardHeader,
+  CardTitle,
+  CardContent,
+} from '../ui'
 import {
   System,
   CreateSystemRequest,
@@ -9,76 +18,140 @@ import {
   EconomyType,
   ConflictLevel,
   ECONOMY_TYPES,
-  CONFLICT_LEVELS
-} from '../../types/system';
-import { validateSystemName, validateCoordinates } from '../../utils/validators';
+  CONFLICT_LEVELS,
+} from '../../types/system'
+import { validateSystemName, validateCoordinates } from '../../utils/validators'
 
 const systemSchema = z.object({
-  name: z.string()
+  name: z
+    .string()
     .min(1, 'System name is required')
     .max(100, 'System name must be less than 100 characters')
-    .refine((val) => validateSystemName(val) === null, {
-      message: 'Invalid system name'
+    .refine(val => validateSystemName(val) === null, {
+      message: 'Invalid system name',
     }),
-  coordinates: z.string()
-    .min(1, 'Coordinates are required')
-    .refine((val) => validateCoordinates(val) === null, {
-      message: 'Invalid coordinate format. Expected format: 0123:0456:0789:0012'
+  coordinates: z
+    .string()
+    .optional()
+    .refine(val => !val || validateCoordinates(val) === null, {
+      message:
+        'Invalid coordinate format. Expected format: 0123:0456:0789:0012',
     }),
-  economyType: z.enum(Object.keys(ECONOMY_TYPES) as [EconomyType, ...EconomyType[]], {
-    errorMap: () => ({ message: 'Please select a valid economy type' })
-  }),
-  conflictLevel: z.enum(Object.keys(CONFLICT_LEVELS) as [ConflictLevel, ...ConflictLevel[]], {
-    errorMap: () => ({ message: 'Please select a valid conflict level' })
-  }),
-  galaxy: z.string()
+  economyType: z.enum(
+    Object.keys(ECONOMY_TYPES) as [EconomyType, ...EconomyType[]],
+    {
+      errorMap: () => ({ message: 'Please select a valid economy type' }),
+    }
+  ),
+  conflictLevel: z.enum(
+    Object.keys(CONFLICT_LEVELS) as [ConflictLevel, ...ConflictLevel[]],
+    {
+      errorMap: () => ({ message: 'Please select a valid conflict level' }),
+    }
+  ),
+  galaxy: z
+    .string()
     .min(1, 'Galaxy name is required')
     .max(100, 'Galaxy name must be less than 100 characters'),
-  description: z.string()
+  description: z
+    .string()
     .max(500, 'Description must be less than 500 characters')
-    .optional()
-});
+    .optional(),
+})
 
-type SystemFormData = z.infer<typeof systemSchema>;
+const ECONOMY_STRENGTH_DEFAULT = 2
 
-interface SystemFormProps {
-  system?: System;
-  onSubmit: (data: CreateSystemRequest | UpdateSystemRequest) => Promise<void>;
-  onCancel?: () => void;
-  isLoading?: boolean;
-  mode?: 'create' | 'edit';
+const CONFLICT_LEVEL_NUMERIC_MAP: Record<
+  Exclude<ConflictLevel, 'unknown'>,
+  number
+> = {
+  peaceful: 0,
+  low: 1,
+  medium: 2,
+  high: 3,
+  aggressive: 3,
 }
 
-export function SystemForm({ system, onSubmit, onCancel, isLoading = false, mode = 'create' }: SystemFormProps) {
+type SystemFormData = z.infer<typeof systemSchema>
+
+interface SystemFormProps {
+  system?: System
+  onSubmit: (data: CreateSystemRequest | UpdateSystemRequest) => Promise<void>
+  onCancel?: () => void
+  isLoading?: boolean
+  mode?: 'create' | 'edit'
+}
+
+const resolveEconomyTypeValue = (system?: System): EconomyType => {
+  const economyType = system?.economy?.type
+  if (!economyType) return 'unknown'
+
+  const entry = (Object.entries(ECONOMY_TYPES) as [EconomyType, string][]).find(
+    ([, label]) => label.toLowerCase() === economyType.toLowerCase()
+  )
+
+  return entry ? entry[0] : 'unknown'
+}
+
+const resolveConflictLevelValue = (system?: System): ConflictLevel => {
+  const level = system?.conflict?.level
+  if (level === null || level === undefined || level < 0) return 'unknown'
+  if (level === 0) return 'peaceful'
+  if (level === 1) return 'low'
+  if (level === 2) return 'medium'
+  if (level === 3) return 'high'
+  if (system?.conflict?.name?.toLowerCase().includes('aggressive'))
+    return 'aggressive'
+  return 'unknown'
+}
+
+const extractCoordinateValue = (system?: System): string => {
+  const coords = system?.coordinates
+  if (!coords) return ''
+  if (typeof coords === 'string') return coords
+  return coords.portal || coords.signalBooster || ''
+}
+
+export function SystemForm({
+  system,
+  onSubmit,
+  onCancel,
+  isLoading = false,
+  mode = 'create',
+}: SystemFormProps) {
   const {
     control,
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
-    watch
+    watch,
   } = useForm<SystemFormData>({
     resolver: zodResolver(systemSchema),
     defaultValues: {
       name: system?.name || '',
-      coordinates: system?.coordinates || '',
-      economyType: system?.economyType || 'trading',
-      conflictLevel: system?.conflictLevel || 'peaceful',
+      coordinates: extractCoordinateValue(system),
+      economyType: resolveEconomyTypeValue(system),
+      conflictLevel: resolveConflictLevelValue(system),
       galaxy: system?.galaxy || 'Euclid',
-      description: system?.description || ''
-    }
-  });
+      description: system?.description || '',
+    },
+  })
 
-  const coordinatesValue = watch('coordinates');
+  const coordinatesValue = watch('coordinates') || ''
 
-  const economyTypeOptions = Object.entries(ECONOMY_TYPES).map(([key, label]) => ({
-    value: key,
-    label: label
-  }));
+  const economyTypeOptions = Object.entries(ECONOMY_TYPES).map(
+    ([key, label]) => ({
+      value: key,
+      label: label,
+    })
+  )
 
-  const conflictLevelOptions = Object.entries(CONFLICT_LEVELS).map(([key, label]) => ({
-    value: key,
-    label: label
-  }));
+  const conflictLevelOptions = Object.entries(CONFLICT_LEVELS).map(
+    ([key, label]) => ({
+      value: key,
+      label: label,
+    })
+  )
 
   const galaxyOptions = [
     { value: 'Euclid', label: 'Euclid' },
@@ -90,51 +163,70 @@ export function SystemForm({ system, onSubmit, onCancel, isLoading = false, mode
     { value: 'Budullangr', label: 'Budullangr' },
     { value: 'Kikolgallr', label: 'Kikolgallr' },
     { value: 'Eltiensleen', label: 'Eltiensleen' },
-    { value: 'Eissentam', label: 'Eissentam' }
-  ];
+    { value: 'Eissentam', label: 'Eissentam' },
+  ]
 
   const handleFormSubmit = async (data: SystemFormData) => {
     try {
+      const apiEconomyType = ECONOMY_TYPES[data.economyType]
+      const conflictLevelValue =
+        data.conflictLevel === 'unknown'
+          ? null
+          : CONFLICT_LEVEL_NUMERIC_MAP[data.conflictLevel]
+
       const submitData: CreateSystemRequest | UpdateSystemRequest = {
         name: data.name,
-        coordinates: data.coordinates,
-        economyType: data.economyType,
-        conflictLevel: data.conflictLevel,
+        economyType: apiEconomyType,
         galaxy: data.galaxy,
-        ...(data.description && { description: data.description })
-      };
-      await onSubmit(submitData);
+        ...(data.description && { description: data.description }),
+      }
+
+      if (conflictLevelValue !== undefined) {
+        submitData.conflictLevel = conflictLevelValue
+      }
+
+      if (data.coordinates) {
+        submitData.coordinates = data.coordinates
+      }
+
       if (mode === 'create') {
-        reset();
+        submitData.economyStrength = ECONOMY_STRENGTH_DEFAULT
+      }
+
+      await onSubmit(submitData)
+      if (mode === 'create') {
+        reset()
       }
     } catch (error) {
-      console.error('Failed to submit system form:', error);
+      console.error('Failed to submit system form:', error)
     }
-  };
+  }
 
   const formatCoordinateInput = (value: string) => {
     // Remove any non-hex characters and colons
-    const cleanValue = value.replace(/[^0-9A-Fa-f:]/g, '');
+    const cleanValue = value.replace(/[^0-9A-Fa-f:]/g, '')
 
     // Split by existing colons and remove empty parts
-    const parts = cleanValue.split(':').filter(part => part.length > 0);
+    const parts = cleanValue.split(':').filter(part => part.length > 0)
 
     // Take only the first 16 hex characters and group them into 4-character segments
-    const hexChars = parts.join('').slice(0, 16);
-    const segments = [];
+    const hexChars = parts.join('').slice(0, 16)
+    const segments = []
 
     for (let i = 0; i < hexChars.length; i += 4) {
-      segments.push(hexChars.slice(i, i + 4));
+      segments.push(hexChars.slice(i, i + 4))
     }
 
-    return segments.join(':');
-  };
+    return segments.join(':')
+  }
 
   return (
     <Card className="w-full max-w-2xl">
       <CardHeader>
         <CardTitle>
-          {mode === 'create' ? 'Add New System' : `Edit System: ${system?.name}`}
+          {mode === 'create'
+            ? 'Add New System'
+            : `Edit System: ${system?.name}`}
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -158,17 +250,18 @@ export function SystemForm({ system, onSubmit, onCancel, isLoading = false, mode
           <Controller
             name="coordinates"
             control={control}
-            render={({ field: { onChange, ...field } }) => (
+            render={({ field: { onChange, value, ...field } }) => (
               <Input
                 {...field}
-                onChange={(e) => {
-                  const formatted = formatCoordinateInput(e.target.value);
-                  onChange(formatted);
+                onChange={e => {
+                  const formatted = formatCoordinateInput(e.target.value)
+                  onChange(formatted.length > 0 ? formatted : undefined)
                 }}
-                label="Coordinates *"
+                value={value ?? ''}
+                label="Coordinates"
                 placeholder="0123:0456:0789:0012"
                 error={errors.coordinates?.message || undefined}
-                helperText="Portal coordinates in hex format (XXXX:XXXX:XXXX:XXXX)"
+                helperText="Optional portal coordinates in hex format (XXXX:XXXX:XXXX:XXXX)"
                 maxLength={19} // 16 hex chars + 3 colons
               />
             )}
@@ -275,5 +368,5 @@ export function SystemForm({ system, onSubmit, onCancel, isLoading = false, mode
         </form>
       </CardContent>
     </Card>
-  );
+  )
 }

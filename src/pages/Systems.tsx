@@ -9,6 +9,7 @@ import {
   System,
   CreateSystemRequest,
   UpdateSystemRequest,
+  EconomyType,
   ECONOMY_TYPES,
 } from '../types/system'
 import { SystemsTable } from '../components/tables/SystemsTable'
@@ -39,9 +40,16 @@ export default function Systems() {
   } | null>(null)
 
   // Build query parameters
+  const resolveEconomyFilter = (value: string): string | undefined => {
+    if (!value) return undefined
+    return ECONOMY_TYPES[value as EconomyType] as string | undefined
+  }
+
+  const resolvedEconomyFilter = resolveEconomyFilter(economyTypeFilter)
+
   const queryParams = {
     ...(searchTerm && { search: searchTerm }),
-    ...(economyTypeFilter && { economyType: economyTypeFilter }),
+    ...(resolvedEconomyFilter && { economyType: resolvedEconomyFilter }),
     ...(galaxyFilter && { galaxy: galaxyFilter }),
   }
 

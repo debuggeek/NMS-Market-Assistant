@@ -33,18 +33,17 @@ export function SystemsTable({
   const columns: ColumnDef<System>[] = [
     createColumn('name', 'Name'),
     createColumn('coordinates', 'Coordinates', value => {
-      if (!value || typeof value !== 'object') {
-        return <span className="text-gray-900 dark:text-gray-100">Unknown</span>
-      }
-
-      // Try to get the best available coordinate format
-      const coordText =
-        value.signalBooster ||
-        value.portal ||
-        (value.galactic
-          ? `${value.galactic.x}, ${value.galactic.y}, ${value.galactic.z}`
-          : null) ||
-'Unknown'
+      const coordText = (() => {
+        if (!value) return 'Unknown'
+        if (typeof value === 'string') return value
+        if (value.signalBooster) return value.signalBooster
+        if (value.portal) return value.portal
+        if (value.galactic) {
+          const { x, y, z } = value.galactic
+          return `${x}, ${y}, ${z}`
+        }
+        return 'Unknown'
+      })()
 
       return (
         <div className="flex items-center space-x-2">

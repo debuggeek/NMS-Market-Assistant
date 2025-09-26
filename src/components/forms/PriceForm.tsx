@@ -21,6 +21,7 @@ import { useItems } from '../../api/items'
 import { useSystems } from '../../api/systems'
 import { validatePrice } from '../../utils/validators'
 import { useMemo } from 'react'
+import type { System as SystemType } from '../../types/system'
 
 const priceSchema = z
   .object({
@@ -119,11 +120,23 @@ export function PriceForm({
     }))
   }, [items])
 
+  const getSystemCoordinateLabel = (system: SystemType): string => {
+    const coords = system.coordinates
+    if (!coords) return ''
+    if (typeof coords === 'string') return coords
+    return coords.portal || coords.signalBooster || ''
+  }
+
   const systemOptions = useMemo(() => {
-    return systems.map(system => ({
-      value: system.id,
-      label: `${system.name} (${system.coordinates})`,
-    }))
+    return systems.map(system => {
+      const coordinateLabel = getSystemCoordinateLabel(system)
+      return {
+        value: system.id,
+        label: coordinateLabel
+          ? `${system.name} (${coordinateLabel})`
+          : system.name,
+      }
+    })
   }, [systems])
 
   const stationTypeOptions = Object.entries(STATION_TYPES).map(

@@ -224,7 +224,7 @@ export function validateSeedData(): ValidationResult {
   })
 
   // Check for missing economy types
-  ECONOMY_TYPES.forEach(ecoType => {
+  ECONOMY_TYPES.filter(ecoType => ecoType !== 'Unknown').forEach(ecoType => {
     if (!economyTypesFound.has(ecoType)) {
       warnings.push(`Missing economy type in seed data: ${ecoType}`)
     }

@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { z } from 'zod'
+import { z, type ZodType } from 'zod'
 import { SystemRepository } from '../repositories/SystemRepository.js'
 import { validateRequest, commonSchemas } from '../middleware/validation.js'
 import { asyncHandler } from '../middleware/errorHandler.js'
@@ -17,8 +17,21 @@ const economyTypeEnum = z.enum([
   'Advanced Materials',
   'Technology',
   'Power Generation',
+  'Unknown',
 ])
 const economyStrengthEnum = z.coerce.number().int().min(1).max(3)
+
+const conflictLevelUnion = z.union([
+  z.coerce.number().int().min(0).max(3),
+  z.literal('unknown'),
+  z.null(),
+])
+
+const conflictLevelSchema = conflictLevelUnion.optional().transform(val => {
+  if (val === undefined) return undefined
+  if (val === 'unknown') return null
+  return val
+}) as ZodType<number | null | undefined>
 
 const createSystemSchema = z.object({
   name: z.string().min(1, 'Name is required').max(255, 'Name too long'),
@@ -37,10 +50,10 @@ const createSystemSchema = z.object({
   galacticCoordY: z.number().int().optional(),
   galacticCoordZ: z.number().int().optional(),
   economyType: economyTypeEnum,
-  economyStrength: economyStrengthEnum,
+  economyStrength: economyStrengthEnum.default(2),
   economyBuyModifier: z.number().min(-1).max(1).optional(),
   economySellModifier: z.number().min(-1).max(1).optional(),
-  conflictLevel: z.number().int().min(0).max(3).optional(),
+  conflictLevel: conflictLevelSchema,
   galaxy: z
     .string()
     .min(1, 'Galaxy is required')
@@ -79,7 +92,7 @@ const updateSystemSchema = z.object({
   economyStrength: economyStrengthEnum.optional(),
   economyBuyModifier: z.number().min(-1).max(1).optional(),
   economySellModifier: z.number().min(-1).max(1).optional(),
-  conflictLevel: z.number().int().min(0).max(3).optional(),
+  conflictLevel: conflictLevelSchema,
   galaxy: z
     .string()
     .min(1, 'Galaxy is required')

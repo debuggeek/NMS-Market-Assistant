@@ -27,7 +27,7 @@ interface ConflictInfo {
 export interface System {
   id: string
   name: string
-  coordinates: ParsedCoordinates
+  coordinates?: ParsedCoordinates | string
   economy: EconomyInfo
   conflict: ConflictInfo
   galaxy: string
@@ -46,9 +46,10 @@ export interface System {
 
 export interface CreateSystemRequest {
   name: string
-  coordinates: string
-  economyType: EconomyType
-  conflictLevel: ConflictLevel
+  coordinates?: string
+  economyType: string
+  economyStrength?: number
+  conflictLevel?: number | null
   galaxy: string
   description?: string
 }
@@ -56,8 +57,9 @@ export interface CreateSystemRequest {
 export interface UpdateSystemRequest {
   name?: string
   coordinates?: string
-  economyType?: EconomyType
-  conflictLevel?: ConflictLevel
+  economyType?: string
+  economyStrength?: number
+  conflictLevel?: number | null
   galaxy?: string
   description?: string
 }
@@ -77,6 +79,7 @@ export type EconomyType =
   | 'construction'
   | 'advanced_materials'
   | 'ore_processing'
+  | 'unknown'
 
 export type ConflictLevel =
   | 'peaceful'
@@ -84,6 +87,7 @@ export type ConflictLevel =
   | 'medium'
   | 'high'
   | 'aggressive'
+  | 'unknown'
 
 export const ECONOMY_TYPES: Record<EconomyType, string> = {
   trading: 'Trading',
@@ -100,6 +104,7 @@ export const ECONOMY_TYPES: Record<EconomyType, string> = {
   construction: 'Construction',
   advanced_materials: 'Advanced Materials',
   ore_processing: 'Ore Processing',
+  unknown: 'Unknown',
 }
 
 export const CONFLICT_LEVELS: Record<ConflictLevel, string> = {
@@ -108,4 +113,5 @@ export const CONFLICT_LEVELS: Record<ConflictLevel, string> = {
   medium: 'Medium',
   high: 'High',
   aggressive: 'Aggressive',
+  unknown: 'Unknown',
 }
