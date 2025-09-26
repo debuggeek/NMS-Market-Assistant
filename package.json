@@ -30,6 +30,8 @@
     "db:seed:validate": "tsx src/server/db/seeds/validate.ts",
     "db:seed:quick": "tsx -e \"import { quickSeed } from './src/server/db/seeds/index.js'; quickSeed()\"",
     "db:prices:drop": "tsx src/server/scripts/drop-prices.ts",
+    "db:export": "tsx src/server/scripts/export-data.ts",
+    "db:import": "tsx src/server/scripts/import-data.ts",
     "db:reset": "npm run db:migrate && npm run db:seed",
     "full-stack:dev": "concurrently \"npm run server:dev\" \"npm run dev\"",
     "prepare": "husky install"
