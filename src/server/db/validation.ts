@@ -42,27 +42,9 @@ export const systemSchema = z.object({
     .regex(/^[A-F0-9]{12}$/)
     .nullable()
     .optional(),
-  galacticCoordX: z
-    .number()
-    .int()
-    .min(-2048)
-    .max(2047)
-    .nullable()
-    .optional(),
-  galacticCoordY: z
-    .number()
-    .int()
-    .min(-128)
-    .max(127)
-    .nullable()
-    .optional(),
-  galacticCoordZ: z
-    .number()
-    .int()
-    .min(-2048)
-    .max(2047)
-    .nullable()
-    .optional(),
+  galacticCoordX: z.number().int().min(-2048).max(2047).nullable().optional(),
+  galacticCoordY: z.number().int().min(-128).max(127).nullable().optional(),
+  galacticCoordZ: z.number().int().min(-2048).max(2047).nullable().optional(),
 
   // Economy validation
   economyType: z.enum([
@@ -108,27 +90,9 @@ export const newSystemSchema = z.object({
     .regex(/^[A-F0-9]{12}$/)
     .nullable()
     .optional(),
-  galacticCoordX: z
-    .number()
-    .int()
-    .min(-2048)
-    .max(2047)
-    .nullable()
-    .optional(),
-  galacticCoordY: z
-    .number()
-    .int()
-    .min(-128)
-    .max(127)
-    .nullable()
-    .optional(),
-  galacticCoordZ: z
-    .number()
-    .int()
-    .min(-2048)
-    .max(2047)
-    .nullable()
-    .optional(),
+  galacticCoordX: z.number().int().min(-2048).max(2047).nullable().optional(),
+  galacticCoordY: z.number().int().min(-128).max(127).nullable().optional(),
+  galacticCoordZ: z.number().int().min(-2048).max(2047).nullable().optional(),
   economyType: z.enum([
     'Trading',
     'Manufacturing',
@@ -153,6 +117,21 @@ export const newSystemSchema = z.object({
 })
 
 // Price validation schemas
+const reliabilitySchema = z
+  .union([
+    z
+      .number()
+      .min(0)
+      .max(1)
+      .transform(value => Math.round(value * 100)),
+    z
+      .number()
+      .min(0)
+      .max(100)
+      .transform(value => Math.round(value)),
+  ])
+  .default(100)
+
 export const priceSchema = z
   .object({
     id: z.number().int().positive().optional(),
@@ -199,7 +178,7 @@ export const priceSchema = z
       'community_api',
       'estimated',
     ]),
-    reliability: z.number().int().min(0).max(100).default(100),
+    reliability: reliabilitySchema,
     reportedBy: z.string().max(255).nullish(),
 
     // Temporal data
@@ -256,7 +235,7 @@ export const newPriceSchema = z
       'community_api',
       'estimated',
     ]),
-    reliability: z.number().int().min(0).max(100).default(100),
+    reliability: reliabilitySchema,
     reportedBy: z.string().max(255).nullish(),
     observedAt: z.date(),
     expiresAt: z.date().nullish(),

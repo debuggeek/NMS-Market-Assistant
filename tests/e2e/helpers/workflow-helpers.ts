@@ -2,8 +2,11 @@ import request from 'supertest'
 import { Express } from 'express'
 import { db } from '@/server/db/connection'
 import { items, systems, prices } from '@/server/db/schema'
-import { ItemDto, SystemDto, PriceDto } from '@/server/dto'
-import { WorkflowTestItem, WorkflowTestSystem, WorkflowTestPrice } from '../fixtures/test-data'
+import {
+  WorkflowTestItem,
+  WorkflowTestSystem,
+  WorkflowTestPrice,
+} from '../fixtures/test-data'
 
 export interface WorkflowContext {
   app: Express
@@ -29,7 +32,9 @@ export class WorkflowTestHelper {
     await db.delete(systems)
   }
 
-  async createItemsFromTestData(testItems: WorkflowTestItem[]): Promise<Array<{ input: WorkflowTestItem; response: any }>> {
+  async createItemsFromTestData(
+    testItems: WorkflowTestItem[]
+  ): Promise<Array<{ input: WorkflowTestItem; response: any }>> {
     const results: Array<{ input: WorkflowTestItem; response: any }> = []
 
     for (const item of testItems) {
@@ -40,14 +45,16 @@ export class WorkflowTestHelper {
 
       results.push({
         input: item,
-        response: response.body
+        response: response.body,
       })
     }
 
     return results
   }
 
-  async createSystemsFromTestData(testSystems: WorkflowTestSystem[]): Promise<Array<{ input: WorkflowTestSystem; response: any }>> {
+  async createSystemsFromTestData(
+    testSystems: WorkflowTestSystem[]
+  ): Promise<Array<{ input: WorkflowTestSystem; response: any }>> {
     const results: Array<{ input: WorkflowTestSystem; response: any }> = []
 
     for (const system of testSystems) {
@@ -58,7 +65,7 @@ export class WorkflowTestHelper {
 
       results.push({
         input: system,
-        response: response.body
+        response: response.body,
       })
     }
 
@@ -77,13 +84,15 @@ export class WorkflowTestHelper {
       const actualSystemId = systemMap.get(price.systemId)
 
       if (!actualItemId || !actualSystemId) {
-        throw new Error(`Missing mapping for itemId: ${price.itemId} or systemId: ${price.systemId}`)
+        throw new Error(
+          `Missing mapping for itemId: ${price.itemId} or systemId: ${price.systemId}`
+        )
       }
 
       const priceData = {
         ...price,
         itemId: actualItemId,
-        systemId: actualSystemId
+        systemId: actualSystemId,
       }
 
       const response = await request(this.app)
@@ -93,18 +102,21 @@ export class WorkflowTestHelper {
 
       results.push({
         input: price,
-        response: response.body
+        response: response.body,
       })
     }
 
     return results
   }
 
-  async validatePriceComparison(itemId: string, expectedPatterns: {
-    hasMultipleSystems: boolean
-    hasReasonablePriceVariation: boolean
-    includesProfitOpportunities: boolean
-  }): Promise<void> {
+  async validatePriceComparison(
+    itemId: string,
+    expectedPatterns: {
+      hasMultipleSystems: boolean
+      hasReasonablePriceVariation: boolean
+      includesProfitOpportunities: boolean
+    }
+  ): Promise<void> {
     const response = await request(this.app)
       .get(`/api/v1/analysis/items/${itemId}/market`)
       .expect(200)
@@ -131,7 +143,10 @@ export class WorkflowTestHelper {
     }
 
     // Validate profit opportunities
-    if (expectedPatterns.includesProfitOpportunities && marketData.opportunities) {
+    if (
+      expectedPatterns.includesProfitOpportunities &&
+      marketData.opportunities
+    ) {
       expect(marketData.opportunities.length).toBeGreaterThan(0)
       marketData.opportunities.forEach((opp: any) => {
         expect(opp.profitPerUnit).toBeGreaterThan(0)
@@ -198,13 +213,15 @@ export class WorkflowTestHelper {
       expect(response.headers['content-type']).toMatch(/application\/json/)
     } else {
       expect(typeof response.text).toBe('string')
-      expect(response.text.split('\n').length - 1).toBeGreaterThanOrEqual(expectedCount) // Account for headers
+      expect(response.text.split('\n').length - 1).toBeGreaterThanOrEqual(
+        expectedCount
+      ) // Account for headers
       expect(response.headers['content-type']).toMatch(/text\/csv/)
     }
 
     return {
       data: format === 'json' ? response.body : response.text,
-      contentType: response.headers['content-type']
+      contentType: response.headers['content-type'],
     }
   }
 
@@ -237,7 +254,7 @@ export class WorkflowTestHelper {
       .query({
         itemId,
         days: 30,
-        includeVolatility: true
+        includeVolatility: true,
       })
       .expect(200)
 
@@ -306,7 +323,7 @@ export class WorkflowTestHelper {
     const [itemsResponse, systemsResponse, pricesResponse] = await Promise.all([
       request(this.app).get('/api/v1/items').expect(200),
       request(this.app).get('/api/v1/systems').expect(200),
-      request(this.app).get('/api/v1/prices').expect(200)
+      request(this.app).get('/api/v1/prices').expect(200),
     ])
 
     const integrityCheck = await request(this.app)
@@ -314,10 +331,13 @@ export class WorkflowTestHelper {
       .expect(200)
 
     return {
-      itemsCount: itemsResponse.body.data?.length || itemsResponse.body.length || 0,
-      systemsCount: systemsResponse.body.data?.length || systemsResponse.body.length || 0,
-      pricesCount: pricesResponse.body.data?.length || pricesResponse.body.length || 0,
-      orphanedPrices: integrityCheck.body.orphanedPrices || 0
+      itemsCount:
+        itemsResponse.body.data?.length || itemsResponse.body.length || 0,
+      systemsCount:
+        systemsResponse.body.data?.length || systemsResponse.body.length || 0,
+      pricesCount:
+        pricesResponse.body.data?.length || pricesResponse.body.length || 0,
+      orphanedPrices: integrityCheck.body.orphanedPrices || 0,
     }
   }
 
@@ -329,9 +349,7 @@ export class WorkflowTestHelper {
 
     while (Date.now() - startTime < timeout) {
       try {
-        const response = await request(this.app)
-          .get(endpoint)
-          .expect(200)
+        const response = await request(this.app).get(endpoint).expect(200)
 
         if (response.body.status === 'complete') {
           return
@@ -346,7 +364,9 @@ export class WorkflowTestHelper {
     throw new Error(`Processing did not complete within ${timeout}ms`)
   }
 
-  createItemIdMap(createdItems: Array<{ input: WorkflowTestItem; response: any }>): Map<string, string> {
+  createItemIdMap(
+    createdItems: Array<{ input: WorkflowTestItem; response: any }>
+  ): Map<string, string> {
     const map = new Map<string, string>()
     createdItems.forEach((item, index) => {
       map.set(`item-${index + 1}`, item.response.id)
@@ -354,7 +374,9 @@ export class WorkflowTestHelper {
     return map
   }
 
-  createSystemIdMap(createdSystems: Array<{ input: WorkflowTestSystem; response: any }>): Map<string, string> {
+  createSystemIdMap(
+    createdSystems: Array<{ input: WorkflowTestSystem; response: any }>
+  ): Map<string, string> {
     const map = new Map<string, string>()
     createdSystems.forEach((system, index) => {
       map.set(`system-${index + 1}`, system.response.id)
@@ -368,7 +390,7 @@ export const createWorkflowContext = (app: Express): WorkflowContext => ({
   createdItems: [],
   createdSystems: [],
   createdPrices: [],
-  exportedData: {}
+  exportedData: {},
 })
 
 export const measureWorkflowPerformance = async (
@@ -385,7 +407,9 @@ export const measureWorkflowPerformance = async (
 
   const duration = Number(endTime - startTime) / 1000000 // Convert to milliseconds
 
-  console.log(`Workflow "${workflowName}" completed in ${duration.toFixed(2)}ms`)
+  console.log(
+    `Workflow "${workflowName}" completed in ${duration.toFixed(2)}ms`
+  )
 
   return {
     duration,
@@ -395,6 +419,6 @@ export const measureWorkflowPerformance = async (
       heapUsed: endMemory.heapUsed - startMemory.heapUsed,
       external: endMemory.external - startMemory.external,
       arrayBuffers: endMemory.arrayBuffers - startMemory.arrayBuffers,
-    }
+    },
   }
 }

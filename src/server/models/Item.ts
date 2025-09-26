@@ -1,47 +1,47 @@
-import { z } from 'zod';
-import { Item as DbItem, NewItem as DbNewItem } from '../db/schema';
-import { validateItem, validateNewItem, itemSchema, newItemSchema } from '../db/validation';
+import { z } from 'zod'
+import { Item as DbItem, NewItem as DbNewItem } from '../db/schema'
+import { validateItem, validateNewItem } from '../db/validation'
 
 export class Item {
-  public readonly id?: number;
-  public readonly name: string;
-  public readonly baseValue: number;
-  public readonly category: string;
-  public readonly rarityTier: number;
-  public readonly stackSize: number;
-  public readonly description?: string;
-  public readonly gameId?: string;
-  public readonly isActive: boolean;
-  public readonly createdAt?: Date;
-  public readonly updatedAt?: Date;
+  public readonly id?: number
+  public readonly name: string
+  public readonly baseValue: number
+  public readonly category: string
+  public readonly rarityTier: number
+  public readonly stackSize: number
+  public readonly description?: string
+  public readonly gameId?: string
+  public readonly isActive: boolean
+  public readonly createdAt?: Date
+  public readonly updatedAt?: Date
 
   constructor(data: DbItem) {
-    const validatedData = validateItem(data);
-    
-    this.id = validatedData.id;
-    this.name = validatedData.name;
-    this.baseValue = validatedData.baseValue;
-    this.category = validatedData.category;
-    this.rarityTier = validatedData.rarityTier;
-    this.stackSize = validatedData.stackSize;
-    this.description = validatedData.description;
-    this.gameId = validatedData.gameId;
-    this.isActive = validatedData.isActive;
-    this.createdAt = validatedData.createdAt;
-    this.updatedAt = validatedData.updatedAt;
+    const validatedData = validateItem(data)
+
+    this.id = validatedData.id
+    this.name = validatedData.name
+    this.baseValue = validatedData.baseValue
+    this.category = validatedData.category
+    this.rarityTier = validatedData.rarityTier
+    this.stackSize = validatedData.stackSize
+    this.description = validatedData.description
+    this.gameId = validatedData.gameId
+    this.isActive = validatedData.isActive
+    this.createdAt = validatedData.createdAt
+    this.updatedAt = validatedData.updatedAt
   }
 
   /**
    * Create a new Item instance from raw data with validation
    */
   static create(data: DbNewItem): Omit<Item, 'id' | 'createdAt' | 'updatedAt'> {
-    const validatedData = validateNewItem(data);
+    const validatedData = validateNewItem(data)
     return new Item({
       ...validatedData,
       id: undefined,
       createdAt: undefined,
-      updatedAt: undefined
-    } as DbItem);
+      updatedAt: undefined,
+    } as DbItem)
   }
 
   /**
@@ -50,15 +50,17 @@ export class Item {
    */
   getAdjustedBaseValue(): number {
     const rarityMultipliers = {
-      1: 2.0,   // Legendary
-      2: 1.5,   // Epic  
-      3: 1.2,   // Rare
-      4: 1.0,   // Common
-      5: 0.8    // Abundant
-    };
-    
-    const multiplier = rarityMultipliers[this.rarityTier as keyof typeof rarityMultipliers] || 1.0;
-    return Math.round(this.baseValue * multiplier);
+      1: 2.0, // Legendary
+      2: 1.5, // Epic
+      3: 1.2, // Rare
+      4: 1.0, // Common
+      5: 0.8, // Abundant
+    }
+
+    const multiplier =
+      rarityMultipliers[this.rarityTier as keyof typeof rarityMultipliers] ||
+      1.0
+    return Math.round(this.baseValue * multiplier)
   }
 
   /**
@@ -68,68 +70,74 @@ export class Item {
     const rarityNames = {
       1: 'Legendary',
       2: 'Epic',
-      3: 'Rare', 
+      3: 'Rare',
       4: 'Common',
-      5: 'Abundant'
-    };
-    
-    return rarityNames[this.rarityTier as keyof typeof rarityNames] || 'Unknown';
+      5: 'Abundant',
+    }
+
+    return rarityNames[this.rarityTier as keyof typeof rarityNames] || 'Unknown'
   }
 
   /**
    * Check if item can stack with another item
    */
   canStackWith(otherItem: Item): boolean {
-    return this.name === otherItem.name && 
-           this.category === otherItem.category &&
-           this.rarityTier === otherItem.rarityTier;
+    return (
+      this.name === otherItem.name &&
+      this.category === otherItem.category &&
+      this.rarityTier === otherItem.rarityTier
+    )
   }
 
   /**
    * Calculate maximum trade value for a full stack
    */
   getMaxStackValue(): number {
-    return this.getAdjustedBaseValue() * this.stackSize;
+    return this.getAdjustedBaseValue() * this.stackSize
   }
 
   /**
    * Check if item is tradeable (active and has positive base value)
    */
   isTradeable(): boolean {
-    return this.isActive && this.baseValue > 0;
+    return this.isActive && this.baseValue > 0
   }
 
   /**
    * Get category-specific properties
    */
   getCategoryInfo(): { type: string; description: string } {
-    const categoryInfo: Record<string, { type: string; description: string }> = {
-      'Trade Commodities': {
-        type: 'tradable',
-        description: 'High-value items meant for trading between systems'
-      },
-      'Raw Materials': {
-        type: 'resource',
-        description: 'Basic materials used for crafting and construction'
-      },
-      'Refined Materials': {
-        type: 'resource',
-        description: 'Processed materials with higher value than raw materials'
-      },
-      'Technology Modules': {
-        type: 'upgrade',
-        description: 'Components used to upgrade ships, tools, and equipment'
-      },
-      'Consumables': {
-        type: 'consumable',
-        description: 'Items that provide temporary benefits or effects'
+    const categoryInfo: Record<string, { type: string; description: string }> =
+      {
+        'Trade Commodities': {
+          type: 'tradable',
+          description: 'High-value items meant for trading between systems',
+        },
+        'Raw Materials': {
+          type: 'resource',
+          description: 'Basic materials used for crafting and construction',
+        },
+        'Refined Materials': {
+          type: 'resource',
+          description:
+            'Processed materials with higher value than raw materials',
+        },
+        'Technology Modules': {
+          type: 'upgrade',
+          description: 'Components used to upgrade ships, tools, and equipment',
+        },
+        Consumables: {
+          type: 'consumable',
+          description: 'Items that provide temporary benefits or effects',
+        },
       }
-    };
 
-    return categoryInfo[this.category] || {
-      type: 'unknown',
-      description: 'Category information not available'
-    };
+    return (
+      categoryInfo[this.category] || {
+        type: 'unknown',
+        description: 'Category information not available',
+      }
+    )
   }
 
   /**
@@ -137,13 +145,13 @@ export class Item {
    */
   validate(): { valid: boolean; errors?: z.ZodError } {
     try {
-      validateItem(this.toDbObject());
-      return { valid: true };
+      validateItem(this.toDbObject())
+      return { valid: true }
     } catch (error) {
       if (error instanceof z.ZodError) {
-        return { valid: false, errors: error };
+        return { valid: false, errors: error }
       }
-      throw error;
+      throw error
     }
   }
 
@@ -162,8 +170,8 @@ export class Item {
       gameId: this.gameId,
       isActive: this.isActive,
       createdAt: this.createdAt,
-      updatedAt: this.updatedAt
-    };
+      updatedAt: this.updatedAt,
+    }
   }
 
   /**
@@ -186,8 +194,8 @@ export class Item {
       isActive: this.isActive,
       isTradeable: this.isTradeable(),
       createdAt: this.createdAt?.toISOString(),
-      updatedAt: this.updatedAt?.toISOString()
-    };
+      updatedAt: this.updatedAt?.toISOString(),
+    }
   }
 
   /**
@@ -205,9 +213,9 @@ export class Item {
       gameId: data.gameId,
       isActive: data.isActive ?? true,
       createdAt: data.createdAt ? new Date(data.createdAt) : undefined,
-      updatedAt: data.updatedAt ? new Date(data.updatedAt) : undefined
-    });
+      updatedAt: data.updatedAt ? new Date(data.updatedAt) : undefined,
+    })
   }
 }
 
-export type { DbItem as ItemData, DbNewItem as NewItemData };
+export type { DbItem as ItemData, DbNewItem as NewItemData }

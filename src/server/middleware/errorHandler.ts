@@ -1,52 +1,60 @@
-import { Request, Response, NextFunction } from 'express';
-import { ZodError } from 'zod';
+import { Request, Response, NextFunction } from 'express'
+import { ZodError } from 'zod'
 
 export interface ApiError extends Error {
-  statusCode?: number;
-  code?: string;
+  statusCode?: number
+  code?: string
 }
 
 export class ValidationError extends Error {
-  statusCode = 400;
-  code = 'VALIDATION_ERROR';
+  statusCode = 400
+  code = 'VALIDATION_ERROR'
 
-  constructor(message: string, public errors: any = []) {
-    super(message);
-    this.name = 'ValidationError';
+  constructor(
+    message: string,
+    public errors: any = []
+  ) {
+    super(message)
+    this.name = 'ValidationError'
   }
 }
 
 export class NotFoundError extends Error {
-  statusCode = 404;
-  code = 'NOT_FOUND';
+  statusCode = 404
+  code = 'NOT_FOUND'
 
   constructor(resource: string, id?: string | number) {
-    super(id ? `${resource} with id ${id} not found` : `${resource} not found`);
-    this.name = 'NotFoundError';
+    super(id ? `${resource} with id ${id} not found` : `${resource} not found`)
+    this.name = 'NotFoundError'
   }
 }
 
 export class ConflictError extends Error {
-  statusCode = 409;
-  code = 'CONFLICT';
+  statusCode = 409
+  code = 'CONFLICT'
 
   constructor(message: string) {
-    super(message);
-    this.name = 'ConflictError';
+    super(message)
+    this.name = 'ConflictError'
   }
 }
 
 export class DatabaseError extends Error {
-  statusCode = 500;
-  code = 'DATABASE_ERROR';
+  statusCode = 500
+  code = 'DATABASE_ERROR'
 
   constructor(message: string) {
-    super(message);
-    this.name = 'DatabaseError';
+    super(message)
+    this.name = 'DatabaseError'
   }
 }
 
-export function errorHandler(error: ApiError, req: Request, res: Response, next: NextFunction) {
+export function errorHandler(
+  error: ApiError,
+  req: Request,
+  res: Response,
+  _next: NextFunction
+) {
   // Log error details
   console.error('API Error:', {
     message: error.message,
@@ -56,7 +64,7 @@ export function errorHandler(error: ApiError, req: Request, res: Response, next:
     body: req.body,
     params: req.params,
     query: req.query,
-  });
+  })
 
   // Handle Zod validation errors
   if (error instanceof ZodError) {
@@ -69,7 +77,7 @@ export function errorHandler(error: ApiError, req: Request, res: Response, next:
         code: err.code,
       })),
       timestamp: new Date().toISOString(),
-    });
+    })
   }
 
   // Handle custom API errors
@@ -78,7 +86,7 @@ export function errorHandler(error: ApiError, req: Request, res: Response, next:
       error: error.message,
       code: error.code || 'API_ERROR',
       timestamp: new Date().toISOString(),
-    });
+    })
   }
 
   // Handle database constraint errors
@@ -87,7 +95,7 @@ export function errorHandler(error: ApiError, req: Request, res: Response, next:
       error: 'Resource already exists',
       code: 'DUPLICATE_RESOURCE',
       timestamp: new Date().toISOString(),
-    });
+    })
   }
 
   if (error.message.includes('FOREIGN KEY constraint')) {
@@ -95,17 +103,18 @@ export function errorHandler(error: ApiError, req: Request, res: Response, next:
       error: 'Invalid reference to related resource',
       code: 'INVALID_REFERENCE',
       timestamp: new Date().toISOString(),
-    });
+    })
   }
 
   // Default server error
   res.status(500).json({
-    error: process.env.NODE_ENV === 'production'
-      ? 'Internal server error'
-      : error.message,
+    error:
+      process.env.NODE_ENV === 'production'
+        ? 'Internal server error'
+        : error.message,
     code: 'INTERNAL_SERVER_ERROR',
     timestamp: new Date().toISOString(),
-  });
+  })
 }
 
 export function notFoundHandler(req: Request, res: Response) {
@@ -113,7 +122,7 @@ export function notFoundHandler(req: Request, res: Response) {
     error: `Endpoint ${req.method} ${req.path} not found`,
     code: 'ENDPOINT_NOT_FOUND',
     timestamp: new Date().toISOString(),
-  });
+  })
 }
 
 // Async error handler wrapper
@@ -121,6 +130,6 @@ export function asyncHandler<T extends Request, U extends Response>(
   fn: (req: T, res: U, next: NextFunction) => Promise<any>
 ) {
   return (req: T, res: U, next: NextFunction) => {
-    Promise.resolve(fn(req, res, next)).catch(next);
-  };
+    Promise.resolve(fn(req, res, next)).catch(next)
+  }
 }

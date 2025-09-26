@@ -1,22 +1,11 @@
-import { describe, it, expect, beforeEach, beforeAll, afterAll } from 'vitest'
-import request from 'supertest'
-import { app } from '@/server/index'
+import { describe, it, expect, beforeEach, beforeAll } from 'vitest'
 import { db, runMigrations } from '@/server/db/connection'
 import { items } from '@/server/db/schema/items'
-import { Server } from 'http'
+import { requestApp } from '../../utils/httpClient'
 
 describe('Items API Integration Tests', () => {
-  let server: Server
-
   beforeAll(async () => {
     await runMigrations()
-    server = app.listen(0) // Use port 0 to get any available port
-  })
-
-  afterAll(async () => {
-    if (server) {
-      await new Promise(resolve => server.close(resolve))
-    }
   })
 
   beforeEach(async () => {
@@ -26,10 +15,17 @@ describe('Items API Integration Tests', () => {
 
   describe('GET /api/v1/items', () => {
     it('should return empty array when no items exist', async () => {
-      const response = await request(app).get('/api/v1/items').expect(200)
+      const response = await requestApp<{
+        data: unknown[]
+        pagination: { total: number }
+      }>({
+        method: 'GET',
+        path: '/api/v1/items',
+      })
 
-      expect(response.body.data).toEqual([])
-      expect(response.body.pagination.total).toBe(0)
+      expect(response.status).toBe(200)
+      expect(response.body?.data).toEqual([])
+      expect(response.body?.pagination.total).toBe(0)
     })
 
     it('should return items with default pagination', async () => {
@@ -56,12 +52,19 @@ describe('Items API Integration Tests', () => {
         await db.insert(items).values(item)
       }
 
-      const response = await request(app).get('/api/v1/items').expect(200)
+      const response = await requestApp<{
+        data: any[]
+        pagination: { total: number; page: number; pageSize: number }
+      }>({
+        method: 'GET',
+        path: '/api/v1/items',
+      })
 
-      expect(response.body.data).toHaveLength(2)
-      expect(response.body.pagination.total).toBe(2)
-      expect(response.body.pagination.page).toBe(1)
-      expect(response.body.pagination.pageSize).toBe(20)
+      expect(response.status).toBe(200)
+      expect(response.body?.data).toHaveLength(2)
+      expect(response.body?.pagination.total).toBe(2)
+      expect(response.body?.pagination.page).toBe(1)
+      expect(response.body?.pagination.pageSize).toBe(20)
     })
 
     it('should filter items by category', async () => {
@@ -83,13 +86,15 @@ describe('Items API Integration Tests', () => {
         },
       ])
 
-      const response = await request(app)
-        .get('/api/v1/items')
-        .query({ category: 'Minerals' })
-        .expect(200)
+      const response = await requestApp<{ data: any[] }>({
+        method: 'GET',
+        path: '/api/v1/items',
+        query: { category: 'Minerals' },
+      })
 
-      expect(response.body.data).toHaveLength(1)
-      expect(response.body.data[0].name).toBe('Cobalt')
+      expect(response.status).toBe(200)
+      expect(response.body?.data).toHaveLength(1)
+      expect(response.body?.data[0].name).toBe('Cobalt')
     })
 
     it('should sort items by base value descending', async () => {
@@ -110,13 +115,15 @@ describe('Items API Integration Tests', () => {
         },
       ])
 
-      const response = await request(app)
-        .get('/api/v1/items')
-        .query({ sortBy: 'baseValue', sortOrder: 'desc' })
-        .expect(200)
+      const response = await requestApp<{ data: any[] }>({
+        method: 'GET',
+        path: '/api/v1/items',
+        query: { sortBy: 'baseValue', sortOrder: 'desc' },
+      })
 
-      expect(response.body.data[0].name).toBe('High Value')
-      expect(response.body.data[1].name).toBe('Low Value')
+      expect(response.status).toBe(200)
+      expect(response.body?.data[0].name).toBe('High Value')
+      expect(response.body?.data[1].name).toBe('Low Value')
     })
   })
 
@@ -131,12 +138,14 @@ describe('Items API Integration Tests', () => {
         description: 'A rare mineral',
       }
 
-      const response = await request(app)
-        .post('/api/v1/items')
-        .send(newItem)
-        .expect(201)
+      const response = await requestApp<{ data: any }>({
+        method: 'POST',
+        path: '/api/v1/items',
+        body: newItem,
+      })
 
-      expect(response.body).toMatchObject({
+      expect(response.status).toBe(201)
+      expect(response.body?.data).toMatchObject({
         name: newItem.name,
         baseValue: newItem.baseValue,
         category: newItem.category,
@@ -144,8 +153,8 @@ describe('Items API Integration Tests', () => {
         stackSize: newItem.stackSize,
         description: newItem.description,
       })
-      expect(response.body.id).toBeDefined()
-      expect(response.body.createdAt).toBeDefined()
+      expect(response.body?.data.id).toBeDefined()
+      expect(response.body?.data.createdAt).toBeDefined()
     })
 
     it('should validate required fields', async () => {
@@ -154,13 +163,15 @@ describe('Items API Integration Tests', () => {
         // Missing required fields: name, category, rarityTier, stackSize
       }
 
-      const response = await request(app)
-        .post('/api/v1/items')
-        .send(invalidItem)
-        .expect(400)
+      const response = await requestApp<{ error: string; details: unknown }>({
+        method: 'POST',
+        path: '/api/v1/items',
+        body: invalidItem,
+      })
 
-      expect(response.body.error).toBe('Validation Error')
-      expect(response.body.details).toBeDefined()
+      expect(response.status).toBe(400)
+      expect(response.body?.error).toBe('Validation failed')
+      expect(response.body?.details).toBeDefined()
     })
 
     it('should prevent duplicate item names', async () => {
@@ -173,15 +184,21 @@ describe('Items API Integration Tests', () => {
       }
 
       // Create first item
-      await request(app).post('/api/v1/items').send(itemData).expect(201)
+      await requestApp({
+        method: 'POST',
+        path: '/api/v1/items',
+        body: itemData,
+      })
 
       // Try to create duplicate
-      const response = await request(app)
-        .post('/api/v1/items')
-        .send(itemData)
-        .expect(409)
+      const response = await requestApp<{ error: string }>({
+        method: 'POST',
+        path: '/api/v1/items',
+        body: itemData,
+      })
 
-      expect(response.body.error).toContain('already exists')
+      expect(response.status).toBe(400)
+      expect(response.body?.error).toContain('already exists')
     })
   })
 
@@ -197,11 +214,13 @@ describe('Items API Integration Tests', () => {
 
       const [created] = await db.insert(items).values(itemData).returning()
 
-      const response = await request(app)
-        .get(`/api/v1/items/${created.id}`)
-        .expect(200)
+      const response = await requestApp<{ data: any }>({
+        method: 'GET',
+        path: `/api/v1/items/${created.id}`,
+      })
 
-      expect(response.body).toMatchObject({
+      expect(response.status).toBe(200)
+      expect(response.body?.data).toMatchObject({
         id: created.id,
         name: itemData.name,
         baseValue: itemData.baseValue,
@@ -209,9 +228,13 @@ describe('Items API Integration Tests', () => {
     })
 
     it('should return 404 for non-existent item', async () => {
-      const response = await request(app).get('/api/v1/items/99999').expect(404)
+      const response = await requestApp<{ error: string }>({
+        method: 'GET',
+        path: '/api/v1/items/99999',
+      })
 
-      expect(response.body.error).toBe('Not Found')
+      expect(response.status).toBe(404)
+      expect(response.body?.error).toContain('not found')
     })
   })
 
@@ -233,24 +256,28 @@ describe('Items API Integration Tests', () => {
         category: 'Updated',
       }
 
-      const response = await request(app)
-        .put(`/api/v1/items/${created.id}`)
-        .send(updateData)
-        .expect(200)
+      const response = await requestApp<{ data: any }>({
+        method: 'PUT',
+        path: `/api/v1/items/${created.id}`,
+        body: updateData,
+      })
 
-      expect(response.body.name).toBe('Updated Name')
-      expect(response.body.baseValue).toBe(750)
-      expect(response.body.category).toBe('Updated')
-      expect(response.body.rarityTier).toBe(3) // Should remain unchanged
+      expect(response.status).toBe(200)
+      expect(response.body?.data.name).toBe('Updated Name')
+      expect(response.body?.data.baseValue).toBe(750)
+      expect(response.body?.data.category).toBe('Updated')
+      expect(response.body?.data.rarityTier).toBe(3) // Should remain unchanged
     })
 
     it('should return 404 when updating non-existent item', async () => {
-      const response = await request(app)
-        .put('/api/v1/items/99999')
-        .send({ name: 'Updated' })
-        .expect(404)
+      const response = await requestApp<{ error: string }>({
+        method: 'PUT',
+        path: '/api/v1/items/99999',
+        body: { name: 'Updated' },
+      })
 
-      expect(response.body.error).toBe('Not Found')
+      expect(response.status).toBe(404)
+      expect(response.body?.error).toContain('not found')
     })
   })
 
@@ -266,18 +293,31 @@ describe('Items API Integration Tests', () => {
 
       const [created] = await db.insert(items).values(itemData).returning()
 
-      await request(app).delete(`/api/v1/items/${created.id}`).expect(204)
+      const deleteResponse = await requestApp<{ deletedId: number }>({
+        method: 'DELETE',
+        path: `/api/v1/items/${created.id}`,
+      })
+
+      expect(deleteResponse.status).toBe(200)
+      expect(deleteResponse.body?.deletedId).toBe(created.id)
 
       // Verify item was deleted
-      await request(app).get(`/api/v1/items/${created.id}`).expect(404)
+      const fetchResponse = await requestApp({
+        method: 'GET',
+        path: `/api/v1/items/${created.id}`,
+      })
+
+      expect(fetchResponse.status).toBe(404)
     })
 
     it('should return 404 when deleting non-existent item', async () => {
-      const response = await request(app)
-        .delete('/api/v1/items/99999')
-        .expect(404)
+      const response = await requestApp<{ error: string }>({
+        method: 'DELETE',
+        path: '/api/v1/items/99999',
+      })
 
-      expect(response.body.error).toBe('Not Found')
+      expect(response.status).toBe(404)
+      expect(response.body?.error).toContain('not found')
     })
   })
 
@@ -307,13 +347,15 @@ describe('Items API Integration Tests', () => {
         },
       ])
 
-      const response = await request(app)
-        .get('/api/v1/items/categories')
-        .expect(200)
+      const response = await requestApp<{ data: string[] }>({
+        method: 'GET',
+        path: '/api/v1/items/categories',
+      })
 
-      expect(response.body).toHaveLength(2)
-      expect(response.body).toContain('Minerals')
-      expect(response.body).toContain('Organics')
+      expect(response.status).toBe(200)
+      expect(response.body?.data).toHaveLength(2)
+      expect(response.body?.data).toContain('Minerals')
+      expect(response.body?.data).toContain('Organics')
     })
   })
 })

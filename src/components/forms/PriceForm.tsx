@@ -1,60 +1,79 @@
-import { useForm, Controller } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import { Input, Select, Button, Card, CardHeader, CardTitle, CardContent } from '../ui';
+import { useForm, Controller } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import {
+  Input,
+  Select,
+  Button,
+  Card,
+  CardHeader,
+  CardTitle,
+  CardContent,
+} from '../ui'
 import {
   Price,
   CreatePriceRequest,
   UpdatePriceRequest,
   StationType,
-  STATION_TYPES
-} from '../../types/price';
-import { useItems } from '../../api/items';
-import { useSystems } from '../../api/systems';
-import { validatePrice } from '../../utils/validators';
-import { useState, useMemo, useCallback } from 'react';
+  STATION_TYPES,
+} from '../../types/price'
+import { useItems } from '../../api/items'
+import { useSystems } from '../../api/systems'
+import { validatePrice } from '../../utils/validators'
+import { useMemo } from 'react'
 
-const priceSchema = z.object({
-  itemId: z.string().min(1, 'Please select an item'),
-  systemId: z.string().min(1, 'Please select a system'),
-  buyPrice: z.coerce.number()
-    .min(0, 'Buy price cannot be negative')
-    .max(1000000000, 'Buy price cannot exceed 1 billion')
-    .optional()
-    .refine((val) => val === undefined || validatePrice(val) === null, {
-      message: 'Invalid buy price'
-    }),
-  sellPrice: z.coerce.number()
-    .min(0, 'Sell price cannot be negative')
-    .max(1000000000, 'Sell price cannot exceed 1 billion')
-    .optional()
-    .refine((val) => val === undefined || validatePrice(val) === null, {
-      message: 'Invalid sell price'
-    }),
-  stationType: z.enum(Object.keys(STATION_TYPES) as [StationType, ...StationType[]], {
-    errorMap: () => ({ message: 'Please select a valid station type' })
-  }),
-  verified: z.boolean().optional(),
-  verifiedBy: z.string()
-    .max(100, 'Verified by must be less than 100 characters')
-    .optional()
-}).refine((data) => {
-  return data.buyPrice !== undefined || data.sellPrice !== undefined;
-}, {
-  message: 'At least one price (buy or sell) must be provided',
-  path: ['buyPrice']
-});
+const priceSchema = z
+  .object({
+    itemId: z.string().min(1, 'Please select an item'),
+    systemId: z.string().min(1, 'Please select a system'),
+    buyPrice: z.coerce
+      .number()
+      .min(0, 'Buy price cannot be negative')
+      .max(1000000000, 'Buy price cannot exceed 1 billion')
+      .optional()
+      .refine(val => val === undefined || validatePrice(val) === null, {
+        message: 'Invalid buy price',
+      }),
+    sellPrice: z.coerce
+      .number()
+      .min(0, 'Sell price cannot be negative')
+      .max(1000000000, 'Sell price cannot exceed 1 billion')
+      .optional()
+      .refine(val => val === undefined || validatePrice(val) === null, {
+        message: 'Invalid sell price',
+      }),
+    stationType: z.enum(
+      Object.keys(STATION_TYPES) as [StationType, ...StationType[]],
+      {
+        errorMap: () => ({ message: 'Please select a valid station type' }),
+      }
+    ),
+    verified: z.boolean().optional(),
+    verifiedBy: z
+      .string()
+      .max(100, 'Verified by must be less than 100 characters')
+      .optional(),
+  })
+  .refine(
+    data => {
+      return data.buyPrice !== undefined || data.sellPrice !== undefined
+    },
+    {
+      message: 'At least one price (buy or sell) must be provided',
+      path: ['buyPrice'],
+    }
+  )
 
-type PriceFormData = z.infer<typeof priceSchema>;
+type PriceFormData = z.infer<typeof priceSchema>
 
 interface PriceFormProps {
-  price?: Price;
-  onSubmit: (data: CreatePriceRequest | UpdatePriceRequest) => Promise<void>;
-  onCancel?: () => void;
-  isLoading?: boolean;
-  mode?: 'create' | 'edit';
-  preselectedItemId?: string;
-  preselectedSystemId?: string;
+  price?: Price
+  onSubmit: (data: CreatePriceRequest | UpdatePriceRequest) => Promise<void>
+  onCancel?: () => void
+  isLoading?: boolean
+  mode?: 'create' | 'edit'
+  preselectedItemId?: string
+  preselectedSystemId?: string
 }
 
 export function PriceForm({
@@ -64,17 +83,14 @@ export function PriceForm({
   isLoading = false,
   mode = 'create',
   preselectedItemId,
-  preselectedSystemId
+  preselectedSystemId,
 }: PriceFormProps) {
-  const [itemSearch, setItemSearch] = useState('');
-  const [systemSearch, setSystemSearch] = useState('');
-
   const {
     control,
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
-    watch
+    watch,
   } = useForm<PriceFormData>({
     resolver: zodResolver(priceSchema),
     defaultValues: {
@@ -84,45 +100,47 @@ export function PriceForm({
       sellPrice: price?.sellPrice ?? '',
       stationType: price?.stationType || 'space_station',
       verified: price?.verified || false,
-      verifiedBy: price?.verifiedBy || ''
-    }
-  });
+      verifiedBy: price?.verifiedBy || '',
+    },
+  })
 
-  const buyPrice = watch('buyPrice');
-  const sellPrice = watch('sellPrice');
+  const buyPrice = watch('buyPrice')
+  const sellPrice = watch('sellPrice')
 
   // Fetch items and systems
-  const { data: items = [], isLoading: itemsLoading } = useItems({ search: itemSearch });
-  const { data: systems = [], isLoading: systemsLoading } = useSystems({ search: systemSearch });
+  const { data: items = [], isLoading: itemsLoading } = useItems()
+  const { data: systems = [], isLoading: systemsLoading } = useSystems()
 
   // Create options for dropdowns
   const itemOptions = useMemo(() => {
     return items.map(item => ({
       value: item.id,
-      label: `${item.name} (${item.category})`
-    }));
-  }, [items]);
+      label: `${item.name} (${item.category})`,
+    }))
+  }, [items])
 
   const systemOptions = useMemo(() => {
     return systems.map(system => ({
       value: system.id,
-      label: `${system.name} (${system.coordinates})`
-    }));
-  }, [systems]);
+      label: `${system.name} (${system.coordinates})`,
+    }))
+  }, [systems])
 
-  const stationTypeOptions = Object.entries(STATION_TYPES).map(([key, label]) => ({
-    value: key,
-    label: label
-  }));
+  const stationTypeOptions = Object.entries(STATION_TYPES).map(
+    ([key, label]) => ({
+      value: key,
+      label: label,
+    })
+  )
 
   // Calculate profit margin
   const profitMargin = useMemo(() => {
     if (buyPrice && sellPrice && buyPrice > 0 && sellPrice > 0) {
-      const margin = ((sellPrice - buyPrice) / buyPrice) * 100;
-      return margin;
+      const margin = ((sellPrice - buyPrice) / buyPrice) * 100
+      return margin
     }
-    return null;
-  }, [buyPrice, sellPrice]);
+    return null
+  }, [buyPrice, sellPrice])
 
   const handleFormSubmit = async (data: PriceFormData) => {
     try {
@@ -134,24 +152,16 @@ export function PriceForm({
         observedAt: new Date().toISOString(),
         ...(data.buyPrice !== undefined && { buyPrice: data.buyPrice }),
         ...(data.sellPrice !== undefined && { sellPrice: data.sellPrice }),
-        ...(data.verifiedBy && { verifiedBy: data.verifiedBy })
-      };
-      await onSubmit(submitData);
+        ...(data.verifiedBy && { verifiedBy: data.verifiedBy }),
+      }
+      await onSubmit(submitData)
       if (mode === 'create') {
-        reset();
+        reset()
       }
     } catch (error) {
-      console.error('Failed to submit price form:', error);
+      console.error('Failed to submit price form:', error)
     }
-  };
-
-  const handleItemSearch = useCallback((value: string) => {
-    setItemSearch(value);
-  }, []);
-
-  const handleSystemSearch = useCallback((value: string) => {
-    setSystemSearch(value);
-  }, []);
+  }
 
   return (
     <Card className="w-full max-w-2xl">
@@ -175,12 +185,18 @@ export function PriceForm({
                   <Select
                     {...field}
                     options={itemOptions}
-                    placeholder={itemsLoading ? "Loading items..." : "Select item"}
+                    placeholder={
+                      itemsLoading ? 'Loading items...' : 'Select item'
+                    }
                     error={errors.itemId?.message || undefined}
-                    disabled={itemsLoading || (mode === 'edit' && !!preselectedItemId)}
+                    disabled={
+                      itemsLoading || (mode === 'edit' && !!preselectedItemId)
+                    }
                   />
                   {!itemsLoading && itemOptions.length === 0 && (
-                    <p className="text-sm text-gray-500 mt-1">No items found. Add items first.</p>
+                    <p className="text-sm text-gray-500 mt-1">
+                      No items found. Add items first.
+                    </p>
                   )}
                 </div>
               )}
@@ -197,12 +213,19 @@ export function PriceForm({
                   <Select
                     {...field}
                     options={systemOptions}
-                    placeholder={systemsLoading ? "Loading systems..." : "Select system"}
+                    placeholder={
+                      systemsLoading ? 'Loading systems...' : 'Select system'
+                    }
                     error={errors.systemId?.message || undefined}
-                    disabled={systemsLoading || (mode === 'edit' && !!preselectedSystemId)}
+                    disabled={
+                      systemsLoading ||
+                      (mode === 'edit' && !!preselectedSystemId)
+                    }
                   />
                   {!systemsLoading && systemOptions.length === 0 && (
-                    <p className="text-sm text-gray-500 mt-1">No systems found. Add systems first.</p>
+                    <p className="text-sm text-gray-500 mt-1">
+                      No systems found. Add systems first.
+                    </p>
                   )}
                 </div>
               )}
@@ -278,7 +301,10 @@ export function PriceForm({
                     onChange={field.onChange}
                     className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
                   />
-                  <label htmlFor="verified" className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <label
+                    htmlFor="verified"
+                    className="text-sm font-medium text-gray-700 dark:text-gray-300"
+                  >
                     Verified Price
                   </label>
                 </div>
@@ -308,14 +334,24 @@ export function PriceForm({
               </h4>
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <span className="text-gray-600 dark:text-gray-400">Profit per unit:</span>
-                  <span className={`ml-2 font-mono ${profitMargin > 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
-                    {sellPrice && buyPrice ? (sellPrice - buyPrice).toFixed(2) : '0'}
+                  <span className="text-gray-600 dark:text-gray-400">
+                    Profit per unit:
+                  </span>
+                  <span
+                    className={`ml-2 font-mono ${profitMargin > 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}
+                  >
+                    {sellPrice && buyPrice
+                      ? (sellPrice - buyPrice).toFixed(2)
+                      : '0'}
                   </span>
                 </div>
                 <div>
-                  <span className="text-gray-600 dark:text-gray-400">Profit margin:</span>
-                  <span className={`ml-2 font-mono ${profitMargin > 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
+                  <span className="text-gray-600 dark:text-gray-400">
+                    Profit margin:
+                  </span>
+                  <span
+                    className={`ml-2 font-mono ${profitMargin > 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}
+                  >
                     {profitMargin.toFixed(1)}%
                   </span>
                 </div>
@@ -346,5 +382,5 @@ export function PriceForm({
         </form>
       </CardContent>
     </Card>
-  );
+  )
 }
