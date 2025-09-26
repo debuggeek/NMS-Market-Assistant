@@ -9,12 +9,12 @@ import {
   SortingState,
   ColumnFiltersState,
   VisibilityState,
-} from '@tanstack/react-table';
-import { useState } from 'react';
-import { Button } from './Button';
-import { Input } from './Input';
-import { Card } from './Card';
-import { clsx } from 'clsx';
+} from '@tanstack/react-table'
+import { useState, type ReactNode } from 'react'
+import { Button } from './Button'
+import { Input } from './Input'
+import { Card } from './Card'
+import { clsx } from 'clsx'
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -22,17 +22,17 @@ import {
   ChevronUpIcon,
   ChevronDownIcon,
   MagnifyingGlassIcon,
-} from '@heroicons/react/24/outline';
+} from '@heroicons/react/24/outline'
 
 interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[];
-  data: TData[];
-  searchable?: boolean;
-  searchPlaceholder?: string;
-  globalFilterFn?: (row: any, columnId: string, filterValue: any) => boolean;
-  className?: string;
-  pageSize?: number;
-  showPagination?: boolean;
+  columns: ColumnDef<TData, TValue>[]
+  data: TData[]
+  searchable?: boolean
+  searchPlaceholder?: string
+  globalFilterFn?: (row: any, columnId: string, filterValue: any) => boolean
+  className?: string
+  pageSize?: number
+  showPagination?: boolean
 }
 
 export function DataTable<TData, TValue>({
@@ -45,11 +45,11 @@ export function DataTable<TData, TValue>({
   pageSize = 10,
   showPagination = true,
 }: DataTableProps<TData, TValue>) {
-  const [sorting, setSorting] = useState<SortingState>([]);
-  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
-  const [rowSelection, setRowSelection] = useState({});
-  const [globalFilter, setGlobalFilter] = useState('');
+  const [sorting, setSorting] = useState<SortingState>([])
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
+  const [rowSelection, setRowSelection] = useState({})
+  const [globalFilter, setGlobalFilter] = useState('')
 
   const table = useReactTable({
     data,
@@ -76,7 +76,7 @@ export function DataTable<TData, TValue>({
       rowSelection,
       globalFilter,
     },
-  });
+  })
 
   return (
     <Card className={clsx('w-full', className)}>
@@ -88,7 +88,7 @@ export function DataTable<TData, TValue>({
             <Input
               placeholder={searchPlaceholder}
               value={globalFilter ?? ''}
-              onChange={(e) => setGlobalFilter(e.target.value)}
+              onChange={e => setGlobalFilter(e.target.value)}
               className="pl-10"
             />
           </div>
@@ -99,9 +99,9 @@ export function DataTable<TData, TValue>({
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead className="bg-gray-50 dark:bg-gray-800">
-            {table.getHeaderGroups().map((headerGroup) => (
+            {table.getHeaderGroups().map(headerGroup => (
               <tr key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
+                {headerGroup.headers.map(header => (
                   <th
                     key={header.id}
                     className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider"
@@ -110,7 +110,8 @@ export function DataTable<TData, TValue>({
                       <div
                         className={clsx(
                           'flex items-center space-x-1',
-                          header.column.getCanSort() && 'cursor-pointer select-none hover:text-gray-700 dark:hover:text-gray-200'
+                          header.column.getCanSort() &&
+                            'cursor-pointer select-none hover:text-gray-700 dark:hover:text-gray-200'
                         )}
                         onClick={header.column.getToggleSortingHandler()}
                       >
@@ -139,13 +140,13 @@ export function DataTable<TData, TValue>({
           </thead>
           <tbody className="bg-white dark:bg-gray-900 divide-y divide-gray-200 dark:divide-gray-700">
             {table.getRowModel().rows?.length ? (
-              table.getRowModel().rows.map((row) => (
+              table.getRowModel().rows.map(row => (
                 <tr
                   key={row.id}
                   className="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
                   data-state={row.getIsSelected() && 'selected'}
                 >
-                  {row.getVisibleCells().map((cell) => (
+                  {row.getVisibleCells().map(cell => (
                     <td
                       key={cell.id}
                       className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100"
@@ -181,9 +182,7 @@ export function DataTable<TData, TValue>({
               {table.getPageCount()}
             </span>
             <span className="text-gray-400">|</span>
-            <span>
-              {table.getFilteredRowModel().rows.length} total rows
-            </span>
+            <span>{table.getFilteredRowModel().rows.length} total rows</span>
           </div>
           <div className="flex items-center space-x-2">
             <Button
@@ -208,19 +207,38 @@ export function DataTable<TData, TValue>({
         </div>
       )}
     </Card>
-  );
+  )
 }
 
 // Helper function to create simple column definitions
-export const createColumn = <T extends Record<string, any>>(
+export const createColumn = <
+  T extends Record<string, any>,
+  TValue = T[keyof T],
+>(
   accessorKey: keyof T,
   header: string,
-  cell?: (value: any) => React.ReactNode
-): ColumnDef<T> => ({
+  cell?: (value: TValue, row: T) => ReactNode
+): ColumnDef<T, TValue> => ({
   accessorKey: accessorKey as string,
   header,
-  cell: cell ? ({ getValue }) => cell(getValue()) : undefined,
-});
+  cell: ({ getValue, row }) => {
+    const value = getValue() as TValue
+
+    if (cell) {
+      return cell(value, row.original as T)
+    }
+
+    if (value === null || value === undefined) {
+      return ''
+    }
+
+    if (typeof value === 'boolean') {
+      return value ? 'true' : 'false'
+    }
+
+    return value as ReactNode
+  },
+})
 
 // Helper function to create action column
 export const createActionColumn = <T extends Record<string, any>>(
@@ -231,4 +249,4 @@ export const createActionColumn = <T extends Record<string, any>>(
   cell: ({ row }) => cell(row.original),
   enableSorting: false,
   enableHiding: false,
-});
+})
