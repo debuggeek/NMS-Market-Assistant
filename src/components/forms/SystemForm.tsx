@@ -177,12 +177,9 @@ export function SystemForm({
       const submitData: CreateSystemRequest | UpdateSystemRequest = {
         name: data.name,
         economyType: apiEconomyType,
+        conflictLevel: conflictLevelValue ?? undefined,
         galaxy: data.galaxy,
         ...(data.description && { description: data.description }),
-      }
-
-      if (conflictLevelValue !== undefined) {
-        submitData.conflictLevel = conflictLevelValue
       }
 
       if (data.coordinates) {
