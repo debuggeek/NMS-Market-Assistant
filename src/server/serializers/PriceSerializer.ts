@@ -78,6 +78,29 @@ export class PriceSerializer {
   ): PriceWithDetailsResponse {
     const baseResponse = this.toResponse(priceWithRelations)
 
+    const coordinateString = (() => {
+      if (!priceWithRelations.system) {
+        return null
+      }
+
+      const coordinates = priceWithRelations.system.getAllCoordinates()
+
+      if (coordinates.signalBooster) {
+        return coordinates.signalBooster
+      }
+
+      if (coordinates.portal) {
+        return coordinates.portal
+      }
+
+      if (coordinates.galactic) {
+        const { x, y, z } = coordinates.galactic
+        return `${x}, ${y}, ${z}`
+      }
+
+      return null
+    })()
+
     return {
       price: baseResponse,
       item: priceWithRelations.item
@@ -99,12 +122,14 @@ export class PriceSerializer {
             name: priceWithRelations.system.name,
             economyType: priceWithRelations.system.economyType,
             galaxy: priceWithRelations.system.galaxy,
+            coordinates: coordinateString,
           }
         : {
             id: priceWithRelations.systemId,
             name: 'Unknown System',
             economyType: 'Trading',
             galaxy: 'Unknown',
+            coordinates: null,
           },
     }
   }

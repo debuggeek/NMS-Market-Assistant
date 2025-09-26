@@ -6,6 +6,8 @@ import { SystemRepository } from '../repositories/SystemRepository.js'
 import { validateRequest, commonSchemas } from '../middleware/validation.js'
 import { asyncHandler } from '../middleware/errorHandler.js'
 import { NotFoundError } from '../middleware/errorHandler.js'
+import { PriceSerializer } from '../serializers/PriceSerializer.js'
+import { PriceWithRelations } from '../services/RelationshipService.js'
 
 export const pricesRouter = Router()
 const priceRepository = new PriceRepository()
@@ -191,8 +193,53 @@ pricesRouter.get(
       { page, limit }
     )
 
+    const priceModels = priceRepository.toModels(result.data)
+    const itemIds = Array.from(new Set(priceModels.map(price => price.itemId)))
+    const systemIds = Array.from(
+      new Set(priceModels.map(price => price.systemId))
+    )
+
+    const [itemsById, systemsById] = await Promise.all([
+      itemIds.length
+        ? itemRepository
+            .findByIds(itemIds)
+            .then(
+              items =>
+                new Map(
+                  items.map(item => [item.id!, itemRepository.toModel(item)])
+                )
+            )
+        : Promise.resolve(
+            new Map<number, ReturnType<typeof itemRepository.toModel>>()
+          ),
+      systemIds.length
+        ? systemRepository
+            .findByIds(systemIds)
+            .then(
+              systems =>
+                new Map(
+                  systems.map(system => [
+                    system.id!,
+                    systemRepository.toModel(system),
+                  ])
+                )
+            )
+        : Promise.resolve(
+            new Map<number, ReturnType<typeof systemRepository.toModel>>()
+          ),
+    ])
+
+    const data = priceModels.map(priceModel => {
+      const priceWithRelations = Object.assign(priceModel, {
+        item: itemsById.get(priceModel.itemId),
+        system: systemsById.get(priceModel.systemId),
+      }) as PriceWithRelations
+
+      return PriceSerializer.toWithDetailsResponse(priceWithRelations)
+    })
+
     res.json({
-      data: result.data.map(price => priceRepository.toModel(price).toJSON()),
+      data,
       pagination: result.pagination,
       timestamp: new Date().toISOString(),
     })
