@@ -5,7 +5,13 @@ import {
   useUpdateItem,
   useDeleteItem,
 } from '../api/items'
-import { Item, CreateItemRequest, UpdateItemRequest } from '../types/item'
+import {
+  Item,
+  CreateItemRequest,
+  UpdateItemRequest,
+  ITEM_RARITIES,
+  ITEM_RARITY_TIER_MAP,
+} from '../types/item'
 import { ItemsTable } from '../components/tables/ItemsTable'
 import { ItemForm } from '../components/forms/ItemForm'
 import { ImportExportControls } from '../components/data/ImportExportControls'
@@ -18,7 +24,7 @@ import { LoadingState } from '../components/ui/LoadingState'
 import { ErrorState } from '../components/ui/ErrorState'
 import { EmptyState } from '../components/ui/EmptyState'
 import { Toast } from '../components/ui/Toast'
-import { ITEM_CATEGORIES, ITEM_RARITIES } from '../types/item'
+import { ITEM_CATEGORIES } from '../types/item'
 import { PlusIcon } from '@heroicons/react/24/outline'
 
 export default function Items() {
@@ -35,10 +41,17 @@ export default function Items() {
   } | null>(null)
 
   // Build query parameters
+  const rarityTierFilter = rarityFilter
+    ? ITEM_RARITY_TIER_MAP[rarityFilter as keyof typeof ITEM_RARITY_TIER_MAP]
+    : undefined
+
   const queryParams = {
     ...(searchTerm && { search: searchTerm }),
     ...(categoryFilter && { category: categoryFilter }),
-    ...(rarityFilter && { rarity: rarityFilter }),
+    ...(rarityTierFilter && { rarityTier: rarityTierFilter }),
+    limit: 200,
+    sortBy: 'createdAt',
+    sortOrder: 'desc' as const,
   }
 
   // API hooks
@@ -119,8 +132,8 @@ export default function Items() {
   const rarityOptions = [
     { value: '', label: 'All Rarities' },
     ...ITEM_RARITIES.map(rarity => ({
-      value: rarity,
-      label: rarity.charAt(0).toUpperCase() + rarity.slice(1),
+      value: rarity.key,
+      label: rarity.label,
     })),
   ]
 

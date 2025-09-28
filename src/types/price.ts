@@ -50,6 +50,8 @@ export interface PriceWithDetails extends Price {
     name: string
     category: string
     rarity: string
+    rarityLabel?: string
+    rarityTier?: number
   }
   system?: {
     id: string

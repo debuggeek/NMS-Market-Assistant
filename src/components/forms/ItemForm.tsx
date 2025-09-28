@@ -1,91 +1,125 @@
-import { useForm, Controller, FieldError } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import { Input, Select, TextArea, Button, Card, CardHeader, CardTitle, CardContent } from '../ui';
-import { Item, CreateItemRequest, UpdateItemRequest, ITEM_CATEGORIES, ITEM_RARITIES } from '../../types/item';
-import { validateItemName, validateStackSize, validatePrice } from '../../utils/validators';
+import { useForm, Controller, FieldError } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import {
+  Input,
+  Select,
+  TextArea,
+  Button,
+  Card,
+  CardHeader,
+  CardTitle,
+  CardContent,
+} from '../ui'
+import {
+  Item,
+  CreateItemRequest,
+  UpdateItemRequest,
+  ITEM_CATEGORIES,
+  ITEM_RARITIES,
+  getRarityKeyFromTier,
+  type ItemRarityKey,
+} from '../../types/item'
+import {
+  validateItemName,
+  validateStackSize,
+  validatePrice,
+} from '../../utils/validators'
 
 // Helper function to get error message string
-const getErrorMessage = (error: FieldError | string | undefined): string | undefined => {
-  if (!error) return undefined;
-  if (typeof error === 'string') return error;
-  return error.message;
-};
+const getErrorMessage = (
+  error: FieldError | string | undefined
+): string | undefined => {
+  if (!error) return undefined
+  if (typeof error === 'string') return error
+  return error.message
+}
 
 const itemSchema = z.object({
-  name: z.string()
+  name: z
+    .string()
     .min(1, 'Item name is required')
     .max(100, 'Item name must be less than 100 characters')
-    .refine((val) => validateItemName(val) === null, {
-      message: 'Invalid item name'
+    .refine(val => validateItemName(val) === null, {
+      message: 'Invalid item name',
     }),
   category: z.enum(ITEM_CATEGORIES as any, {
-    errorMap: () => ({ message: 'Please select a valid category' })
+    errorMap: () => ({ message: 'Please select a valid category' }),
   }),
-  rarity: z.enum(ITEM_RARITIES as any, {
-    errorMap: () => ({ message: 'Please select a valid rarity' })
-  }),
-  stackSize: z.coerce.number()
+  rarity: z.enum(
+    ITEM_RARITIES.map(r => r.key) as [ItemRarityKey, ...ItemRarityKey[]],
+    {
+      errorMap: () => ({ message: 'Please select a valid rarity' }),
+    }
+  ),
+  baseValue: z.coerce
+    .number()
+    .min(0, 'Base value cannot be negative')
+    .max(1000000000, 'Base value cannot exceed 1 billion')
+    .refine(val => validatePrice(val) === null, {
+      message: 'Invalid base value',
+    }),
+  stackSize: z.coerce
+    .number()
     .int('Stack size must be a whole number')
     .min(1, 'Stack size must be at least 1')
     .max(9999, 'Stack size cannot exceed 9,999')
-    .refine((val) => validateStackSize(val) === null, {
-      message: 'Invalid stack size'
+    .refine(val => validateStackSize(val) === null, {
+      message: 'Invalid stack size',
     }),
-  averagePrice: z.coerce.number()
-    .min(0, 'Price cannot be negative')
-    .max(1000000000, 'Price cannot exceed 1 billion')
-    .optional()
-    .refine((val) => val === undefined || validatePrice(val) === null, {
-      message: 'Invalid price'
-    }),
-  description: z.string()
+  description: z
+    .string()
     .max(500, 'Description must be less than 500 characters')
     .optional(),
-  iconUrl: z.string()
-    .url('Must be a valid URL')
-    .optional()
-    .or(z.literal(''))
-});
+  iconUrl: z.string().url('Must be a valid URL').optional().or(z.literal('')),
+})
 
-type ItemFormData = z.infer<typeof itemSchema>;
+type ItemFormData = z.infer<typeof itemSchema>
 
 interface ItemFormProps {
-  item?: Item;
-  onSubmit: (data: CreateItemRequest | UpdateItemRequest) => Promise<void>;
-  onCancel?: () => void;
-  isLoading?: boolean;
-  mode?: 'create' | 'edit';
+  item?: Item
+  onSubmit: (data: CreateItemRequest | UpdateItemRequest) => Promise<void>
+  onCancel?: () => void
+  isLoading?: boolean
+  mode?: 'create' | 'edit'
 }
 
-export function ItemForm({ item, onSubmit, onCancel, isLoading = false, mode = 'create' }: ItemFormProps) {
+export function ItemForm({
+  item,
+  onSubmit,
+  onCancel,
+  isLoading = false,
+  mode = 'create',
+}: ItemFormProps) {
   const {
     control,
     handleSubmit,
     formState: { errors, isSubmitting },
-    reset
+    reset,
   } = useForm<ItemFormData>({
     resolver: zodResolver(itemSchema),
     defaultValues: {
       name: item?.name || '',
       category: item?.category || ITEM_CATEGORIES[0],
-      rarity: item?.rarity || ITEM_RARITIES[0],
+      rarity: item
+        ? getRarityKeyFromTier(item.rarityTier)
+        : ITEM_RARITIES[0].key,
+      baseValue: item?.baseValue ?? 0,
       stackSize: item?.stackSize || 1,
-      averagePrice: item?.averagePrice || undefined,
       description: item?.description || '',
-      iconUrl: item?.iconUrl || ''
-    }
-  });
+      iconUrl: item?.iconUrl || '',
+    },
+  })
 
   const categoryOptions = ITEM_CATEGORIES.map(category => ({
     value: category,
-    label: category
-  }));
+    label: category,
+  }))
 
   const rarityOptions = ITEM_RARITIES.map(rarity => ({
-    value: rarity,
-    label: rarity.charAt(0).toUpperCase() + rarity.slice(1)
-  }));
+    value: rarity.key,
+    label: rarity.label,
+  }))
 
   const handleFormSubmit = async (data: ItemFormData) => {
     try {
@@ -93,19 +127,19 @@ export function ItemForm({ item, onSubmit, onCancel, isLoading = false, mode = '
         name: data.name,
         category: data.category,
         rarity: data.rarity,
+        baseValue: data.baseValue,
         stackSize: data.stackSize,
         ...(data.iconUrl && { iconUrl: data.iconUrl }),
         ...(data.description && { description: data.description }),
-        ...(data.averagePrice !== undefined && { averagePrice: data.averagePrice })
-      };
-      await onSubmit(submitData);
+      }
+      await onSubmit(submitData)
       if (mode === 'create') {
-        reset();
+        reset()
       }
     } catch (error) {
-      console.error('Failed to submit item form:', error);
+      console.error('Failed to submit item form:', error)
     }
-  };
+  }
 
   return (
     <Card className="w-full max-w-2xl">
@@ -182,18 +216,18 @@ export function ItemForm({ item, onSubmit, onCancel, isLoading = false, mode = '
             />
 
             <Controller
-              name="averagePrice"
+              name="baseValue"
               control={control}
               render={({ field }) => (
                 <Input
                   {...field}
                   type="number"
-                  label="Average Price"
+                  label="Base Value *"
                   placeholder="0"
                   min="0"
                   max="1000000000"
-                  error={getErrorMessage(errors.averagePrice)}
-                  helperText="Estimated average market price"
+                  error={getErrorMessage(errors.baseValue)}
+                  helperText="Standard base value used for calculations"
                 />
               )}
             />
@@ -254,5 +288,5 @@ export function ItemForm({ item, onSubmit, onCancel, isLoading = false, mode = '
         </form>
       </CardContent>
     </Card>
-  );
+  )
 }

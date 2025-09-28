@@ -8,6 +8,7 @@ import type {
   PriceWithDetailsApiResponse,
   StationType,
 } from '../types/price'
+import { getRarityKeyFromTier, ITEM_RARITY_LABEL_MAP } from '../types/item'
 
 const RARITY_LABELS: Record<number, string> = {
   1: 'Legendary',
@@ -33,6 +34,8 @@ const mapPriceWithDetails = (
   const createdAt = price.metadata.createdAt ?? observedAt
   const updatedAt = price.metadata.updatedAt ?? observedAt
 
+  const rarityKey = getRarityKeyFromTier(item.rarityTier)
+
   return {
     id: price.id.toString(),
     itemId: price.itemId,
@@ -49,7 +52,12 @@ const mapPriceWithDetails = (
       id: item.id.toString(),
       name: item.name,
       category: item.category,
-      rarity: RARITY_LABELS[item.rarityTier] || `Tier ${item.rarityTier}`,
+      rarity: rarityKey,
+      rarityLabel:
+        ITEM_RARITY_LABEL_MAP[rarityKey] ||
+        RARITY_LABELS[item.rarityTier] ||
+        `Tier ${item.rarityTier}`,
+      rarityTier: item.rarityTier,
     },
     system: {
       id: system.id.toString(),

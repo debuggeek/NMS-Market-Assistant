@@ -13,6 +13,7 @@ import { ArrowUpDown } from 'lucide-react'
 import { usePrices } from '../../api/prices'
 import { LoadingSpinner, Card } from '../ui'
 import type { PriceWithDetails } from '../../types/price'
+import { ITEM_RARITY_LABEL_MAP } from '../../types/item'
 import { formatPrice, formatDateTime } from '../../utils/formatters'
 
 interface PriceComparisonProps {
@@ -75,7 +76,14 @@ export function PriceComparisonTable({
               {row.original.item?.name || 'Unknown'}
             </span>
             <span className="text-sm text-gray-500 dark:text-gray-400">
-              {row.original.item?.category} • {row.original.item?.rarity}
+              {row.original.item?.category} •{' '}
+              {row.original.item?.rarityLabel ||
+                (row.original.item
+                  ? ITEM_RARITY_LABEL_MAP[
+                      row.original.item
+                        .rarity as keyof typeof ITEM_RARITY_LABEL_MAP
+                    ] || row.original.item.rarity
+                  : 'Unknown')}
             </span>
           </div>
         ),
@@ -159,7 +167,9 @@ export function PriceComparisonTable({
             className="flex items-center space-x-2 hover:text-blue-600 dark:hover:text-blue-400"
             onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
           >
-            <span className="text-gray-900 dark:text-gray-100">Last Updated</span>
+            <span className="text-gray-900 dark:text-gray-100">
+              Last Updated
+            </span>
             <ArrowUpDown className="h-4 w-4" />
           </button>
         ),

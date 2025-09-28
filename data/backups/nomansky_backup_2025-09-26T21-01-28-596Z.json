@@ -1,0 +1,1667 @@
+{
+  "metadata": {
+    "exportDate": "2025-09-26T21:01:28.593Z",
+    "version": "1.0.0",
+    "source": "nomansky-market-assistant"
+  },
+  "items": [
+    {
+      "id": 6613,
+      "name": "Activated Copper",
+      "baseValue": 52500,
+      "adjustedBaseValue": 78750,
+      "category": "Trade Commodities",
+      "categoryInfo": {
+        "type": "tradable",
+        "description": "High-value items meant for trading between systems"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 9999,
+      "maxStackValue": 787421250,
+      "description": "Highly refined stellar metal with increased trade value. Highly sought after by traders.",
+      "gameId": "STELLAR_METAL_RED",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6614,
+      "name": "Activated Cadmium",
+      "baseValue": 72500,
+      "adjustedBaseValue": 108750,
+      "category": "Trade Commodities",
+      "categoryInfo": {
+        "type": "tradable",
+        "description": "High-value items meant for trading between systems"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 9999,
+      "maxStackValue": 1087391250,
+      "description": "Highly refined stellar metal with increased trade value. Highly sought after by traders.",
+      "gameId": "STELLAR_METAL_YELLOW",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6615,
+      "name": "Activated Emeril",
+      "baseValue": 102500,
+      "adjustedBaseValue": 153750,
+      "category": "Trade Commodities",
+      "categoryInfo": {
+        "type": "tradable",
+        "description": "High-value items meant for trading between systems"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 9999,
+      "maxStackValue": 1537346250,
+      "description": "Highly refined stellar metal with increased trade value. Highly sought after by traders.",
+      "gameId": "STELLAR_METAL_GREEN",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6616,
+      "name": "Activated Indium",
+      "baseValue": 125000,
+      "adjustedBaseValue": 250000,
+      "category": "Trade Commodities",
+      "categoryInfo": {
+        "type": "tradable",
+        "description": "High-value items meant for trading between systems"
+      },
+      "rarityTier": 1,
+      "rarityName": "Legendary",
+      "stackSize": 9999,
+      "maxStackValue": 2499750000,
+      "description": "Highly refined stellar metal with increased trade value. Highly sought after by traders.",
+      "gameId": "STELLAR_METAL_BLUE",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6617,
+      "name": "Fusion Ignitor",
+      "baseValue": 1800000,
+      "adjustedBaseValue": 3600000,
+      "category": "Trade Commodities",
+      "categoryInfo": {
+        "type": "tradable",
+        "description": "High-value items meant for trading between systems"
+      },
+      "rarityTier": 1,
+      "rarityName": "Legendary",
+      "stackSize": 5,
+      "maxStackValue": 18000000,
+      "description": "Highly complex, multi-stage ignition device crafted from advanced materials.",
+      "gameId": "FRIG_TOKEN",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6618,
+      "name": "Stasis Device",
+      "baseValue": 1800000,
+      "adjustedBaseValue": 3600000,
+      "category": "Trade Commodities",
+      "categoryInfo": {
+        "type": "tradable",
+        "description": "High-value items meant for trading between systems"
+      },
+      "rarityTier": 1,
+      "rarityName": "Legendary",
+      "stackSize": 5,
+      "maxStackValue": 18000000,
+      "description": "Highly advanced technology that can slow the flow of time in a localized field.",
+      "gameId": "PRODFUEL2",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6619,
+      "name": "Ferrite Dust",
+      "baseValue": 14,
+      "adjustedBaseValue": 11,
+      "category": "Raw Materials",
+      "categoryInfo": {
+        "type": "resource",
+        "description": "Basic materials used for crafting and construction"
+      },
+      "rarityTier": 5,
+      "rarityName": "Abundant",
+      "stackSize": 9999,
+      "maxStackValue": 109989,
+      "description": "Metallic dust, created when stellar formation condenses and cools in the vacuum.",
+      "gameId": "DUST1",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6620,
+      "name": "Pure Ferrite",
+      "baseValue": 28,
+      "adjustedBaseValue": 28,
+      "category": "Raw Materials",
+      "categoryInfo": {
+        "type": "resource",
+        "description": "Basic materials used for crafting and construction"
+      },
+      "rarityTier": 4,
+      "rarityName": "Common",
+      "stackSize": 9999,
+      "maxStackValue": 279972,
+      "description": "Processed metallic mineral, free from dust and debris.",
+      "gameId": "DUST2",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6621,
+      "name": "Magnetised Ferrite",
+      "baseValue": 82,
+      "adjustedBaseValue": 82,
+      "category": "Raw Materials",
+      "categoryInfo": {
+        "type": "resource",
+        "description": "Basic materials used for crafting and construction"
+      },
+      "rarityTier": 4,
+      "rarityName": "Common",
+      "stackSize": 9999,
+      "maxStackValue": 819918,
+      "description": "Highly processed metallic element, refined from Pure Ferrite.",
+      "gameId": "DUST3",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6622,
+      "name": "Copper",
+      "baseValue": 121,
+      "adjustedBaseValue": 121,
+      "category": "Raw Materials",
+      "categoryInfo": {
+        "type": "resource",
+        "description": "Basic materials used for crafting and construction"
+      },
+      "rarityTier": 4,
+      "rarityName": "Common",
+      "stackSize": 9999,
+      "maxStackValue": 1209879,
+      "description": "Chromatic metal found on planets orbiting yellow stars.",
+      "gameId": "STELLAR_METAL_COMMON_RED",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6623,
+      "name": "Cadmium",
+      "baseValue": 234,
+      "adjustedBaseValue": 281,
+      "category": "Raw Materials",
+      "categoryInfo": {
+        "type": "resource",
+        "description": "Basic materials used for crafting and construction"
+      },
+      "rarityTier": 3,
+      "rarityName": "Rare",
+      "stackSize": 9999,
+      "maxStackValue": 2809719,
+      "description": "Chromatic metal found on planets orbiting red stars.",
+      "gameId": "STELLAR_METAL_COMMON_YELLOW",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6624,
+      "name": "Emeril",
+      "baseValue": 275,
+      "adjustedBaseValue": 330,
+      "category": "Raw Materials",
+      "categoryInfo": {
+        "type": "resource",
+        "description": "Basic materials used for crafting and construction"
+      },
+      "rarityTier": 3,
+      "rarityName": "Rare",
+      "stackSize": 9999,
+      "maxStackValue": 3299670,
+      "description": "Chromatic metal found on planets orbiting green stars.",
+      "gameId": "STELLAR_METAL_COMMON_GREEN",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6625,
+      "name": "Indium",
+      "baseValue": 446,
+      "adjustedBaseValue": 669,
+      "category": "Raw Materials",
+      "categoryInfo": {
+        "type": "resource",
+        "description": "Basic materials used for crafting and construction"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 9999,
+      "maxStackValue": 6689331,
+      "description": "Chromatic metal found on planets orbiting blue stars.",
+      "gameId": "STELLAR_METAL_COMMON_BLUE",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6626,
+      "name": "Crafted Glass",
+      "baseValue": 125000,
+      "adjustedBaseValue": 187500,
+      "category": "Manufactured Products",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 5,
+      "maxStackValue": 937500,
+      "description": "Advanced manufactured glass product with wide industrial applications.",
+      "gameId": "TECH_COMP",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6627,
+      "name": "Living Glass",
+      "baseValue": 566000,
+      "adjustedBaseValue": 849000,
+      "category": "Manufactured Products",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 5,
+      "maxStackValue": 4245000,
+      "description": "A pane of glass grown rather than formed, this organic technology is prized by traders.",
+      "gameId": "COMPOUND6",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6628,
+      "name": "Circuit Board",
+      "baseValue": 916250,
+      "adjustedBaseValue": 1832500,
+      "category": "Manufactured Products",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 1,
+      "rarityName": "Legendary",
+      "stackSize": 5,
+      "maxStackValue": 9162500,
+      "description": "Advanced technology component combining multiple rare elements.",
+      "gameId": "COMPOUND1",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6629,
+      "name": "Quantum Processor",
+      "baseValue": 4400000,
+      "adjustedBaseValue": 8800000,
+      "category": "Manufactured Products",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 1,
+      "rarityName": "Legendary",
+      "stackSize": 5,
+      "maxStackValue": 44000000,
+      "description": "High-end computational matrix combining multiple complex technologies.",
+      "gameId": "COMPOUND2",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6630,
+      "name": "Mordite",
+      "baseValue": 25,
+      "adjustedBaseValue": 25,
+      "category": "Organic Products",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 4,
+      "rarityName": "Common",
+      "stackSize": 9999,
+      "maxStackValue": 249975,
+      "description": "Harvested from the bodies of dead creatures, this organic compound has many industrial uses.",
+      "gameId": "ROBOT1",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6631,
+      "name": "Faecium",
+      "baseValue": 58,
+      "adjustedBaseValue": 58,
+      "category": "Organic Products",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 4,
+      "rarityName": "Common",
+      "stackSize": 9999,
+      "maxStackValue": 579942,
+      "description": "Organic waste matter from creatures. Used as fertiliser in agricultural systems.",
+      "gameId": "CREATURE1",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6632,
+      "name": "Condensed Carbon",
+      "baseValue": 24,
+      "adjustedBaseValue": 24,
+      "category": "Organic Products",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 4,
+      "rarityName": "Common",
+      "stackSize": 9999,
+      "maxStackValue": 239976,
+      "description": "Compacted carbon with a high energy density, created in the refiner.",
+      "gameId": "FUEL1",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6633,
+      "name": "Living Pearl",
+      "baseValue": 190200,
+      "adjustedBaseValue": 285300,
+      "category": "Organic Products",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 5,
+      "maxStackValue": 1426500,
+      "description": "A living organism encased in protective resin. Highly sought after.",
+      "gameId": "FISHCORE",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6634,
+      "name": "Oxygen",
+      "baseValue": 34,
+      "adjustedBaseValue": 34,
+      "category": "Gas Products",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 4,
+      "rarityName": "Common",
+      "stackSize": 9999,
+      "maxStackValue": 339966,
+      "description": "Essential for life support systems. Can be harvested from suitable atmospheres.",
+      "gameId": "OXYGEN",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6635,
+      "name": "Sulphurine",
+      "baseValue": 20,
+      "adjustedBaseValue": 20,
+      "category": "Gas Products",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 4,
+      "rarityName": "Common",
+      "stackSize": 9999,
+      "maxStackValue": 199980,
+      "description": "A highly reactive atmospheric gas. Handle with extreme care.",
+      "gameId": "TOXIC1",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6636,
+      "name": "Radon",
+      "baseValue": 20,
+      "adjustedBaseValue": 20,
+      "category": "Gas Products",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 4,
+      "rarityName": "Common",
+      "stackSize": 9999,
+      "maxStackValue": 199980,
+      "description": "Noble gas with many technological applications.",
+      "gameId": "RADIO1",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6637,
+      "name": "Nitrogen",
+      "baseValue": 20,
+      "adjustedBaseValue": 20,
+      "category": "Gas Products",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 4,
+      "rarityName": "Common",
+      "stackSize": 9999,
+      "maxStackValue": 199980,
+      "description": "Unreactive atmospheric gas with many industrial uses.",
+      "gameId": "COLD1",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6638,
+      "name": "Nanites",
+      "baseValue": 1,
+      "adjustedBaseValue": 1,
+      "category": "Anomalous Materials",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 3,
+      "rarityName": "Rare",
+      "stackSize": 9999,
+      "maxStackValue": 9999,
+      "description": "Self-replicating nanotechnology used as alternative currency.",
+      "gameId": "SPECIALS",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6639,
+      "name": "Runaway Mould",
+      "baseValue": 25000,
+      "adjustedBaseValue": 37500,
+      "category": "Anomalous Materials",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 5,
+      "maxStackValue": 187500,
+      "description": "Exotic matter with curious self-replicating properties.",
+      "gameId": "CLAMPEARL",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6640,
+      "name": "Activated Stella",
+      "baseValue": 250000,
+      "adjustedBaseValue": 500000,
+      "category": "Anomalous Materials",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 1,
+      "rarityName": "Legendary",
+      "stackSize": 5,
+      "maxStackValue": 2500000,
+      "description": "Mysterious substance that seems to defy conventional physics.",
+      "gameId": "ASTEROID1",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6641,
+      "name": "Wiring Loom",
+      "baseValue": 47250,
+      "adjustedBaseValue": 56700,
+      "category": "Technology Components",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 3,
+      "rarityName": "Rare",
+      "stackSize": 5,
+      "maxStackValue": 283500,
+      "description": "Advanced component used in the construction of many technologies.",
+      "gameId": "TECH_COMP_WIRING",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6642,
+      "name": "Ion Battery",
+      "baseValue": 60000,
+      "adjustedBaseValue": 72000,
+      "category": "Technology Components",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 3,
+      "rarityName": "Rare",
+      "stackSize": 5,
+      "maxStackValue": 360000,
+      "description": "Advanced power cell with extended capacity and durability.",
+      "gameId": "POWERCELL",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6643,
+      "name": "Superconductor",
+      "baseValue": 150000,
+      "adjustedBaseValue": 225000,
+      "category": "Technology Components",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 5,
+      "maxStackValue": 1125000,
+      "description": "Advanced material with zero electrical resistance at normal temperatures.",
+      "gameId": "COMPOUND4",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6644,
+      "name": "Five Dimensional Torus",
+      "baseValue": 50000,
+      "adjustedBaseValue": 100000,
+      "category": "Construction Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 1,
+      "rarityName": "Legendary",
+      "stackSize": 50,
+      "maxStackValue": 5000000,
+      "description": "Complex mathematical construct with practical construction applications.",
+      "gameId": "TRADE_ITEM_1_1",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6645,
+      "name": "Superconducting Fibre",
+      "baseValue": 50000,
+      "adjustedBaseValue": 100000,
+      "category": "Construction Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 1,
+      "rarityName": "Legendary",
+      "stackSize": 50,
+      "maxStackValue": 5000000,
+      "description": "Advanced material combining nanotechnology with superconducting properties.",
+      "gameId": "TRADE_ITEM_1_2",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6646,
+      "name": "Vector Compressors",
+      "baseValue": 50000,
+      "adjustedBaseValue": 100000,
+      "category": "Industrial Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 1,
+      "rarityName": "Legendary",
+      "stackSize": 50,
+      "maxStackValue": 5000000,
+      "description": "Sophisticated compression technology for industrial applications.",
+      "gameId": "TRADE_ITEM_1_3",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6647,
+      "name": "Experimental Power Fluid",
+      "baseValue": 50000,
+      "adjustedBaseValue": 100000,
+      "category": "Energy Source Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 1,
+      "rarityName": "Legendary",
+      "stackSize": 50,
+      "maxStackValue": 5000000,
+      "description": "Highly volatile energy-dense liquid with experimental applications.",
+      "gameId": "TRADE_ITEM_1_4",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6648,
+      "name": "Quantum Accelerator",
+      "baseValue": 50000,
+      "adjustedBaseValue": 100000,
+      "category": "Technology Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 1,
+      "rarityName": "Legendary",
+      "stackSize": 50,
+      "maxStackValue": 5000000,
+      "description": "Advanced quantum mechanics device for particle acceleration.",
+      "gameId": "TRADE_ITEM_1_5",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6649,
+      "name": "Self-Repairing Heridium",
+      "baseValue": 30000,
+      "adjustedBaseValue": 45000,
+      "category": "Construction Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 50,
+      "maxStackValue": 2250000,
+      "description": "Nanotechnology-enhanced construction material with self-repair capabilities.",
+      "gameId": "TRADE_ITEM_2_1",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6650,
+      "name": "Holographic Crankshaft",
+      "baseValue": 30000,
+      "adjustedBaseValue": 45000,
+      "category": "Industrial Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 50,
+      "maxStackValue": 2250000,
+      "description": "Precision industrial component utilizing holographic manufacturing.",
+      "gameId": "TRADE_ITEM_2_2",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6651,
+      "name": "Fusion Core",
+      "baseValue": 30000,
+      "adjustedBaseValue": 45000,
+      "category": "Energy Source Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 50,
+      "maxStackValue": 2250000,
+      "description": "Compact fusion reactor core for high-energy applications.",
+      "gameId": "TRADE_ITEM_2_3",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6652,
+      "name": "Organic Piping",
+      "baseValue": 30000,
+      "adjustedBaseValue": 45000,
+      "category": "Scientific Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 50,
+      "maxStackValue": 2250000,
+      "description": "Biological conduit systems grown rather than manufactured.",
+      "gameId": "TRADE_ITEM_2_4",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6653,
+      "name": "Re-latticed Arc Crystal",
+      "baseValue": 30000,
+      "adjustedBaseValue": 45000,
+      "category": "Mineral Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 50,
+      "maxStackValue": 2250000,
+      "description": "Restructured crystalline matrix with enhanced conductive properties.",
+      "gameId": "TRADE_ITEM_2_5",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6654,
+      "name": "Autonomous Positioning Unit",
+      "baseValue": 30000,
+      "adjustedBaseValue": 45000,
+      "category": "Technology Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 50,
+      "maxStackValue": 2250000,
+      "description": "Self-navigating technology for precise spatial positioning.",
+      "gameId": "TRADE_ITEM_2_6",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6655,
+      "name": "Optical Solvent",
+      "baseValue": 15000,
+      "adjustedBaseValue": 22500,
+      "category": "Construction Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 50,
+      "maxStackValue": 1125000,
+      "description": "Specialized chemical compound for optical construction applications.",
+      "gameId": "TRADE_ITEM_3_1",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6656,
+      "name": "Mesh Decouplers",
+      "baseValue": 15000,
+      "adjustedBaseValue": 22500,
+      "category": "Industrial Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 50,
+      "maxStackValue": 1125000,
+      "description": "Advanced separation technology for industrial mesh systems.",
+      "gameId": "TRADE_ITEM_3_2",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6657,
+      "name": "Ohmic Gel",
+      "baseValue": 15000,
+      "adjustedBaseValue": 22500,
+      "category": "Energy Source Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 50,
+      "maxStackValue": 1125000,
+      "description": "Conductive gel substance used in energy transmission systems.",
+      "gameId": "TRADE_ITEM_3_3",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6658,
+      "name": "Instability Injector",
+      "baseValue": 15000,
+      "adjustedBaseValue": 22500,
+      "category": "Scientific Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 50,
+      "maxStackValue": 1125000,
+      "description": "Precision instrument for introducing controlled instabilities.",
+      "gameId": "TRADE_ITEM_3_4",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6659,
+      "name": "Polychromatic Zirconium",
+      "baseValue": 15000,
+      "adjustedBaseValue": 22500,
+      "category": "Mineral Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 50,
+      "maxStackValue": 1125000,
+      "description": "Multi-spectral refined mineral with diverse applications.",
+      "gameId": "TRADE_ITEM_3_5",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6660,
+      "name": "Ion Capacitor",
+      "baseValue": 15000,
+      "adjustedBaseValue": 22500,
+      "category": "Technology Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 50,
+      "maxStackValue": 1125000,
+      "description": "High-capacity energy storage device using ionic principles.",
+      "gameId": "TRADE_ITEM_3_6",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6661,
+      "name": "Nanotube Crate",
+      "baseValue": 6000,
+      "adjustedBaseValue": 7200,
+      "category": "Construction Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 3,
+      "rarityName": "Rare",
+      "stackSize": 50,
+      "maxStackValue": 360000,
+      "description": "Container of carbon nanotubes for construction reinforcement.",
+      "gameId": "TRADE_ITEM_4_1",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6662,
+      "name": "Non-Stick Piston",
+      "baseValue": 6000,
+      "adjustedBaseValue": 7200,
+      "category": "Industrial Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 3,
+      "rarityName": "Rare",
+      "stackSize": 50,
+      "maxStackValue": 360000,
+      "description": "Friction-resistant mechanical component for industrial machinery.",
+      "gameId": "TRADE_ITEM_4_2",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6663,
+      "name": "Industrial-Grade Battery",
+      "baseValue": 6000,
+      "adjustedBaseValue": 7200,
+      "category": "Energy Source Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 3,
+      "rarityName": "Rare",
+      "stackSize": 50,
+      "maxStackValue": 360000,
+      "description": "Heavy-duty power cell designed for industrial applications.",
+      "gameId": "TRADE_ITEM_4_3",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6664,
+      "name": "Neutron Microscope",
+      "baseValue": 6000,
+      "adjustedBaseValue": 7200,
+      "category": "Scientific Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 3,
+      "rarityName": "Rare",
+      "stackSize": 50,
+      "maxStackValue": 360000,
+      "description": "Advanced imaging device utilizing neutron particle beams.",
+      "gameId": "TRADE_ITEM_4_4",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6665,
+      "name": "Bromide Salt",
+      "baseValue": 6000,
+      "adjustedBaseValue": 7200,
+      "category": "Mineral Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 3,
+      "rarityName": "Rare",
+      "stackSize": 50,
+      "maxStackValue": 360000,
+      "description": "Refined halide mineral with industrial chemical applications.",
+      "gameId": "TRADE_ITEM_4_5",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6666,
+      "name": "Welding Soap",
+      "baseValue": 6000,
+      "adjustedBaseValue": 7200,
+      "category": "Technology Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 3,
+      "rarityName": "Rare",
+      "stackSize": 50,
+      "maxStackValue": 360000,
+      "description": "Specialized cleaning compound for precision welding operations.",
+      "gameId": "TRADE_ITEM_4_6",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6667,
+      "name": "Star Silk",
+      "baseValue": 2000,
+      "adjustedBaseValue": 2000,
+      "category": "General Trade Commodities",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 4,
+      "rarityName": "Common",
+      "stackSize": 100,
+      "maxStackValue": 200000,
+      "description": "Luxurious fabric woven from stellar radiation-exposed fibers.",
+      "gameId": "TRADE_ITEM_5_1",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6668,
+      "name": "Comet Droplets",
+      "baseValue": 2000,
+      "adjustedBaseValue": 2000,
+      "category": "General Trade Commodities",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 4,
+      "rarityName": "Common",
+      "stackSize": 100,
+      "maxStackValue": 200000,
+      "description": "Crystallized water droplets harvested from comet tails.",
+      "gameId": "TRADE_ITEM_5_2",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6669,
+      "name": "Ion Sphere",
+      "baseValue": 2000,
+      "adjustedBaseValue": 2000,
+      "category": "General Trade Commodities",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 4,
+      "rarityName": "Common",
+      "stackSize": 100,
+      "maxStackValue": 200000,
+      "description": "Spherical containment device for ionized particles.",
+      "gameId": "TRADE_ITEM_5_3",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6670,
+      "name": "Teleport Coordinators",
+      "baseValue": 2000,
+      "adjustedBaseValue": 2000,
+      "category": "General Trade Commodities",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 4,
+      "rarityName": "Common",
+      "stackSize": 100,
+      "maxStackValue": 200000,
+      "description": "Navigation aids for teleportation technology.",
+      "gameId": "TRADE_ITEM_5_4",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6671,
+      "name": "Enormous Metal Cog",
+      "baseValue": 2000,
+      "adjustedBaseValue": 2000,
+      "category": "Industrial Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 4,
+      "rarityName": "Common",
+      "stackSize": 100,
+      "maxStackValue": 200000,
+      "description": "Oversized mechanical component for large-scale machinery.",
+      "gameId": "TRADE_ITEM_5_5",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6672,
+      "name": "Spark Canister",
+      "baseValue": 2000,
+      "adjustedBaseValue": 2000,
+      "category": "Energy Source Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 4,
+      "rarityName": "Common",
+      "stackSize": 100,
+      "maxStackValue": 200000,
+      "description": "Container for storing electrical discharge energy.",
+      "gameId": "TRADE_ITEM_5_6",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6673,
+      "name": "De-Scented Bottles",
+      "baseValue": 2000,
+      "adjustedBaseValue": 2000,
+      "category": "Scientific Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 4,
+      "rarityName": "Common",
+      "stackSize": 100,
+      "maxStackValue": 200000,
+      "description": "Sterile containers free from olfactory contamination.",
+      "gameId": "TRADE_ITEM_5_7",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6674,
+      "name": "Unrefined Pyrite Grease",
+      "baseValue": 2000,
+      "adjustedBaseValue": 2000,
+      "category": "Mineral Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 4,
+      "rarityName": "Common",
+      "stackSize": 100,
+      "maxStackValue": 200000,
+      "description": "Crude lubricant extracted from pyrite mineral deposits.",
+      "gameId": "TRADE_ITEM_5_8",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6675,
+      "name": "Decommissioned Circuits",
+      "baseValue": 2000,
+      "adjustedBaseValue": 2000,
+      "category": "Technology Trade Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 4,
+      "rarityName": "Common",
+      "stackSize": 100,
+      "maxStackValue": 200000,
+      "description": "Obsolete electronic components suitable for recycling.",
+      "gameId": "TRADE_ITEM_5_9",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6676,
+      "name": "Contraband",
+      "baseValue": 75000,
+      "adjustedBaseValue": 150000,
+      "category": "Smuggled Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 1,
+      "rarityName": "Legendary",
+      "stackSize": 5,
+      "maxStackValue": 750000,
+      "description": "Illegal goods that fetch high prices in outlaw systems.",
+      "gameId": "CONTRABAND_1",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6677,
+      "name": "Stolen DNA Samples",
+      "baseValue": 45000,
+      "adjustedBaseValue": 67500,
+      "category": "Smuggled Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 10,
+      "maxStackValue": 675000,
+      "description": "Illegally obtained genetic material from unknown species.",
+      "gameId": "STOLEN_DNA",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6678,
+      "name": "Banned Weapons",
+      "baseValue": 35000,
+      "adjustedBaseValue": 52500,
+      "category": "Smuggled Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 2,
+      "rarityName": "Epic",
+      "stackSize": 10,
+      "maxStackValue": 525000,
+      "description": "Prohibited weaponry banned by galactic authorities.",
+      "gameId": "BANNED_WEAPONS",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6679,
+      "name": "Counterfeit Circuits",
+      "baseValue": 25000,
+      "adjustedBaseValue": 30000,
+      "category": "Smuggled Goods",
+      "categoryInfo": {
+        "type": "unknown",
+        "description": "Category information not available"
+      },
+      "rarityTier": 3,
+      "rarityName": "Rare",
+      "stackSize": 20,
+      "maxStackValue": 600000,
+      "description": "Fake electronic components that violate patent laws.",
+      "gameId": "COUNTERFEIT_CIRCUITS",
+      "isActive": true,
+      "isTradeable": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 6680,
+      "name": "test",
+      "baseValue": 0,
+      "adjustedBaseValue": 0,
+      "category": "Trade Commodities",
+      "categoryInfo": {
+        "type": "tradable",
+        "description": "High-value items meant for trading between systems"
+      },
+      "rarityTier": 1,
+      "rarityName": "Legendary",
+      "stackSize": 1,
+      "maxStackValue": 0,
+      "description": null,
+      "gameId": null,
+      "isActive": true,
+      "isTradeable": false,
+      "createdAt": "2025-09-26T21:00:17.000Z",
+      "updatedAt": "2025-09-26T21:00:17.000Z"
+    },
+    {
+      "id": 6681,
+      "name": "test2",
+      "baseValue": 0,
+      "adjustedBaseValue": 0,
+      "category": "Trade Commodities",
+      "categoryInfo": {
+        "type": "tradable",
+        "description": "High-value items meant for trading between systems"
+      },
+      "rarityTier": 1,
+      "rarityName": "Legendary",
+      "stackSize": 1,
+      "maxStackValue": 0,
+      "description": null,
+      "gameId": null,
+      "isActive": true,
+      "isTradeable": false,
+      "createdAt": "2025-09-26T21:00:41.000Z",
+      "updatedAt": "2025-09-26T21:00:41.000Z"
+    },
+    {
+      "id": 6682,
+      "name": "ItemTest3",
+      "baseValue": 0,
+      "adjustedBaseValue": 0,
+      "category": "Trade Commodities",
+      "categoryInfo": {
+        "type": "tradable",
+        "description": "High-value items meant for trading between systems"
+      },
+      "rarityTier": 1,
+      "rarityName": "Legendary",
+      "stackSize": 1,
+      "maxStackValue": 0,
+      "description": null,
+      "gameId": null,
+      "isActive": true,
+      "isTradeable": false,
+      "createdAt": "2025-09-26T21:01:19.000Z",
+      "updatedAt": "2025-09-26T21:01:19.000Z"
+    }
+  ],
+  "systems": [
+    {
+      "id": 2236,
+      "name": "Drogradur",
+      "coordinates": {
+        "signalBooster": "HUKYA:046A:0081:0D6D:0038",
+        "portal": "204FFF046A81",
+        "galactic": {
+          "x": 1130,
+          "y": -1,
+          "z": 1133
+        }
+      },
+      "economy": {
+        "type": "Trading",
+        "strength": "Strong",
+        "buyModifier": -0.23,
+        "sellModifier": 0.56,
+        "description": "Focused on commerce and trade goods"
+      },
+      "conflict": {
+        "level": 1,
+        "name": "Low Conflict",
+        "description": "Minimal pirate activity"
+      },
+      "galaxy": "Euclid",
+      "region": "Uzhel Adjunct",
+      "discoveredBy": "CommunityMapper",
+      "isOutlawSystem": false,
+      "hasSpaceStation": true,
+      "hasTradingPosts": true,
+      "tradingRating": 100,
+      "isSuitableForTrading": true,
+      "notes": "Strong trading hub, excellent for commodity trading",
+      "isActive": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 2237,
+      "name": "Hilbert Gateway",
+      "coordinates": {
+        "signalBooster": "HILBE:0123:0045:0567:0089",
+        "portal": "108E3F012345",
+        "galactic": {
+          "x": 291,
+          "y": 69,
+          "z": 1383
+        }
+      },
+      "economy": {
+        "type": "Trading",
+        "strength": "Strong",
+        "buyModifier": -0.22,
+        "sellModifier": 0.54,
+        "description": "Focused on commerce and trade goods"
+      },
+      "conflict": {
+        "level": 1,
+        "name": "Low Conflict",
+        "description": "Minimal pirate activity"
+      },
+      "galaxy": "Hilbert Dimension",
+      "region": "Gateway Cluster",
+      "discoveredBy": "GalaxyHopper",
+      "isOutlawSystem": false,
+      "hasSpaceStation": true,
+      "hasTradingPosts": true,
+      "tradingRating": 100,
+      "isSuitableForTrading": true,
+      "notes": "Major trading hub in Hilbert Dimension",
+      "isActive": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 2238,
+      "name": "Frontier Outpost",
+      "coordinates": {
+        "signalBooster": "FRONT:0234:0056:0678:009A",
+        "portal": "209F4F023456",
+        "galactic": {
+          "x": 564,
+          "y": 86,
+          "z": 1656
+        }
+      },
+      "economy": {
+        "type": "Mining",
+        "strength": "Weak",
+        "buyModifier": -0.12,
+        "sellModifier": 0.25,
+        "description": "Resource extraction and raw materials"
+      },
+      "conflict": {
+        "level": 2,
+        "name": "Medium Conflict",
+        "description": "Moderate pirate presence"
+      },
+      "galaxy": "Euclid",
+      "region": "Frontier Region",
+      "discoveredBy": "Pioneer",
+      "isOutlawSystem": false,
+      "hasSpaceStation": true,
+      "hasTradingPosts": false,
+      "tradingRating": 65,
+      "isSuitableForTrading": true,
+      "notes": "Struggling frontier mining operation, limited trading opportunities",
+      "isActive": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 2239,
+      "name": "Remote Research",
+      "coordinates": {
+        "signalBooster": "REMOT:0345:0067:0789:00AB",
+        "portal": "30A05F034567",
+        "galactic": {
+          "x": 837,
+          "y": 103,
+          "z": 1929
+        }
+      },
+      "economy": {
+        "type": "Scientific",
+        "strength": "Weak",
+        "buyModifier": -0.1,
+        "sellModifier": 0.22,
+        "description": "Research facilities and technology"
+      },
+      "conflict": {
+        "level": 0,
+        "name": "Peaceful",
+        "description": "No hostile presence detected"
+      },
+      "galaxy": "Euclid",
+      "region": "Isolated Sector",
+      "discoveredBy": "LoneResearcher",
+      "isOutlawSystem": false,
+      "hasSpaceStation": true,
+      "hasTradingPosts": true,
+      "tradingRating": 80,
+      "isSuitableForTrading": true,
+      "notes": "Small research outpost, minimal economic activity",
+      "isActive": true,
+      "createdAt": "2025-09-25T22:11:28.000Z",
+      "updatedAt": "2025-09-25T22:11:28.000Z"
+    },
+    {
+      "id": 2243,
+      "name": "Podgoto XV",
+      "coordinates": {
+        "signalBooster": null,
+        "portal": null,
+        "galactic": {
+          "x": null,
+          "y": null,
+          "z": null
+        }
+      },
+      "economy": {
+        "type": "Unknown",
+        "strength": "Average",
+        "buyModifier": 0,
+        "sellModifier": 0,
+        "description": "Economy type not specified"
+      },
+      "conflict": {
+        "level": -1,
+        "name": "Unknown",
+        "description": "Conflict level not specified"
+      },
+      "galaxy": "Euclid",
+      "region": null,
+      "discoveredBy": null,
+      "isOutlawSystem": false,
+      "hasSpaceStation": true,
+      "hasTradingPosts": true,
+      "tradingRating": 90,
+      "isSuitableForTrading": true,
+      "notes": null,
+      "isActive": true,
+      "createdAt": "2025-09-26T19:39:46.000Z",
+      "updatedAt": "2025-09-26T19:39:46.000Z"
+    }
+  ],
+  "prices": []
+}
