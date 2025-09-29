@@ -113,6 +113,7 @@ export function SystemsTable({
       data={systems}
       searchPlaceholder="Search systems..."
       className="w-full"
+      searchable={false}
     />
   )
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import {
   useSystems,
   useCreateSystem,
@@ -63,6 +63,52 @@ export default function Systems() {
   const createSystemMutation = useCreateSystem()
   const updateSystemMutation = useUpdateSystem()
   const deleteSystemMutation = useDeleteSystem()
+
+  const filteredSystems = useMemo(() => {
+    const normalizedSearch = searchTerm.trim().toLowerCase()
+    const resolvedEconomyLower = resolvedEconomyFilter?.toLowerCase()
+
+    const stringifyCoordinates = (
+      coordinates: System['coordinates']
+    ): string => {
+      if (!coordinates) return ''
+      if (typeof coordinates === 'string') return coordinates
+      return (
+        coordinates.portal ||
+        coordinates.signalBooster ||
+        (coordinates.galactic
+          ? `${coordinates.galactic.x}, ${coordinates.galactic.y}, ${coordinates.galactic.z}`
+          : '') ||
+        ''
+      )
+    }
+
+    return systems.filter(system => {
+      const matchesSearch = normalizedSearch
+        ? system.name.toLowerCase().includes(normalizedSearch) ||
+          system.galaxy.toLowerCase().includes(normalizedSearch) ||
+          stringifyCoordinates(system.coordinates)
+            .toLowerCase()
+            .includes(normalizedSearch) ||
+          system.economy?.type?.toLowerCase().includes(normalizedSearch)
+        : true
+
+      const matchesEconomy = resolvedEconomyLower
+        ? system.economy?.type?.toLowerCase() === resolvedEconomyLower
+        : true
+
+      const matchesGalaxy = galaxyFilter
+        ? system.galaxy.toLowerCase() === galaxyFilter.toLowerCase()
+        : true
+
+      return matchesSearch && matchesEconomy && matchesGalaxy
+    })
+  }, [systems, searchTerm, resolvedEconomyFilter, galaxyFilter])
+
+  const hasActiveFilters = Boolean(
+    searchTerm || economyTypeFilter || galaxyFilter
+  )
+  const showAddFirstSystemAction = systems.length === 0
 
   // Get unique galaxies from existing systems for filter
   const uniqueGalaxies = Array.from(
@@ -209,28 +255,30 @@ export default function Systems() {
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
         {isLoading ? (
           <LoadingState message="Loading systems..." />
-        ) : systems.length === 0 ? (
+        ) : filteredSystems.length === 0 ? (
           <EmptyState
             title="No systems found"
             message={
-              searchTerm || economyTypeFilter || galaxyFilter
+              hasActiveFilters
                 ? 'No systems match your current filters. Try adjusting your search criteria.'
                 : 'Get started by adding your first system to the database.'
             }
             actionButton={
-              <Button
-                onClick={handleAddSystem}
-                className="flex items-center gap-2"
-              >
-                <PlusIcon className="h-4 w-4" />
-                Add First System
-              </Button>
+              showAddFirstSystemAction ? (
+                <Button
+                  onClick={handleAddSystem}
+                  className="flex items-center gap-2"
+                >
+                  <PlusIcon className="h-4 w-4" />
+                  Add First System
+                </Button>
+              ) : undefined
             }
           />
         ) : (
           <div className="p-6">
             <SystemsTable
-              systems={systems}
+              systems={filteredSystems}
               onEdit={handleEditSystem}
               onDelete={handleDeleteSystem}
               isLoading={isLoading}

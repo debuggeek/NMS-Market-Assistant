@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import {
   useItems,
   useCreateItem,
@@ -59,6 +59,29 @@ export default function Items() {
   const createItemMutation = useCreateItem()
   const updateItemMutation = useUpdateItem()
   const deleteItemMutation = useDeleteItem()
+
+  const filteredItems = useMemo(() => {
+    const normalizedSearch = searchTerm.trim().toLowerCase()
+
+    return items.filter(item => {
+      const matchesSearch = normalizedSearch
+        ? item.name.toLowerCase().includes(normalizedSearch) ||
+          item.category?.toLowerCase().includes(normalizedSearch) ||
+          item.description?.toLowerCase().includes(normalizedSearch)
+        : true
+
+      const matchesCategory = categoryFilter
+        ? item.category === categoryFilter
+        : true
+
+      const matchesRarity = rarityFilter ? item.rarity === rarityFilter : true
+
+      return matchesSearch && matchesCategory && matchesRarity
+    })
+  }, [items, searchTerm, categoryFilter, rarityFilter])
+
+  const hasActiveFilters = Boolean(searchTerm || categoryFilter || rarityFilter)
+  const showAddFirstItemAction = items.length === 0
 
   // Handlers
   const handleAddItem = () => {
@@ -191,28 +214,30 @@ export default function Items() {
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
         {isLoading ? (
           <LoadingState message="Loading items..." />
-        ) : items.length === 0 ? (
+        ) : filteredItems.length === 0 ? (
           <EmptyState
             title="No items found"
             message={
-              searchTerm || categoryFilter || rarityFilter
+              hasActiveFilters
                 ? 'No items match your current filters. Try adjusting your search criteria.'
                 : 'Get started by adding your first item to the database.'
             }
             actionButton={
-              <Button
-                onClick={handleAddItem}
-                className="flex items-center gap-2"
-              >
-                <PlusIcon className="h-4 w-4" />
-                Add First Item
-              </Button>
+              showAddFirstItemAction ? (
+                <Button
+                  onClick={handleAddItem}
+                  className="flex items-center gap-2"
+                >
+                  <PlusIcon className="h-4 w-4" />
+                  Add First Item
+                </Button>
+              ) : undefined
             }
           />
         ) : (
           <div className="p-6">
             <ItemsTable
-              items={items}
+              items={filteredItems}
               onEdit={handleEditItem}
               onDelete={handleDeleteItem}
               isLoading={isLoading}

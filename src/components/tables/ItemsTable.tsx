@@ -86,6 +86,7 @@ export function ItemsTable({
       data={items}
       searchPlaceholder="Search items..."
       className="w-full"
+      searchable={false}
     />
   )
 }
