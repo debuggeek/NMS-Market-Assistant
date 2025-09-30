@@ -1,4 +1,5 @@
 import request from 'supertest'
+import type { Response } from 'supertest'
 import { Express } from 'express'
 import { db } from '@/server/db/connection'
 import { items, systems, prices } from '@/server/db/schema'
@@ -26,6 +27,14 @@ export class WorkflowTestHelper {
     this.app = app
   }
 
+  private unwrapResponse<T = any>(response: Response): T {
+    const body = response.body
+    if (body && typeof body === 'object' && 'data' in body) {
+      return (body as { data: T }).data
+    }
+    return body as T
+  }
+
   async cleanDatabase(): Promise<void> {
     await db.delete(prices)
     await db.delete(items)
@@ -45,7 +54,7 @@ export class WorkflowTestHelper {
 
       results.push({
         input: item,
-        response: response.body,
+        response: this.unwrapResponse(response),
       })
     }
 
@@ -65,7 +74,7 @@ export class WorkflowTestHelper {
 
       results.push({
         input: system,
-        response: response.body,
+        response: this.unwrapResponse(response),
       })
     }
 
@@ -102,7 +111,7 @@ export class WorkflowTestHelper {
 
       results.push({
         input: price,
-        response: response.body,
+        response: this.unwrapResponse(response),
       })
     }
 

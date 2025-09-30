@@ -6,8 +6,6 @@ export interface Price {
   sellPrice?: number
   stationType: StationType
   timestamp: string
-  verified: boolean
-  verifiedBy?: string
   createdAt: string
   updatedAt: string
 }
@@ -18,8 +16,6 @@ export interface CreatePriceRequest {
   buyPrice?: number
   sellPrice?: number
   stationType: StationType
-  verified?: boolean
-  verifiedBy?: string
   observedAt?: string
 }
 
@@ -27,8 +23,6 @@ export interface UpdatePriceRequest {
   buyPrice?: number
   sellPrice?: number
   stationType?: StationType
-  verified?: boolean
-  verifiedBy?: string
 }
 
 export type StationType =

@@ -277,7 +277,10 @@ export class PriceRepository extends BaseRepository<Price, NewPrice> {
             p.system_id,
             p.buy_price,
             p.quantity_available,
-            p.reliability,
+            CASE
+              WHEN p.reliability <= 1 THEN p.reliability * 100
+              ELSE p.reliability
+            END as reliability,
             i.name as item_name,
             i.category,
             s.name as system_name,
@@ -292,7 +295,12 @@ export class PriceRepository extends BaseRepository<Price, NewPrice> {
             AND p.is_active = 1 
             AND i.is_active = 1 
             AND s.is_active = 1
-            AND p.reliability >= 70
+            AND (
+              CASE
+                WHEN p.reliability <= 1 THEN p.reliability * 100
+                ELSE p.reliability
+              END
+            ) >= 70
         ),
         sell_prices AS (
           SELECT 
@@ -300,7 +308,10 @@ export class PriceRepository extends BaseRepository<Price, NewPrice> {
             p.system_id,
             p.sell_price,
             p.demand_level,
-            p.reliability,
+            CASE
+              WHEN p.reliability <= 1 THEN p.reliability * 100
+              ELSE p.reliability
+            END as reliability,
             s.name as system_name,
             s.economy_type,
             s.galactic_coord_x,
@@ -311,7 +322,12 @@ export class PriceRepository extends BaseRepository<Price, NewPrice> {
           WHERE p.sell_price IS NOT NULL 
             AND p.is_active = 1 
             AND s.is_active = 1
-            AND p.reliability >= 70
+            AND (
+              CASE
+                WHEN p.reliability <= 1 THEN p.reliability * 100
+                ELSE p.reliability
+              END
+            ) >= 70
         )
         SELECT 
           bp.item_id,
@@ -571,27 +587,19 @@ export class PriceRepository extends BaseRepository<Price, NewPrice> {
     }
 
     if (searchOptions.minBuyPrice) {
-      conditions.push(
-        sql`${prices.buyPrice} >= ${searchOptions.minBuyPrice}`
-      )
+      conditions.push(sql`${prices.buyPrice} >= ${searchOptions.minBuyPrice}`)
     }
 
     if (searchOptions.maxBuyPrice) {
-      conditions.push(
-        sql`${prices.buyPrice} <= ${searchOptions.maxBuyPrice}`
-      )
+      conditions.push(sql`${prices.buyPrice} <= ${searchOptions.maxBuyPrice}`)
     }
 
     if (searchOptions.minSellPrice) {
-      conditions.push(
-        sql`${prices.sellPrice} >= ${searchOptions.minSellPrice}`
-      )
+      conditions.push(sql`${prices.sellPrice} >= ${searchOptions.minSellPrice}`)
     }
 
     if (searchOptions.maxSellPrice) {
-      conditions.push(
-        sql`${prices.sellPrice} <= ${searchOptions.maxSellPrice}`
-      )
+      conditions.push(sql`${prices.sellPrice} <= ${searchOptions.maxSellPrice}`)
     }
 
     if (searchOptions.supplyLevel) {

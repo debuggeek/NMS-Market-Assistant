@@ -131,11 +131,16 @@ export const itemsApi = {
 }
 
 // React Query hooks
-export function useItems(params?: {
+type UseItemsParams = {
   search?: string
   category?: string
   rarityTier?: number
-}) {
+  limit?: number
+  sortBy?: string
+  sortOrder?: 'asc' | 'desc'
+}
+
+export function useItems(params?: UseItemsParams) {
   return useQuery({
     queryKey: itemsKeys.list(params),
     queryFn: () => itemsApi.getAll(params),

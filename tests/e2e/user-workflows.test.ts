@@ -1,11 +1,20 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest'
 import request from 'supertest'
+import type { Response } from 'supertest'
 import { app } from '@/server/index'
 import { db, runMigrations } from '@/server/db/connection'
 import { items } from '@/server/db/schema/items'
 import { systems } from '@/server/db/schema/systems'
 import { prices } from '@/server/db/schema/prices'
 import { Server } from 'http'
+
+const unwrap = <T = any>(response: Response): T => {
+  const body = response.body
+  if (body && typeof body === 'object' && 'data' in body) {
+    return (body as { data: T }).data
+  }
+  return body as T
+}
 
 describe('End-to-End User Workflows', () => {
   let server: Server
@@ -63,8 +72,11 @@ describe('End-to-End User Workflows', () => {
         })
         .expect(201)
 
-      expect(cobaltResponse.body.name).toBe('Cobalt')
-      expect(goldResponse.body.name).toBe('Gold')
+      const cobalt = unwrap(cobaltResponse)
+      const gold = unwrap(goldResponse)
+
+      expect(cobalt.name).toBe('Cobalt')
+      expect(gold.name).toBe('Gold')
 
       // Step 2: Create systems for trading
       const buySystemResponse = await request(app)
@@ -99,15 +111,18 @@ describe('End-to-End User Workflows', () => {
         })
         .expect(201)
 
-      expect(buySystemResponse.body.name).toBe('Mining Hub Alpha')
-      expect(sellSystemResponse.body.name).toBe('Trading Station Beta')
+      const buySystem = unwrap(buySystemResponse)
+      const sellSystem = unwrap(sellSystemResponse)
+
+      expect(buySystem.name).toBe('Mining Hub Alpha')
+      expect(sellSystem.name).toBe('Trading Station Beta')
 
       // Step 3: Record prices for items in different systems
       const buyPriceResponse = await request(app)
         .post('/api/v1/prices')
         .send({
-          itemId: cobaltResponse.body.id,
-          systemId: buySystemResponse.body.id,
+          itemId: cobalt.id,
+          systemId: buySystem.id,
           buyPrice: 500, // Cheaper in mining system
           sellPrice: null,
           stationType: 'space_station',
@@ -122,8 +137,8 @@ describe('End-to-End User Workflows', () => {
       const sellPriceResponse = await request(app)
         .post('/api/v1/prices')
         .send({
-          itemId: cobaltResponse.body.id,
-          systemId: sellSystemResponse.body.id,
+          itemId: cobalt.id,
+          systemId: sellSystem.id,
           buyPrice: null,
           sellPrice: 750, // More expensive in trading system
           stationType: 'space_station',
@@ -135,8 +150,11 @@ describe('End-to-End User Workflows', () => {
         })
         .expect(201)
 
-      expect(buyPriceResponse.body.buyPrice).toBe(500)
-      expect(sellPriceResponse.body.sellPrice).toBe(750)
+      const buyPrice = unwrap(buyPriceResponse)
+      const sellPrice = unwrap(sellPriceResponse)
+
+      expect(buyPrice.buyPrice).toBe(500)
+      expect(sellPrice.sellPrice).toBe(750)
 
       // Step 4: Search for trade opportunities using analysis endpoints
       const tradeOpportunitiesResponse = await request(app)
@@ -147,8 +165,9 @@ describe('End-to-End User Workflows', () => {
         })
         .expect(200)
 
-      expect(tradeOpportunitiesResponse.body).toHaveLength(1)
-      const opportunity = tradeOpportunitiesResponse.body[0]
+      const tradeOpportunities = unwrap(tradeOpportunitiesResponse)
+      expect(tradeOpportunities).toHaveLength(1)
+      const opportunity = tradeOpportunities[0]
       expect(opportunity.item.name).toBe('Cobalt')
       expect(opportunity.buyPrice).toBe(500)
       expect(opportunity.sellPrice).toBe(750)
@@ -159,23 +178,25 @@ describe('End-to-End User Workflows', () => {
       const tradeRoutesResponse = await request(app)
         .get('/api/v1/routes/recommendations')
         .query({
-          originSystemId: buySystemResponse.body.id,
+          originSystemId: buySystem.id,
           maxDistance: 1000,
           cargoCapacity: 48,
           limit: 5,
         })
         .expect(200)
 
-      expect(Array.isArray(tradeRoutesResponse.body)).toBe(true)
+      const tradeRoutes = unwrap(tradeRoutesResponse)
+      expect(Array.isArray(tradeRoutes)).toBe(true)
 
       // Step 6: Get market analysis for the item
       const itemAnalysisResponse = await request(app)
-        .get(`/api/v1/analysis/items/${cobaltResponse.body.id}/market`)
+        .get(`/api/v1/analysis/items/${cobalt.id}/market`)
         .expect(200)
 
-      expect(itemAnalysisResponse.body.item.name).toBe('Cobalt')
-      expect(itemAnalysisResponse.body.priceStats.buyPrices.count).toBe(1)
-      expect(itemAnalysisResponse.body.priceStats.sellPrices.count).toBe(1)
+      const itemAnalysis = itemAnalysisResponse.body
+      expect(itemAnalysis.item.name).toBe('Cobalt')
+      expect(itemAnalysis.priceStats.buyPrices.count).toBe(1)
+      expect(itemAnalysis.priceStats.sellPrices.count).toBe(1)
     })
   })
 
@@ -193,6 +214,8 @@ describe('End-to-End User Workflows', () => {
         })
         .expect(201)
 
+      const item = unwrap(itemResponse)
+
       const systemResponse = await request(app)
         .post('/api/v1/systems')
         .send({
@@ -207,12 +230,14 @@ describe('End-to-End User Workflows', () => {
         })
         .expect(201)
 
+      const system = unwrap(systemResponse)
+
       // Step 1: Create initial price entry
       const priceResponse = await request(app)
         .post('/api/v1/prices')
         .send({
-          itemId: itemResponse.body.id,
-          systemId: systemResponse.body.id,
+          itemId: item.id,
+          systemId: system.id,
           buyPrice: 1000,
           sellPrice: 1400,
           stationType: 'space_station',
@@ -222,12 +247,14 @@ describe('End-to-End User Workflows', () => {
         })
         .expect(201)
 
-      expect(priceResponse.body.buyPrice).toBe(1000)
-      expect(priceResponse.body.sellPrice).toBe(1400)
+      const price = unwrap(priceResponse)
+
+      expect(price.buyPrice).toBe(1000)
+      expect(price.sellPrice).toBe(1400)
 
       // Step 2: Update price with new information
       const updatedPriceResponse = await request(app)
-        .put(`/api/v1/prices/${priceResponse.body.id}`)
+        .put(`/api/v1/prices/${price.id}`)
         .send({
           buyPrice: 1050,
           sellPrice: 1450,
@@ -236,34 +263,39 @@ describe('End-to-End User Workflows', () => {
         })
         .expect(200)
 
-      expect(updatedPriceResponse.body.buyPrice).toBe(1050)
-      expect(updatedPriceResponse.body.sellPrice).toBe(1450)
-      expect(updatedPriceResponse.body.reliability).toBe(90)
+      const updatedPrice = unwrap(updatedPriceResponse)
+
+      expect(updatedPrice.buyPrice).toBe(1050)
+      expect(updatedPrice.sellPrice).toBe(1450)
+      expect(updatedPrice.reliability).toBe(90)
 
       // Step 3: Get price history
       const priceHistoryResponse = await request(app)
         .get(`/api/v1/prices/history`)
         .query({
-          itemId: itemResponse.body.id,
-          systemId: systemResponse.body.id,
+          itemId: item.id,
+          systemId: system.id,
           days: 7,
         })
         .expect(200)
 
-      expect(Array.isArray(priceHistoryResponse.body)).toBe(true)
+      const priceHistory = unwrap(priceHistoryResponse)
+      expect(Array.isArray(priceHistory)).toBe(true)
 
       // Step 4: Search prices with filters
       const priceSearchResponse = await request(app)
         .get('/api/v1/prices')
         .query({
-          itemId: itemResponse.body.id,
+          itemId: item.id,
           minBuyPrice: 1000,
           maxBuyPrice: 1100,
         })
         .expect(200)
 
-      expect(priceSearchResponse.body.data).toHaveLength(1)
-      expect(priceSearchResponse.body.data[0].id).toBe(priceResponse.body.id)
+      const priceSearchData =
+        priceSearchResponse.body.data || priceSearchResponse.body
+      expect(priceSearchData).toHaveLength(1)
+      expect(priceSearchData[0].id).toBe(price.id)
     })
   })
 

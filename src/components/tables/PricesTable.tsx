@@ -2,11 +2,7 @@ import { ColumnDef } from '@tanstack/react-table'
 import { PriceWithDetails } from '../../types/price'
 import { DataTable, createColumn, createActionColumn } from '../ui/DataTable'
 import { Button } from '../ui/Button'
-import {
-  PencilIcon,
-  TrashIcon,
-  CheckCircleIcon,
-} from '@heroicons/react/24/outline'
+import { PencilIcon, TrashIcon } from '@heroicons/react/24/outline'
 import { formatCurrency } from '../../utils/formatters'
 
 interface PricesTableProps {
@@ -95,15 +91,6 @@ export function PricesTable({
         return marginA - marginB
       },
     },
-    createColumn('verified', 'Verified', value => (
-      <div className="flex items-center">
-        {value ? (
-          <CheckCircleIcon className="h-4 w-4 text-green-500" />
-        ) : (
-          <span className="text-gray-400">-</span>
-        )}
-      </div>
-    )),
     createColumn('timestamp', 'Updated', value => (
       <div className="text-sm">
         {new Date(value).toLocaleDateString()}

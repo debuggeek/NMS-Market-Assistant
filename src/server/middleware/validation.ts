@@ -58,7 +58,7 @@ export const commonSchemas = {
     limit: z
       .string()
       .optional()
-      .transform(val => (val ? parseInt(val, 10) : 50)),
+      .transform(val => (val ? parseInt(val, 10) : 20)),
     sort: z.string().optional(),
     order: z.enum(['asc', 'desc']).optional().default('asc'),
   }),

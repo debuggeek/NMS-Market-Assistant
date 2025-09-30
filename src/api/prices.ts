@@ -44,8 +44,6 @@ const mapPriceWithDetails = (
     sellPrice: price.prices.sell ?? undefined,
     stationType,
     timestamp: observedAt,
-    verified: price.quality.reliability >= 70,
-    verifiedBy: price.quality.reportedBy,
     createdAt,
     updatedAt,
     item: {

@@ -178,9 +178,6 @@ export function PriceComparisonTable({
             <span className="text-sm text-gray-900 dark:text-gray-100">
               {formatDateTime(row.original.timestamp)}
             </span>
-            <span className="text-xs text-gray-500 dark:text-gray-400">
-              {row.original.verified ? '✓ Verified' : 'Unverified'}
-            </span>
           </div>
         ),
       },

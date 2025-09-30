@@ -29,6 +29,22 @@ const dataSourceEnum = z.enum([
   'estimated',
 ])
 
+const baseReliabilitySchema = z.union([
+  z
+    .number()
+    .min(0)
+    .max(1)
+    .transform(value => Math.round(value * 100)),
+  z
+    .number()
+    .min(0)
+    .max(100)
+    .transform(value => Math.round(value)),
+])
+
+const createReliabilitySchema = baseReliabilitySchema.default(80)
+const updateReliabilitySchema = baseReliabilitySchema.optional()
+
 const createPriceSchema = z
   .object({
     itemId: z.number().int().positive('Item ID must be a positive integer'),
@@ -54,7 +70,7 @@ const createPriceSchema = z
       .min(0, 'Quantity must be non-negative')
       .optional(),
     dataSource: dataSourceEnum.default('manual_entry'),
-    reliability: z.number().min(0).max(1).default(0.8),
+    reliability: createReliabilitySchema,
     reportedBy: z.string().max(255, 'Reporter name too long').optional(),
     observedAt: z
       .string()
@@ -105,7 +121,7 @@ const updatePriceSchema = z.object({
     .min(0, 'Quantity must be non-negative')
     .optional(),
   dataSource: dataSourceEnum.optional(),
-  reliability: z.number().min(0).max(1).optional(),
+  reliability: updateReliabilitySchema,
   reportedBy: z.string().max(255, 'Reporter name too long').optional(),
   observedAt: z
     .string()

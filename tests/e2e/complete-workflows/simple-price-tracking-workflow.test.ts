@@ -1,10 +1,25 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest'
 import request from 'supertest'
+import type { Response } from 'supertest'
 import { Server } from 'http'
 import { app } from '@/server/index'
 import { runMigrations } from '@/server/db/connection'
-import { WorkflowTestHelper, measureWorkflowPerformance } from '../helpers/workflow-helpers'
-import { PRICE_TRACKING_ITEMS, PRICE_TRACKING_SYSTEMS } from '../fixtures/test-data'
+import {
+  WorkflowTestHelper,
+  measureWorkflowPerformance,
+} from '../helpers/workflow-helpers'
+import {
+  PRICE_TRACKING_ITEMS,
+  PRICE_TRACKING_SYSTEMS,
+} from '../fixtures/test-data'
+
+const unwrap = <T = any>(response: Response): T => {
+  const body = response.body
+  if (body && typeof body === 'object' && 'data' in body) {
+    return (body as { data: T }).data
+  }
+  return body as T
+}
 
 describe('Simple Price Tracking Workflow (Currently Implemented APIs)', () => {
   let server: Server
@@ -28,113 +43,135 @@ describe('Simple Price Tracking Workflow (Currently Implemented APIs)', () => {
 
   describe('Basic Price Tracking User Journey', () => {
     it('should complete basic workflow: items → systems → prices → basic analysis', async () => {
-      await measureWorkflowPerformance('Simple Price Tracking Workflow', async () => {
-        // STEP 1: Create items
-        console.log('🔹 Step 1: Creating items...')
-        const createdItems = await workflowHelper.createItemsFromTestData(PRICE_TRACKING_ITEMS)
+      await measureWorkflowPerformance(
+        'Simple Price Tracking Workflow',
+        async () => {
+          // STEP 1: Create items
+          console.log('🔹 Step 1: Creating items...')
+          const createdItems =
+            await workflowHelper.createItemsFromTestData(PRICE_TRACKING_ITEMS)
 
-        expect(createdItems).toHaveLength(PRICE_TRACKING_ITEMS.length)
-        createdItems.forEach((item, index) => {
-          expect(item.response.name).toBe(PRICE_TRACKING_ITEMS[index].name)
-          expect(item.response.baseValue).toBe(PRICE_TRACKING_ITEMS[index].baseValue)
-          expect(item.response.id).toBeDefined()
-        })
-
-        // STEP 2: Create systems
-        console.log('🔹 Step 2: Creating systems...')
-        const createdSystems = await workflowHelper.createSystemsFromTestData(PRICE_TRACKING_SYSTEMS)
-
-        expect(createdSystems).toHaveLength(PRICE_TRACKING_SYSTEMS.length)
-        createdSystems.forEach((system, index) => {
-          expect(system.response.name).toBe(PRICE_TRACKING_SYSTEMS[index].name)
-          expect(system.response.economyType).toBe(PRICE_TRACKING_SYSTEMS[index].economyType)
-          expect(system.response.id).toBeDefined()
-        })
-
-        // STEP 3: Create prices
-        console.log('🔹 Step 3: Recording prices...')
-
-        // Create a simple price for the first item in the first system
-        const priceResponse = await request(app)
-          .post('/api/v1/prices')
-          .send({
-            itemId: createdItems[0].response.id,
-            systemId: createdSystems[0].response.id,
-            buyPrice: 500,
-            sellPrice: 750,
-            stationType: 'space_station',
-            dataSource: 'manual_entry',
-            reliability: 90,
-            observedAt: new Date().toISOString(),
+          expect(createdItems).toHaveLength(PRICE_TRACKING_ITEMS.length)
+          createdItems.forEach((item, index) => {
+            expect(item.response.name).toBe(PRICE_TRACKING_ITEMS[index].name)
+            expect(item.response.baseValue).toBe(
+              PRICE_TRACKING_ITEMS[index].baseValue
+            )
+            expect(item.response.id).toBeDefined()
           })
-          .expect(201)
 
-        expect(priceResponse.body.buyPrice).toBe(500)
-        expect(priceResponse.body.sellPrice).toBe(750)
-        expect(priceResponse.body.itemId).toBe(createdItems[0].response.id)
-        expect(priceResponse.body.systemId).toBe(createdSystems[0].response.id)
+          // STEP 2: Create systems
+          console.log('🔹 Step 2: Creating systems...')
+          const createdSystems = await workflowHelper.createSystemsFromTestData(
+            PRICE_TRACKING_SYSTEMS
+          )
 
-        // STEP 4: Verify data retrieval works
-        console.log('🔹 Step 4: Verifying data retrieval...')
+          expect(createdSystems).toHaveLength(PRICE_TRACKING_SYSTEMS.length)
+          createdSystems.forEach((system, index) => {
+            expect(system.response.name).toBe(
+              PRICE_TRACKING_SYSTEMS[index].name
+            )
+            expect(system.response.economyType).toBe(
+              PRICE_TRACKING_SYSTEMS[index].economyType
+            )
+            expect(system.response.id).toBeDefined()
+          })
 
-        // Get all items
-        const itemsResponse = await request(app).get('/api/v1/items').expect(200)
-        const itemsData = itemsResponse.body.data || itemsResponse.body
-        expect(itemsData).toHaveLength(createdItems.length)
+          // STEP 3: Create prices
+          console.log('🔹 Step 3: Recording prices...')
 
-        // Get all systems
-        const systemsResponse = await request(app).get('/api/v1/systems').expect(200)
-        const systemsData = systemsResponse.body.data || systemsResponse.body
-        expect(systemsData).toHaveLength(createdSystems.length)
+          // Create a simple price for the first item in the first system
+          const priceResponse = await request(app)
+            .post('/api/v1/prices')
+            .send({
+              itemId: createdItems[0].response.id,
+              systemId: createdSystems[0].response.id,
+              buyPrice: 500,
+              sellPrice: 750,
+              stationType: 'space_station',
+              dataSource: 'manual_entry',
+              reliability: 90,
+              observedAt: new Date().toISOString(),
+            })
+            .expect(201)
 
-        // Get all prices
-        const pricesResponse = await request(app).get('/api/v1/prices').expect(200)
-        const pricesData = pricesResponse.body.data || pricesResponse.body
-        expect(pricesData).toHaveLength(1)
+          const priceData = unwrap(priceResponse)
+          expect(priceData.buyPrice).toBe(500)
+          expect(priceData.sellPrice).toBe(750)
+          expect(priceData.itemId).toBe(createdItems[0].response.id)
+          expect(priceData.systemId).toBe(createdSystems[0].response.id)
 
-        // STEP 5: Test basic filtering
-        console.log('🔹 Step 5: Testing basic filtering...')
+          // STEP 4: Verify data retrieval works
+          console.log('🔹 Step 4: Verifying data retrieval...')
 
-        // Filter items by category
-        const mineralsResponse = await request(app)
-          .get('/api/v1/items')
-          .query({ category: 'Minerals' })
-          .expect(200)
+          // Get all items
+          const itemsResponse = await request(app)
+            .get('/api/v1/items')
+            .expect(200)
+          const itemsData = itemsResponse.body.data || itemsResponse.body
+          expect(itemsData).toHaveLength(createdItems.length)
 
-        const mineralsData = mineralsResponse.body.data || mineralsResponse.body
-        expect(mineralsData.length).toBeGreaterThan(0)
-        mineralsData.forEach((item: any) => {
-          expect(item.category).toBe('Minerals')
-        })
+          // Get all systems
+          const systemsResponse = await request(app)
+            .get('/api/v1/systems')
+            .expect(200)
+          const systemsData = systemsResponse.body.data || systemsResponse.body
+          expect(systemsData).toHaveLength(createdSystems.length)
 
-        // Filter systems by economy type
-        const miningSystemsResponse = await request(app)
-          .get('/api/v1/systems')
-          .query({ economyType: 'mining' })
-          .expect(200)
+          // Get all prices
+          const pricesResponse = await request(app)
+            .get('/api/v1/prices')
+            .expect(200)
+          const pricesData = pricesResponse.body.data || pricesResponse.body
+          expect(pricesData).toHaveLength(1)
 
-        const miningSystemsData = miningSystemsResponse.body.data || miningSystemsResponse.body
-        expect(miningSystemsData.length).toBeGreaterThan(0)
-        miningSystemsData.forEach((system: any) => {
-          expect(system.economyType).toBe('mining')
-        })
+          // STEP 5: Test basic filtering
+          console.log('🔹 Step 5: Testing basic filtering...')
 
-        // Filter prices by item
-        const itemPricesResponse = await request(app)
-          .get('/api/v1/prices')
-          .query({ itemId: createdItems[0].response.id })
-          .expect(200)
+          // Filter items by category
+          const mineralsResponse = await request(app)
+            .get('/api/v1/items')
+            .query({ category: 'Minerals' })
+            .expect(200)
 
-        const itemPricesData = itemPricesResponse.body.data || itemPricesResponse.body
-        expect(itemPricesData).toHaveLength(1)
-        expect(itemPricesData[0].itemId).toBe(createdItems[0].response.id)
+          const mineralsData =
+            mineralsResponse.body.data || mineralsResponse.body
+          expect(mineralsData.length).toBeGreaterThan(0)
+          mineralsData.forEach((item: any) => {
+            expect(item.category).toBe('Minerals')
+          })
 
-        console.log(`✅ Simple workflow completed successfully:`)
-        console.log(`   - Items created: ${createdItems.length}`)
-        console.log(`   - Systems created: ${createdSystems.length}`)
-        console.log(`   - Prices recorded: 1`)
-        console.log(`   - All basic CRUD operations verified`)
-      })
+          // Filter systems by economy type
+          const miningSystemsResponse = await request(app)
+            .get('/api/v1/systems')
+            .query({ economyType: 'mining' })
+            .expect(200)
+
+          const miningSystemsData =
+            miningSystemsResponse.body.data || miningSystemsResponse.body
+          expect(miningSystemsData.length).toBeGreaterThan(0)
+          miningSystemsData.forEach((system: any) => {
+            expect(system.economyType).toBe('mining')
+          })
+
+          // Filter prices by item
+          const itemPricesResponse = await request(app)
+            .get('/api/v1/prices')
+            .query({ itemId: createdItems[0].response.id })
+            .expect(200)
+
+          const itemPricesData =
+            itemPricesResponse.body.data || itemPricesResponse.body
+          expect(itemPricesData).toHaveLength(1)
+          expect(itemPricesData[0].itemId).toBe(createdItems[0].response.id)
+
+          console.log(`✅ Simple workflow completed successfully:`)
+          console.log(`   - Items created: ${createdItems.length}`)
+          console.log(`   - Systems created: ${createdSystems.length}`)
+          console.log(`   - Prices recorded: 1`)
+          console.log(`   - All basic CRUD operations verified`)
+        }
+      )
     })
   })
 
@@ -154,7 +191,7 @@ describe('Simple Price Tracking Workflow (Currently Implemented APIs)', () => {
         })
         .expect(201)
 
-      const createdItem = createItemResponse.body
+      const createdItem = unwrap(createItemResponse)
       expect(createdItem.name).toBe('Test Item')
       expect(createdItem.id).toBeDefined()
 
@@ -163,7 +200,8 @@ describe('Simple Price Tracking Workflow (Currently Implemented APIs)', () => {
         .get(`/api/v1/items/${createdItem.id}`)
         .expect(200)
 
-      expect(readItemResponse.body.name).toBe('Test Item')
+      const readItem = unwrap(readItemResponse)
+      expect(readItem.name).toBe('Test Item')
 
       // Test UPDATE
       const updateItemResponse = await request(app)
@@ -174,18 +212,15 @@ describe('Simple Price Tracking Workflow (Currently Implemented APIs)', () => {
         })
         .expect(200)
 
-      expect(updateItemResponse.body.name).toBe('Updated Test Item')
-      expect(updateItemResponse.body.baseValue).toBe(1500)
+      const updatedItem = unwrap(updateItemResponse)
+      expect(updatedItem.name).toBe('Updated Test Item')
+      expect(updatedItem.baseValue).toBe(1500)
 
       // Test DELETE
-      await request(app)
-        .delete(`/api/v1/items/${createdItem.id}`)
-        .expect(200)
+      await request(app).delete(`/api/v1/items/${createdItem.id}`).expect(200)
 
       // Verify deletion
-      await request(app)
-        .get(`/api/v1/items/${createdItem.id}`)
-        .expect(404)
+      await request(app).get(`/api/v1/items/${createdItem.id}`).expect(404)
     })
 
     it('should validate data correctly', async () => {
@@ -227,7 +262,8 @@ describe('Simple Price Tracking Workflow (Currently Implemented APIs)', () => {
 
       expect(results).toHaveLength(10)
       results.forEach((result, i) => {
-        expect(result.body.name).toBe(`Parallel Item ${i + 1}`)
+        const item = unwrap(result)
+        expect(item.name).toBe(`Parallel Item ${i + 1}`)
       })
 
       // Should complete within reasonable time

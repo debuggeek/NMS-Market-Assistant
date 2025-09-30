@@ -49,11 +49,6 @@ const priceSchema = z
         errorMap: () => ({ message: 'Please select a valid station type' }),
       }
     ),
-    verified: z.boolean().optional(),
-    verifiedBy: z
-      .string()
-      .max(100, 'Verified by must be less than 100 characters')
-      .optional(),
   })
   .refine(
     data => {
@@ -100,8 +95,6 @@ export function PriceForm({
       buyPrice: price?.buyPrice ?? '',
       sellPrice: price?.sellPrice ?? '',
       stationType: price?.stationType || 'space_station',
-      verified: price?.verified || false,
-      verifiedBy: price?.verifiedBy || '',
     },
   })
 
@@ -109,15 +102,22 @@ export function PriceForm({
   const sellPrice = watch('sellPrice')
 
   // Fetch items and systems
-  const { data: items = [], isLoading: itemsLoading } = useItems()
+  const { data: items = [], isLoading: itemsLoading } = useItems({
+    limit: 1000,
+    sortBy: 'name',
+    sortOrder: 'asc',
+  })
   const { data: systems = [], isLoading: systemsLoading } = useSystems()
 
   // Create options for dropdowns
   const itemOptions = useMemo(() => {
-    return items.map(item => ({
-      value: item.id,
-      label: `${item.name} (${item.category})`,
-    }))
+    return items
+      .slice()
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map(item => ({
+        value: item.id,
+        label: `${item.name} (${item.category})`,
+      }))
   }, [items])
 
   const getSystemCoordinateLabel = (system: SystemType): string => {
@@ -161,11 +161,9 @@ export function PriceForm({
         itemId: parseInt(data.itemId, 10),
         systemId: parseInt(data.systemId, 10),
         stationType: data.stationType,
-        verified: data.verified,
         observedAt: new Date().toISOString(),
         ...(data.buyPrice !== undefined && { buyPrice: data.buyPrice }),
         ...(data.sellPrice !== undefined && { sellPrice: data.sellPrice }),
-        ...(data.verifiedBy && { verifiedBy: data.verifiedBy }),
       }
       await onSubmit(submitData)
       if (mode === 'create') {
@@ -299,45 +297,6 @@ export function PriceForm({
               />
             )}
           />
-
-          {/* Verification Fields */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <Controller
-              name="verified"
-              control={control}
-              render={({ field }) => (
-                <div className="flex items-center space-x-2">
-                  <input
-                    type="checkbox"
-                    id="verified"
-                    checked={field.value}
-                    onChange={field.onChange}
-                    className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
-                  />
-                  <label
-                    htmlFor="verified"
-                    className="text-sm font-medium text-gray-700 dark:text-gray-300"
-                  >
-                    Verified Price
-                  </label>
-                </div>
-              )}
-            />
-
-            <Controller
-              name="verifiedBy"
-              control={control}
-              render={({ field }) => (
-                <Input
-                  {...field}
-                  label="Verified By"
-                  placeholder="Your username"
-                  error={errors.verifiedBy?.message || undefined}
-                  helperText="Who verified this price"
-                />
-              )}
-            />
-          </div>
 
           {/* Profit Calculation */}
           {profitMargin !== null && (
